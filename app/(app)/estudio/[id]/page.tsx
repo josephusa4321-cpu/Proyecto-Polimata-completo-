@@ -14,29 +14,30 @@ export default async function Leccion(props: PageProps<"/estudio/[id]">) {
   if (!l) notFound();
 
   return (
-    <main className="space-y-4">
-      <Link href={`/estudio?m=${l.materia_id}`} className="text-sm text-marca">← {l.materia.nombre}</Link>
+    <main className="entrada mx-auto max-w-3xl space-y-5">
+      <Link href={`/estudio?m=${l.materia_id}`} className="boton-fantasma">← {l.materia.nombre}</Link>
 
       <LeccionCard l={l} detalle={false} />
 
       {l.debe_quedar_claro && (
         <section className="tarjeta">
-          <h2 className="mb-1 font-semibold">🎯 Debe quedarte claro</h2>
-          <p className="text-sm text-zinc-700">{l.debe_quedar_claro}</p>
+          <p className="kicker mb-2">Debe quedarte claro</p>
+          <p className="text-[15px] leading-relaxed text-texto/90">{l.debe_quedar_claro}</p>
         </section>
       )}
 
       {l.estado !== "pendiente" && (
-        <section className="tarjeta space-y-2 text-sm">
-          <h2 className="font-semibold">📒 Tu registro</h2>
-          <p>
-            Puntaje: <b>{l.puntaje ?? "—"}/6</b> · Hecha: {l.fecha_hecha ? fechaCorta(l.fecha_hecha) : "—"} · Repasos: {l.repasos}
-            {l.proximo ? <> · Próximo repaso: <b>{fechaCorta(l.proximo)}</b></> : null}
-          </p>
-          {l.registro && <pre className="whitespace-pre-wrap rounded-xl bg-zinc-50 p-3 font-sans text-zinc-700">{l.registro}</pre>}
+        <section className="tarjeta space-y-4">
+          <p className="kicker">Tu registro</p>
+          <dl className="grid grid-cols-3 gap-3">
+            <div><dt className="text-[10px] uppercase tracking-[0.14em] text-tenue">Puntaje</dt><dd className={`cifra text-2xl ${(l.puntaje ?? 0) >= 5 ? "text-menta" : "text-oro"}`}>{l.puntaje ?? "—"}<span className="text-sm text-tenue">/6</span></dd></div>
+            <div><dt className="text-[10px] uppercase tracking-[0.14em] text-tenue">Hecha</dt><dd className="cifra text-sm text-texto">{l.fecha_hecha ? fechaCorta(l.fecha_hecha) : "—"}</dd></div>
+            <div><dt className="text-[10px] uppercase tracking-[0.14em] text-tenue">Próximo repaso</dt><dd className="cifra text-sm text-oro">{l.proximo ? fechaCorta(l.proximo) : "—"}</dd></div>
+          </dl>
+          {l.registro && <pre className="cifra max-h-72 overflow-auto whitespace-pre-wrap rounded-2xl bg-tinta/60 p-4 text-xs leading-relaxed text-suave">{l.registro}</pre>}
           <form action={reiniciarLeccion}>
             <input type="hidden" name="id" value={l.id} />
-            <button className="text-xs text-zinc-400 hover:text-red-600">Volver a pendiente</button>
+            <button className="text-xs text-tenue hover:text-coral">Volver a pendiente</button>
           </form>
         </section>
       )}

@@ -6,6 +6,7 @@ import { createClient, requireUser } from "@/lib/supabase/server";
 import { hoy } from "@/lib/fechas";
 import { TIPOS_ESTUDIO } from "@/lib/constantes";
 import { leerPuntaje } from "@/lib/repaso";
+import { leerMonto, leerMovimientos, llaveMov } from "@/lib/importar";
 
 const txt = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const opcional = (fd: FormData, k: string) => txt(fd, k) || null;
@@ -82,6 +83,54 @@ export async function borrarMovimiento(fd: FormData) {
   const { supabase } = await requireUser();
   await supabase.from("movimientos").delete().eq("id", txt(fd, "id"));
   refrescar();
+}
+
+const TIPOS_MOV = ["gasto", "ingreso", "transferencia", "reverso"];
+const CAMPOS_MOV = ["fecha", "tipo", "concepto", "categoria", "subcategoria", "comentario", "monto"] as const;
+
+/** Edita una celda de la tabla de movimientos. */
+export async function editarMovimiento(id: string, campo: string, valor: string) {
+  if (!(CAMPOS_MOV as readonly string[]).includes(campo)) return { error: "Campo no editable" };
+  const v = valor.trim();
+  let dato: string | number | null = v || null;
+  if (campo === "monto") {
+    dato = leerMonto(v);
+    if (!(dato > 0)) return { error: "Monto no válido" };
+  }
+  if (campo === "fecha" && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return { error: "Fecha no válida" };
+  if (campo === "tipo" && !TIPOS_MOV.includes(v)) return { error: "Tipo no válido" };
+  if ((campo === "concepto" || campo === "categoria") && !v) return { error: "No puede quedar vacío" };
+  const { supabase } = await requireUser();
+  const { error } = await supabase.from("movimientos").update({ [campo]: dato }).eq("id", id);
+  if (error) return { error: error.message };
+  refrescar();
+  return { ok: true };
+}
+
+/** Guarda los movimientos pegados desde la IA; omite los que ya existen. */
+export async function importarMovimientos(_: unknown, fd: FormData) {
+  const { supabase } = await requireUser();
+  const { movimientos, errores } = leerMovimientos(txt(fd, "texto"));
+  if (movimientos.length === 0) return { error: "No encontré movimientos en el texto. Pega el bloque MOVIMIENTOS que te dio la IA." };
+
+  const fechas = movimientos.map((m) => m.fecha).sort();
+  const { data: existentes } = await supabase
+    .from("movimientos").select("fecha, tipo, monto, concepto")
+    .gte("fecha", fechas[0]).lte("fecha", fechas[fechas.length - 1]);
+  const vistos = new Set((existentes ?? []).map((m) => llaveMov({ ...m, monto: Number(m.monto) })));
+
+  const nuevos = movimientos.filter((m) => {
+    const k = llaveMov(m);
+    if (vistos.has(k)) return false;
+    vistos.add(k);
+    return true;
+  });
+  if (nuevos.length) {
+    const { error } = await supabase.from("movimientos").insert(nuevos);
+    if (error) return { error: error.message };
+  }
+  refrescar();
+  return { ok: { guardados: nuevos.length, repetidos: movimientos.length - nuevos.length, conError: errores.length } };
 }
 
 // ---------- Hábitos ----------

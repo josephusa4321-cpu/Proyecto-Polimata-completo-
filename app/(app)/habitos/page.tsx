@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/supabase/server";
 import { diaSemana, hoy, mesValido, rangoMes } from "@/lib/fechas";
-import { Kpi, SelectorMes, Titulo } from "@/components/ui";
+import { Anillo, Kpi, SelectorMes, Titulo, Vacio } from "@/components/ui";
 import { alternarHabito, archivarHabito, crearHabito } from "@/app/acciones";
 import { CATEGORIAS_HABITO } from "@/lib/constantes";
 
@@ -21,85 +21,97 @@ export default async function Habitos(props: PageProps<"/habitos">) {
   const numeros = Array.from({ length: dias }, (_, i) => i + 1);
   const total = registros.data?.length ?? 0;
   const posibles = lista.length * transcurridos;
+  const pct = posibles ? Math.round((total / posibles) * 100) : 0;
 
   return (
-    <main className="space-y-5">
-      <Titulo accion={<SelectorMes mes={mes} ruta="/habitos" />}>Hábitos</Titulo>
+    <main className="entrada space-y-8">
+      <Titulo kicker="Hábitos" accion={<SelectorMes mes={mes} ruta="/habitos" />}>Constancia</Titulo>
 
-      <section className="grid grid-cols-3 gap-2">
-        <Kpi titulo="Hábitos" valor={String(lista.length)} />
-        <Kpi titulo="Completados" valor={String(total)} />
-        <Kpi titulo="Cumplimiento" valor={posibles ? `${Math.round((total / posibles) * 100)}%` : "—"} detalle="de los días transcurridos" />
+      <section className="flex items-center gap-5 rounded-[2rem] border border-linea bg-gradient-to-br from-panel-2 to-tinta p-5">
+        <Anillo pct={pct} tam={92} grosor={7}><span className="cifra text-xl text-texto">{pct}%</span></Anillo>
+        <div className="grid flex-1 grid-cols-2 gap-2">
+          <Kpi titulo="Marcados" valor={String(total)} tono="oro" />
+          <Kpi titulo="Hábitos" valor={String(lista.length)} detalle={`${transcurridos} días`} />
+        </div>
       </section>
 
-      <section className="tarjeta overflow-x-auto p-0">
+      <section className="overflow-hidden rounded-3xl border border-linea bg-panel/60">
         {lista.length === 0 ? (
-          <p className="p-4 text-sm text-zinc-500">Agrega tu primer hábito abajo.</p>
+          <div className="p-4"><Vacio>Agrega tu primer hábito abajo.</Vacio></div>
         ) : (
-          <table className="w-full border-collapse text-xs">
-            <thead>
-              <tr className="bg-marca text-white">
-                <th className="sticky left-0 z-[1] bg-marca px-3 py-2 text-left font-semibold">Hábito</th>
-                {numeros.map((d) => (
-                  <th key={d} className="min-w-7 px-0.5 py-1 font-medium">
-                    <div>{d}</div><div className="text-[9px] font-normal opacity-75">{diaSemana(mes, d)}</div>
-                  </th>
-                ))}
-                <th className="px-2 font-semibold">%</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lista.map((h) => {
-                const cuenta = numeros.filter((d) => hechos.has(`${h.id}|${mes}-${String(d).padStart(2, "0")}`)).length;
-                return (
-                  <tr key={h.id} className="border-b border-zinc-100 even:bg-marca-claro/40">
-                    <td className="sticky left-0 z-[1] bg-white px-3 py-1.5 font-medium whitespace-nowrap">{h.nombre}</td>
-                    {numeros.map((d) => {
-                      const f = `${mes}-${String(d).padStart(2, "0")}`;
-                      const hecho = hechos.has(`${h.id}|${f}`);
-                      const futuro = f > diaHoy;
-                      return (
-                        <td key={d} className="p-0.5 text-center">
-                          <form action={alternarHabito}>
-                            <input type="hidden" name="habito_id" value={h.id} />
-                            <input type="hidden" name="fecha" value={f} />
-                            <input type="hidden" name="hecho" value={hecho ? "1" : "0"} />
-                            <button disabled={futuro} aria-label={`${h.nombre} día ${d}`}
-                              className={`size-6 rounded border text-[11px] ${hecho ? "border-marca bg-marca text-white" : "border-zinc-300 bg-white hover:border-marca"} ${f === diaHoy ? "ring-2 ring-amber-400" : ""} disabled:opacity-30`}>
-                              {hecho ? "✓" : ""}
-                            </button>
-                          </form>
-                        </td>
-                      );
-                    })}
-                    <td className="px-2 text-center tabular-nums">{transcurridos ? Math.round((cuenta / transcurridos) * 100) : 0}%</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto [scrollbar-width:thin]">
+            <table className="w-full border-collapse text-xs">
+              <thead>
+                <tr className="text-tenue">
+                  <th className="sticky left-0 z-[2] bg-panel px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em]">Hábito</th>
+                  {numeros.map((d) => {
+                    const f = `${mes}-${String(d).padStart(2, "0")}`;
+                    return (
+                      <th key={d} className={`min-w-7 px-0.5 py-2 font-normal ${f === diaHoy ? "text-oro" : ""}`}>
+                        <div className="cifra text-[11px]">{d}</div>
+                        <div className="text-[9px] uppercase opacity-70">{diaSemana(mes, d)}</div>
+                      </th>
+                    );
+                  })}
+                  <th className="px-3 text-[10px] font-semibold uppercase tracking-[0.14em]">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lista.map((h) => {
+                  const cuenta = numeros.filter((d) => hechos.has(`${h.id}|${mes}-${String(d).padStart(2, "0")}`)).length;
+                  const p = transcurridos ? Math.round((cuenta / transcurridos) * 100) : 0;
+                  return (
+                    <tr key={h.id} className="border-t border-linea">
+                      <td className="sticky left-0 z-[1] whitespace-nowrap bg-panel px-3 py-1.5 text-[13px] text-texto">{h.nombre}</td>
+                      {numeros.map((d) => {
+                        const f = `${mes}-${String(d).padStart(2, "0")}`;
+                        const hecho = hechos.has(`${h.id}|${f}`);
+                        const futuro = f > diaHoy;
+                        return (
+                          <td key={d} className={`p-0.5 text-center ${f === diaHoy ? "bg-oro/[0.06]" : ""}`}>
+                            <form action={alternarHabito}>
+                              <input type="hidden" name="habito_id" value={h.id} />
+                              <input type="hidden" name="fecha" value={f} />
+                              <input type="hidden" name="hecho" value={hecho ? "1" : "0"} />
+                              <button disabled={futuro} aria-label={`${h.nombre} día ${d}`}
+                                className={`size-6 rounded-lg text-[10px] transition ${hecho ? "bg-oro text-tinta shadow-[0_0_12px_-2px_rgb(242_88_42/0.6)]" : "bg-panel-3/60 hover:bg-panel-3"} disabled:opacity-20`}>
+                                {hecho ? "✓" : ""}
+                              </button>
+                            </form>
+                          </td>
+                        );
+                      })}
+                      <td className={`cifra px-3 text-center ${p >= 70 ? "text-menta" : p >= 40 ? "text-oro" : "text-tenue"}`}>{p}%</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 
       <div className="grid gap-5 md:grid-cols-2">
         <section className="tarjeta">
-          <h2 className="mb-3 font-semibold">Nuevo hábito</h2>
-          <form action={crearHabito} className="grid grid-cols-2 gap-2">
-            <input name="nombre" required placeholder="Ej. Skincare mañana" className="campo col-span-2" aria-label="Nombre" />
-            <select name="categoria" className="campo" aria-label="Categoría">{CATEGORIAS_HABITO.map((c) => <option key={c}>{c}</option>)}</select>
-            <button className="boton">Agregar</button>
+          <h2 className="display mb-4 text-xl text-texto">Nuevo hábito</h2>
+          <form action={crearHabito} className="space-y-2">
+            <input name="nombre" required placeholder="Ej. Skincare mañana" className="campo" aria-label="Nombre" />
+            <div className="flex gap-2">
+              <select name="categoria" className="campo" aria-label="Categoría">{CATEGORIAS_HABITO.map((c) => <option key={c}>{c}</option>)}</select>
+              <button className="boton shrink-0">Agregar</button>
+            </div>
           </form>
         </section>
         {lista.length > 0 && (
           <section className="tarjeta">
-            <h2 className="mb-2 font-semibold">Mis hábitos</h2>
-            <ul className="divide-y divide-zinc-100 text-sm">
+            <h2 className="display mb-3 text-xl text-texto">Mis hábitos</h2>
+            <ul className="divide-y divide-linea text-sm">
               {lista.map((h) => (
-                <li key={h.id} className="flex items-center justify-between py-1.5">
-                  <span>{h.nombre} <span className="text-xs text-zinc-400">· {h.categoria}</span></span>
+                <li key={h.id} className="flex items-center justify-between py-2">
+                  <span className="text-texto">{h.nombre} <span className="text-xs text-tenue">· {h.categoria}</span></span>
                   <form action={archivarHabito}>
                     <input type="hidden" name="id" value={h.id} />
-                    <button className="text-xs text-zinc-400 hover:text-red-600">Archivar</button>
+                    <button className="text-xs text-tenue hover:text-coral">Archivar</button>
                   </form>
                 </li>
               ))}

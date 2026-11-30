@@ -5,7 +5,21 @@ import { informesPorMes } from "@/lib/informes";
 import { Barras, Titulo } from "@/components/ui";
 import { guardarPresupuesto } from "@/app/acciones";
 
-const COLOR = { verde: "bg-marca-claro text-marca", amarillo: "bg-amber-100 text-amber-800", rojo: "bg-red-100 text-red-700", gris: "bg-zinc-100 text-zinc-500" };
+const SEMAFORO = {
+  verde: { punto: "bg-menta", texto: "text-menta", borde: "border-menta/25" },
+  amarillo: { punto: "bg-oro", texto: "text-oro", borde: "border-oro/25" },
+  rojo: { punto: "bg-coral", texto: "text-coral", borde: "border-coral/25" },
+  gris: { punto: "bg-tenue", texto: "text-tenue", borde: "border-linea" },
+};
+
+function Dato({ t, v, clase = "text-texto" }: { t: string; v: string; clase?: string }) {
+  return (
+    <div>
+      <dt className="text-[10px] uppercase tracking-[0.14em] text-tenue">{t}</dt>
+      <dd className={`cifra mt-0.5 text-base ${clase}`}>{v}</dd>
+    </div>
+  );
+}
 
 export default async function Informes() {
   const { supabase } = await requireUser();
@@ -14,48 +28,54 @@ export default async function Informes() {
     supabase.from("presupuestos").select("mes, monto"),
   ]);
   const presupuestos = Object.fromEntries((pres.data ?? []).map((p) => [p.mes, Number(p.monto)]));
-  const meses = informesPorMes(
-    (movs.data ?? []).map((m) => ({ ...m, monto: Number(m.monto) })),
-    presupuestos,
-  );
+  const meses = informesPorMes((movs.data ?? []).map((m) => ({ ...m, monto: Number(m.monto) })), presupuestos);
   const actual = hoy().slice(0, 7);
 
   return (
-    <main className="space-y-5">
-      <Titulo accion={<Link href="/finanzas" className="text-sm text-marca">← Finanzas</Link>}>Informes</Titulo>
+    <main className="entrada mx-auto max-w-3xl space-y-6">
+      <Titulo kicker="Dinero" accion={<Link href="/finanzas" className="boton-fantasma">← Volver</Link>}>Informes</Titulo>
 
-      {meses.map((m) => (
-        <section key={m.mes} className="tarjeta space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold">{nombreMes(m.mes)}</h2>
-            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${COLOR[m.semaforo.color]}`}>{m.semaforo.texto}</span>
-          </div>
-          <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
-            <div><dt className="text-xs text-zinc-500">Ingresos</dt><dd className="font-semibold tabular-nums">{pesos(m.ingresos)}</dd></div>
-            <div><dt className="text-xs text-zinc-500">Gastos</dt><dd className="font-semibold tabular-nums">{pesos(m.gastos)}</dd></div>
-            <div><dt className="text-xs text-zinc-500">Balance</dt><dd className={`font-semibold tabular-nums ${m.balance < 0 ? "text-red-600" : "text-marca"}`}>{pesos(m.balance)}</dd></div>
-            <div><dt className="text-xs text-zinc-500">Ahorro</dt><dd className="font-semibold tabular-nums">{m.ahorro === null ? "—" : `${m.ahorro} %`}</dd></div>
-            <div><dt className="text-xs text-zinc-500">Gasto por día</dt><dd className="font-semibold tabular-nums">{pesos(m.gastoDiario)}</dd></div>
-            {m.transferencias > 0 && <div><dt className="text-xs text-zinc-500">Transferencias por aclarar</dt><dd className="font-semibold tabular-nums">{pesos(m.transferencias)}</dd></div>}
-            {m.presupuesto !== null && (
-              <div><dt className="text-xs text-zinc-500">Presupuesto usado</dt><dd className={`font-semibold tabular-nums ${(m.presupuestoUsado ?? 0) > 100 ? "text-red-600" : ""}`}>{m.presupuestoUsado} % de {pesos(m.presupuesto)}</dd></div>
+      {meses.map((m) => {
+        const s = SEMAFORO[m.semaforo.color];
+        return (
+          <section key={m.mes} className={`tarjeta space-y-5 border ${s.borde}`}>
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="display text-3xl capitalize leading-none text-texto">{nombreMes(m.mes)}</h2>
+              <span className={`flex shrink-0 items-center gap-2 rounded-full border border-linea px-3 py-1 text-xs font-medium ${s.texto}`}>
+                <span className={`size-2 rounded-full ${s.punto}`} />{m.semaforo.texto}
+              </span>
+            </div>
+
+            <p className={`cifra text-4xl font-semibold ${m.balance < 0 ? "text-coral" : "text-menta"}`}>{pesos(m.balance)}</p>
+
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+              <Dato t="Entró" v={pesos(m.ingresos)} />
+              <Dato t="Salió" v={pesos(m.gastos)} />
+              <Dato t="Ahorro" v={m.ahorro === null ? "—" : `${m.ahorro} %`} clase={m.ahorro !== null && m.ahorro < 0 ? "text-coral" : "text-texto"} />
+              <Dato t="Gasto por día" v={pesos(m.gastoDiario)} />
+              {m.transferencias > 0 && <Dato t="Por aclarar" v={pesos(m.transferencias)} clase="text-cielo" />}
+              {m.presupuesto !== null && <Dato t="Presupuesto" v={`${m.presupuestoUsado} % de ${pesos(m.presupuesto)}`} clase={(m.presupuestoUsado ?? 0) > 100 ? "text-coral" : "text-texto"} />}
+            </dl>
+
+            {m.mes === actual && (
+              <form action={guardarPresupuesto} className="flex gap-2">
+                <input type="hidden" name="mes" value={m.mes} />
+                <input name="monto" inputMode="numeric" placeholder="Presupuesto del mes" defaultValue={m.presupuesto ?? ""} className="campo cifra" aria-label="Presupuesto del mes" />
+                <button className="boton shrink-0">Guardar</button>
+              </form>
             )}
-          </dl>
-          {m.mes === actual && (
-            <form action={guardarPresupuesto} className="flex gap-2">
-              <input type="hidden" name="mes" value={m.mes} />
-              <input name="monto" inputMode="numeric" placeholder="Presupuesto del mes (COP)" defaultValue={m.presupuesto ?? ""} className="campo" aria-label="Presupuesto del mes" />
-              <button className="boton shrink-0">Guardar</button>
-            </form>
-          )}
-          {m.categorias.length > 0 && (
-            <details>
-              <summary className="cursor-pointer text-sm font-semibold">¿En qué se fue la plata?</summary>
-              <div className="mt-3"><Barras filas={m.categorias} formato={pesos} /></div>
-            </details>
-          )}
-        </section>
-      ))}
+
+            {m.categorias.length > 0 && (
+              <details className="group border-t border-linea pt-4">
+                <summary className="flex cursor-pointer items-center justify-between text-sm font-medium text-suave hover:text-texto">
+                  ¿En qué se fue la plata? <span className="transition group-open:rotate-45">＋</span>
+                </summary>
+                <div className="mt-4"><Barras filas={m.categorias} formato={pesos} color="coral" /></div>
+              </details>
+            )}
+          </section>
+        );
+      })}
     </main>
   );
 }

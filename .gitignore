@@ -46,3 +46,6 @@ desktop.ini
 
 # datos personales (ya cargados en Supabase; no subir a un repo público)
 supabase/seed/
+
+# credenciales locales de la skill (nunca subir)
+.polimata*

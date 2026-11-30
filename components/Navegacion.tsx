@@ -1,31 +1,33 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Icono, type NombreIcono } from "./Iconos";
 
-const ENLACES = [
-  { href: "/", texto: "Hoy", icono: "☀️" },
-  { href: "/finanzas", texto: "Finanzas", icono: "💰" },
-  { href: "/habitos", texto: "Hábitos", icono: "✅" },
-  { href: "/estudio", texto: "Estudio", icono: "📚" },
+const ENLACES: { href: string; texto: string; icono: NombreIcono }[] = [
+  { href: "/", texto: "Hoy", icono: "hoy" },
+  { href: "/finanzas", texto: "Dinero", icono: "finanzas" },
+  { href: "/estudio", texto: "Estudio", icono: "estudio" },
+  { href: "/habitos", texto: "Hábitos", icono: "habitos" },
 ];
 
 export function Navegacion() {
   const ruta = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-zinc-200 bg-white/95 backdrop-blur md:static md:border-0 md:bg-transparent">
-      <ul className="mx-auto flex max-w-3xl justify-around md:justify-start md:gap-1">
+    <nav className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:static md:inset-auto md:px-0">
+      <ul className="flex gap-1 rounded-full bg-panel p-1.5 shadow-[0_12px_32px_-12px_rgb(17_19_24/0.25)] md:shadow-[0_1px_2px_rgb(17_19_24/0.05)]">
         {ENLACES.map((e) => {
-          const activo = e.href === "/" ? ruta === "/" : ruta.startsWith(e.href);
+          const activo = e.href === "/" ? ruta === "/" : ruta.startsWith(e.href) || (e.href === "/finanzas" && ruta.startsWith("/informes"));
           return (
             <li key={e.href}>
               <Link
                 href={e.href}
-                className={`flex flex-col items-center px-3 py-2 text-[11px] md:flex-row md:gap-1.5 md:rounded-lg md:text-sm ${
-                  activo ? "font-semibold text-marca md:bg-marca-claro" : "text-zinc-500 hover:text-zinc-800"
+                aria-current={activo ? "page" : undefined}
+                className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition ${
+                  activo ? "bg-texto text-white" : "text-suave hover:bg-panel-2 hover:text-texto"
                 }`}
               >
-                <span className="text-lg md:text-base">{e.icono}</span>
-                {e.texto}
+                <Icono nombre={e.icono} className="size-[18px]" />
+                <span className={activo ? "" : "sr-only sm:not-sr-only"}>{e.texto}</span>
               </Link>
             </li>
           );

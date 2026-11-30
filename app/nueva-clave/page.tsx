@@ -6,17 +6,18 @@ export default function NuevaClave() {
   const [estado, accion, pendiente] = useActionState<{ error?: string } | undefined, FormData>(cambiarClave, undefined);
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
-      <div className="tarjeta w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-marca">Nueva contraseña</h1>
-        <p className="mb-5 text-sm text-zinc-500">Escríbela dos veces. Mínimo 8 caracteres.</p>
+    <main className="flex min-h-screen flex-col justify-center px-5 py-10">
+      <div className="entrada mx-auto w-full max-w-sm">
+        <p className="kicker">Polímata</p>
+        <h1 className="display mt-3 text-5xl leading-none text-texto">Nueva contraseña<span className="text-oro">.</span></h1>
+        <p className="mb-8 mt-4 text-[15px] text-suave">Escríbela dos veces. Mínimo 8 caracteres.</p>
         <form action={accion} className="space-y-3">
           <input name="password" type="password" required minLength={8} autoComplete="new-password"
-            placeholder="Nueva contraseña" className="campo" aria-label="Nueva contraseña" />
+            placeholder="Nueva contraseña" className="campo py-3" aria-label="Nueva contraseña" />
           <input name="confirmar" type="password" required minLength={8} autoComplete="new-password"
-            placeholder="Repítela" className="campo" aria-label="Repetir contraseña" />
-          {estado?.error && <p className="text-sm text-red-600">{estado.error}</p>}
-          <button className="boton w-full" disabled={pendiente}>{pendiente ? "Guardando…" : "Guardar y entrar"}</button>
+            placeholder="Repítela" className="campo py-3" aria-label="Repetir contraseña" />
+          {estado?.error && <p className="text-sm text-coral">{estado.error}</p>}
+          <button className="boton w-full py-3.5 text-base" disabled={pendiente}>{pendiente ? "Guardando…" : "Guardar y entrar"}</button>
         </form>
       </div>
     </main>
