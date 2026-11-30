@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/supabase/server";
 import { hoy, nombreMes, pesos } from "@/lib/fechas";
 import { informesPorMes } from "@/lib/informes";
 import { Barras, Titulo } from "@/components/ui";
+import { GraficoMeses } from "@/components/Graficos";
 import { guardarPresupuesto } from "@/app/acciones";
 
 const SEMAFORO = {
@@ -32,15 +33,38 @@ export default async function Informes() {
   const actual = hoy().slice(0, 7);
 
   return (
-    <main className="entrada mx-auto max-w-3xl space-y-6">
+    <main className="entrada mx-auto max-w-4xl space-y-6">
       <Titulo kicker="Dinero" accion={<Link href="/finanzas" className="boton-fantasma">← Volver</Link>}>Informes</Titulo>
+
+      {meses.length > 1 && (
+        <section className="tarjeta">
+          <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="display text-xl text-texto">Todos tus meses</h2>
+              <p className="text-sm text-tenue">Pasa el cursor por un mes para ver el resumen · tócalo para abrir su tablero</p>
+            </div>
+            <div className="flex gap-3 text-xs text-suave">
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-texto" />Entró</span>
+              <span className="flex items-center gap-1.5"><span className="rayado size-2.5 rounded-sm bg-oro" />Salió</span>
+            </div>
+          </div>
+          <div className="pb-6">
+            <GraficoMeses
+              serie={[...meses].reverse().map((m) => ({ mes: m.mes, ingresos: m.ingresos, gastos: m.gastos, ahorro: m.ahorro, topCategoria: m.categorias[0]?.nombre ?? null }))}
+              elegido={actual} ruta="/finanzas" alto={240} />
+          </div>
+        </section>
+      )}
 
       {meses.map((m) => {
         const s = SEMAFORO[m.semaforo.color];
         return (
           <section key={m.mes} className={`tarjeta space-y-5 border ${s.borde}`}>
             <div className="flex items-start justify-between gap-3">
-              <h2 className="display text-3xl capitalize leading-none text-texto">{nombreMes(m.mes)}</h2>
+              <Link href={`/finanzas?mes=${m.mes}`} className="group/mes">
+                <h2 className="display text-3xl capitalize leading-none text-texto group-hover/mes:text-oro">{nombreMes(m.mes)}</h2>
+                <span className="text-xs text-tenue group-hover/mes:text-oro">Ver tablero del mes →</span>
+              </Link>
               <span className={`flex shrink-0 items-center gap-2 rounded-full border border-linea px-3 py-1 text-xs font-medium ${s.texto}`}>
                 <span className={`size-2 rounded-full ${s.punto}`} />{m.semaforo.texto}
               </span>

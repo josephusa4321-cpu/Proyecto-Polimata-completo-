@@ -73,13 +73,18 @@ export function analizar(movs: MovAnalisis[], mes: string) {
   // Serie de los últimos 8 meses hasta el elegido.
   const serie = Array.from({ length: 8 }, (_, i) => mesVecino(mes, i - 7)).map((m) => {
     const t = totales(movs, m);
-    return { mes: m, ingresos: t.ingresos, gastos: t.gastos };
+    const top = agrupar(gastosDe(m), (x) => x.categoria)[0];
+    return { mes: m, ingresos: t.ingresos, gastos: t.gastos, ahorro: t.ahorro, movimientos: t.movimientos, topCategoria: top ? top.nombre : null };
   });
 
   const { dias } = rangoMes(mes);
   const porDia = Array.from({ length: dias }, (_, i) => {
     const f = `${mes}-${String(i + 1).padStart(2, "0")}`;
-    return { dia: i + 1, valor: gastosDe(mes).filter((m) => m.fecha === f).reduce((s, m) => s + m.monto, 0) };
+    const items = gastosDe(mes).filter((m) => m.fecha === f).sort((a, b) => b.monto - a.monto);
+    return {
+      dia: i + 1, fecha: f, valor: items.reduce((s, m) => s + m.monto, 0),
+      items: items.map((m) => ({ concepto: m.concepto, monto: m.monto, categoria: m.categoria })),
+    };
   });
 
   return { actual, anterior, categorias, comercios, mayor, serie, porDia };

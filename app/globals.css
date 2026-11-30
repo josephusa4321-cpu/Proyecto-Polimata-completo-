@@ -78,6 +78,12 @@ select.campo { @apply appearance-none bg-no-repeat pr-9; background-image: url("
 @keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 rgb(242 88 42 / 0.4); } 50% { box-shadow: 0 0 0 8px rgb(242 88 42 / 0); } }
 .latido { animation: latido 2.4s ease-in-out infinite; }
 
+/* Barras que crecen al cargar */
+@keyframes crecer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes crecer-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.crecer { transform-origin: bottom; animation: crecer 0.7s cubic-bezier(.2,.7,.2,1) both; }
+.crecer-x { transform-origin: left; animation: crecer-x 0.7s cubic-bezier(.2,.7,.2,1) both; }
+
 /* Rayado para barras de "gasto" (como la referencia) */
 .rayado { background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.35) 0 3px, transparent 3px 7px); }
 
@@ -85,5 +91,5 @@ details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .entrada > *, .latido { animation: none; }
+  .entrada > *, .latido, .crecer, .crecer-x { animation: none; }
 }
