@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { detalleNodo, guardarFicha, guardarNotasNodo } from "@/app/acciones";
-import { promptEstudio, promptOtroExamen, type DetalleTema } from "@/lib/bitacora";
+import { promptEstudio, promptOtroExamen, TAMANOS_EXAMEN, type DetalleTema } from "@/lib/bitacora";
 import { cuando, diaDe, diasEntre, fechaCorta, hoy } from "@/lib/fechas";
 import { FUERZA, type Conexion, type Estado, type Nodo } from "@/lib/universo";
 import type { NodoVista } from "./ArbolVista";
@@ -51,6 +51,7 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
   const [notas, setNotas] = useState(esRaiz ? arbol.notas ?? "" : "");
   const [notasGuardadas, setNotasGuardadas] = useState(esRaiz ? arbol.notas ?? "" : "");
   const [guardando, setGuardando] = useState<"" | "guardando" | "ok">("");
+  const [tamano, setTamano] = useState(6);
 
   // Lo pesado (ficha, examen, agenda) se trae al abrir.
   useEffect(() => {
@@ -212,10 +213,28 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
                   <FichaVista ficha={ficha} />
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button type="button" onClick={() => setModo("pegar")} className="boton-fantasma">Pegar otra versión</button>
-                    <BotonCopiar texto={promptOtroExamen({ titulo: nodo.titulo, camino, ficha, previas: examen?.preguntas ?? [] })} etiqueta="Pedir otro examen" />
                     <BotonCopiar texto={prompt} etiqueta="Copiar prompt" />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-tenue">«Pedir otro examen» copia un prompt: pégalo en tu IA y trae aquí lo que te responda.</p>
+                  <div className="mt-4 rounded-2xl bg-panel-2 p-3.5">
+                    <p className="text-sm font-semibold text-texto">Pedir otro examen</p>
+                    <p className="mt-0.5 text-[11px] text-tenue">Elige cuántas preguntas, copia el prompt, pégalo en tu IA y trae aquí lo que te responda.</p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Número de preguntas">
+                      {TAMANOS_EXAMEN.map((n) => (
+                        <button key={n} type="button" onClick={() => setTamano(n)} aria-pressed={tamano === n}
+                          className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${tamano === n ? "bg-texto text-white" : "border border-linea-2 bg-panel text-suave hover:text-texto"}`}>
+                          {n}
+                        </button>
+                      ))}
+                      <input type="number" min={1} max={200} value={tamano} aria-label="Otro número de preguntas"
+                        onChange={(e) => setTamano(Math.min(200, Math.max(1, Number(e.target.value) || 1)))}
+                        className="w-16 rounded-full border border-linea-2 bg-panel px-2.5 py-1.5 text-center text-xs text-texto outline-none focus:border-texto/40" />
+                    </div>
+                    <div className="mt-3">
+                      <BotonCopiar texto={promptOtroExamen({ titulo: nodo.titulo, camino, ficha, previas: examen?.preguntas ?? [], preguntas: tamano })}
+                        etiqueta={`Copiar examen de ${tamano} ${tamano === 1 ? "pregunta" : "preguntas"}`} />
+                    </div>
+                    {tamano > 30 && <p className="mt-2 text-[11px] text-tenue">Con muchas preguntas la IA a veces corta la respuesta. Si llegan menos, la app guarda las que vengan completas.</p>}
+                  </div>
                 </section>
               </>
             )}

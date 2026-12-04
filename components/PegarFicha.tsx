@@ -92,7 +92,10 @@ function Revision({ lectura, hayFicha }: { lectura: Lectura; hayFicha: boolean }
           ["Hechos reveladores", cuenta(ficha.hechos.length, 2), `${ficha.hechos.length} de 2`],
         ]
       : [];
-  filas.push(["Examen", preguntas.length >= 6 ? "ok" : preguntas.length ? "medio" : "falta", `${preguntas.length} de 6 preguntas`]);
+  // En la ficha el examen corto trae 6; un examen pedido aparte puede traer las que elegiste.
+  const minimo = lectura.modo === "ficha" ? 6 : 1;
+  filas.push(["Examen", preguntas.length >= minimo ? "ok" : preguntas.length ? "medio" : "falta",
+    lectura.modo === "ficha" ? `${preguntas.length} de 6 preguntas` : `${preguntas.length} ${preguntas.length === 1 ? "pregunta" : "preguntas"}`]);
   const porPregunta = lectura.avisos.filter((a) => /^P\d/.test(a));
   return (
     <div className="rounded-2xl bg-panel-2 p-3.5">

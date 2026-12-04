@@ -301,7 +301,7 @@ export async function guardarNotasNodo(id: string, notas: string) {
 
 /** Guarda lo que pegaste de la IA: la ficha (con su examen) o solo un examen nuevo. Se vuelve a leer aquí. */
 export async function guardarFicha(id: string, texto: string): Promise<{ ok: true; estado: string; modo: Lectura["modo"]; preguntas: number } | Fallo> {
-  const lectura = leerFicha(String(texto ?? "").slice(0, 60000));
+  const lectura = leerFicha(String(texto ?? "").slice(0, 250000));
   if (lectura.faltan.length) return fallo(lectura.faltan[0]);
   const { supabase } = await requireUser();
   const { data: nodo } = await supabase.from("nodos").select("estado, ficha, repaso_proximo").eq("id", id).maybeSingle();
@@ -364,7 +364,7 @@ export async function guardarExamen(id: string, respuestas: Respuesta[]): Promis
   const { data: nodo } = await supabase.from("nodos").select("estado, repaso_nivel, examen").eq("id", id).maybeSingle();
   const examen = comoExamen(nodo?.examen);
   if (!nodo || !examen) return fallo("Este tema no tiene examen.");
-  const limpias: Respuesta[] = (Array.isArray(respuestas) ? respuestas : []).slice(0, 50).map((r) => ({
+  const limpias: Respuesta[] = (Array.isArray(respuestas) ? respuestas : []).slice(0, 300).map((r) => ({
     n: Number(r?.n) || 0,
     elegida: typeof r?.elegida === "string" ? r.elegida.slice(0, 1).toUpperCase() : undefined,
     confianza: CONFIANZAS.includes(String(r?.confianza)) ? r.confianza : undefined,

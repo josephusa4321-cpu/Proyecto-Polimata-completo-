@@ -185,8 +185,8 @@ function items(texto: string): string[] {
 /* Lector del examen                                                   */
 /* ------------------------------------------------------------------ */
 
-const RE_CAB = /^[\s>*_#]*(?:p|pregunta)\s*(\d{1,2})(?!\d)(.*)$/iu;
-const RE_CAB_NUM = /^[\s>*_#]*(\d{1,2})[.)](?!\d)(.*)$/u;
+const RE_CAB = /^[\s>*_#]*(?:p|pregunta)\s*(\d{1,3})(?!\d)(.*)$/iu;
+const RE_CAB_NUM = /^[\s>*_#]*(\d{1,3})[.)](?!\d)(.*)$/u;
 const RE_OPC = /^[\s>*_\-•]*[(\[]?([a-f])[)\].:][*_]*\s+(.+)$/iu;
 const RE_TAG =
   /^[\s>*_\-•]*(respuesta\s+correcta|correcta|respuesta\s+modelo|respuesta|soluci[oó]n|por\s*qu[eé]|porque|explicaci[oó]n|justificaci[oó]n)[*_\s]*[:：\-–—][*_\s]*(.*)$/iu;
@@ -351,7 +351,7 @@ export function leerFicha(pegado: string): Lectura {
     if (!ex.vistas) avisos.push("No vino el examen.");
   }
   if (modo === "examen" && !ex.preguntas.length) faltan.push("No encontré ninguna pregunta completa en el examen.");
-  if (ex.vistas && ex.preguntas.length < 6) avisos.push(`El examen trae ${ex.preguntas.length} de 6 preguntas completas.`);
+  if (modo === "ficha" && ex.vistas && ex.preguntas.length < 6) avisos.push(`El examen trae ${ex.preguntas.length} de 6 preguntas completas.`);
   avisos.push(...ex.avisos);
   return { modo, ficha, preguntas: ex.preguntas, faltan, avisos };
 }
@@ -488,6 +488,30 @@ const REGLAS_EXAMEN = `- P1 [abierta]: recuerdo libre. Pídeme explicar el conce
 - En las de opción, cambia de lugar la correcta. CORRECTA lleva UNA sola letra y POR QUÉ, una frase.
 - Evalúa comprensión y aplicación, no datos sueltos de memoria.`;
 
+/** Tamaños de examen que se pueden pedir. 6 es el examen corto de siempre. */
+export const TAMANOS_EXAMEN = [6, 10, 20, 50, 100];
+
+/** Reglas para un examen de `n` preguntas que no sea el de 6. */
+function reglasExamenLargo(n: number): string {
+  const abiertas = Math.max(1, Math.round(n / 4));
+  return `- ${n} preguntas en total, numeradas de P1 a P${n}, sin saltarte ninguna.
+- Unas ${abiertas} [abierta]: recuerdo libre y casos prácticos nuevos. En RESPUESTA va la respuesta modelo, breve.
+- El resto [opción]: selección múltiple DIFÍCIL, con 4 opciones (A, B, C y D). Distractores creíbles: errores típicos y conceptos vecinos. Solo una es correcta.
+- Al menos una de opción debe ser «¿Cuál de estas afirmaciones es FALSA?».
+- Mezcla los tipos; no pongas todas las abiertas juntas.
+- En las de opción, cambia de lugar la correcta. CORRECTA lleva UNA sola letra y POR QUÉ, una frase.
+- Evalúa comprensión y aplicación, no datos sueltos de memoria. No repitas la misma idea con otras palabras.`;
+}
+
+const plantillaExamenLargo = (n: number) => `## Examen
+P1 [abierta]
+(pregunta)
+RESPUESTA: (respuesta modelo)
+
+${opcionMolde(2)}
+
+(… sigue igual hasta P${n}, sin dejar ninguna a medias)`;
+
 function entrega(plantilla: string, empieza: string): string {
   return `CÓMO ENTREGARLA (lo más importante)
 1. Responde SOLO con un bloque de código ${F}text. Nada antes ni después del bloque.
@@ -618,17 +642,22 @@ ${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}`, "empieza con «## De qué
 }
 
 /** Pide un examen nuevo sobre una ficha ya guardada, sin repetir las preguntas anteriores. */
-export function promptOtroExamen(d: { titulo: string; camino?: string | null; ficha: Ficha; previas: Pregunta[] }): string {
+export function promptOtroExamen(d: { titulo: string; camino?: string | null; ficha: Ficha; previas: Pregunta[]; preguntas?: number }): string {
+  const n = Math.min(200, Math.max(1, Math.round(d.preguntas ?? 6)));
+  const corto = n === 6;
+  const muchas = n > 20
+    ? "\nSon muchas: no las acortes ni te detengas a la mitad. Si no te caben en una respuesta, entrega hasta donde puedas sin cortar ninguna pregunta y avísame con «Sigo»."
+    : "";
   const previas = d.previas.map((p) => `- ${p.texto.replace(/\s+/g, " ").slice(0, 160)}`).join("\n");
   return `Eres el tutor de un autodidacta polímata. Ya estudié «${d.titulo}»${d.camino ? ` (${d.camino})` : ""}. Esta es mi ficha:
 
 ${fichaATexto(d.ficha)}
 
-Hazme un examen NUEVO de 6 preguntas sobre este concepto. Las respondo en mi app: no me las hagas en el chat.
+Hazme un examen NUEVO de ${n} preguntas sobre este concepto. Las respondo en mi app: no me las hagas en el chat.${muchas}
 ${previas ? `No repitas estas preguntas, que ya respondí:\n${previas}\n` : ""}
-${REGLAS_EXAMEN}
+${corto ? REGLAS_EXAMEN : reglasExamenLargo(n)}
 
-${entrega(PLANTILLA_EXAMEN, "empieza con «## Examen»")}`;
+${entrega(corto ? PLANTILLA_EXAMEN : plantillaExamenLargo(n), "empieza con «## Examen»")}`;
 }
 
 /** Mensaje para la IA cuando su respuesta no se pudo leer completa. */
@@ -638,7 +667,7 @@ export function promptCorreccion(l: Lectura): string {
     return `Mi app no pudo leer bien tu examen:
 ${problemas}
 
-Corrígelo y devuélveme el examen COMPLETO, con sus 6 preguntas.
+Corrígelo y devuélveme el examen COMPLETO, con todas sus preguntas.
 
 ${entrega(PLANTILLA_EXAMEN, "empieza con «## Examen»")}`;
   return `Mi app no pudo leer bien tu ficha:
