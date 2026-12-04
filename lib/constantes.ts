@@ -5,4 +5,3 @@ export const CATEGORIAS_GASTO = [
 ];
 export const CATEGORIAS_INGRESO = ["Trabajo", "Ingresos familiares", "Otros ingresos"];
 export const CATEGORIAS_HABITO = ["Salud", "Estudio", "Personal", "Trabajo"];
-export const TIPOS_ESTUDIO = ["Curso", "Clase", "Lectura", "Video", "Práctica", "Repaso", "Proyecto"] as const;

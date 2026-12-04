@@ -1,0 +1,79 @@
+{
+  "arbol": "Manipulación, coerción y defensa",
+  "descripcion": "Manipulación, coerción y defensa esencial (Pareto): reconocer tácticas de manipulación, abuso y estafa, entender su daño y saber protegerte.",
+  "ramas": [
+    {
+      "titulo": "Qué es manipular",
+      "descripcion": "Conceptos para distinguir influencia legítima, manipulación y coerción.",
+      "temas": [
+        {"t": "Qué es la manipulación", "a": ["Manipulación"], "o": 1, "d": "Influencia oculta que explota vulnerabilidades (sesgos, emociones, necesidades) para torcer decisiones; puede usar incluso datos verdaderos."},
+        {"t": "Coerción", "a": ["Coerción"], "o": 2, "d": "Doblegar a alguien con amenazas que empeoran sus opciones; a diferencia de la manipulación, suele ser visible pero difícil de resistir."},
+        {"t": "Por qué funciona y por qué nadie es inmune", "a": ["Persuasión manipulativa"], "o": 6, "d": "Explota atajos mentales, emociones intensas, soledad y cansancio; le pasa a gente inteligente, y creerse inmune baja la guardia."},
+        {"t": "Subliminales y control mental: mitos", "a": ["Implantación encubierta de ideas: mito y riesgos"], "o": 89, "d": "El famoso «coma palomitas» de Vicary (1957) fue un invento; los efectos subliminales son pequeños y el lavado de cerebro total, un mito."}
+      ]
+    },
+    {
+      "titulo": "Abuso en relaciones",
+      "descripcion": "Tácticas de control en pareja, familia o amistad, y sus señales de alerta.",
+      "temas": [
+        {"t": "Control coercitivo", "a": ["Control coercitivo"], "o": 4, "d": "Un patrón, no un episodio: aislar, vigilar, humillar, controlar el dinero y la vida diaria del otro (Stark); en varios países es delito."},
+        {"t": "Love bombing: idealizar para atar", "a": ["Love bombing"], "o": 11, "d": "Afecto, regalos y promesas desbordados al inicio que crean apego rápido y luego se alternan con frialdad; señal de alerta, no diagnóstico."},
+        {"t": "Escalada gradual y prueba de límites", "a": ["Escalada gradual de límites"], "o": 37, "d": "Pedir poco y subir de a poco: cada concesión normaliza la siguiente; es el pie en la puerta puesto al servicio del abuso."},
+        {"t": "Refuerzo intermitente y vínculo traumático", "a": ["Refuerzo intermitente en relaciones"], "o": 13, "d": "Alternar castigo y afecto impredecible crea un apego difícil de romper; ayuda a entender por qué cuesta salir de una relación abusiva."},
+        {"t": "Gaslighting", "a": ["Gaslighting"], "o": 10, "d": "Negar hechos evidentes hasta que la víctima dude de su memoria y percepción; también lo hacen instituciones que niegan lo ocurrido."},
+        {"t": "Culpa, vergüenza y chantaje emocional", "a": ["Chantaje emocional"], "o": 64, "d": "Usar miedo, obligación y culpa («si me quisieras…») para doblegar tus límites; nombrar el patrón ayuda a sostener un no."},
+        {"t": "Aislamiento de la red de apoyo", "a": ["Aislamiento social"], "o": 31, "d": "Alejar a alguien de amigos, familia y fuentes propias lo deja sin contraste ni ayuda: táctica central del abuso y de las sectas."},
+        {"t": "DARVO: negar, atacar, invertir los papeles", "a": ["DARVO"], "o": 19, "d": "Ante una denuncia, el agresor niega, ataca y se presenta como víctima (Freyd); los estudios muestran que hace dudar de la víctima real."},
+        {"t": "Grooming", "a": ["Grooming"], "o": 36, "d": "Proceso gradual con que un agresor gana la confianza de un menor o persona vulnerable y de su entorno para abusar y asegurar silencio."}
+      ]
+    },
+    {
+      "titulo": "Presión en decisiones y consumo",
+      "descripcion": "Tácticas para que decidas rápido, sin comparar o en contra de tu interés.",
+      "temas": [
+        {"t": "Falsa urgencia y escasez artificial", "a": ["Falsa urgencia"], "o": 45, "d": "Plazos y existencias inventados para que decidas antes de pensar; la prisa impuesta es una de las señales más comunes de estafa."},
+        {"t": "Menús amañados: controlar las alternativas", "a": ["Control de alternativas"], "o": 48, "d": "Quien define las opciones decide de antemano: presentar dos salidas cuando hay más (falso dilema) o esconder la de no hacer nada."},
+        {"t": "Cebo y cambio, costos ocultos y letra pequeña", "a": ["Bait-and-switch"], "o": 43, "d": "Atraer con una oferta y cambiar las condiciones cuando ya aceptaste: precio inicial bajo (low-ball), cargos ocultos o términos enredados."},
+        {"t": "Dark patterns", "a": ["Dark patterns"], "o": 52, "d": "Interfaces hechas para que hagas lo que no querías: suscripciones imposibles de cancelar, culpa al rechazar, casillas premarcadas."}
+      ]
+    },
+    {
+      "titulo": "Estafas e ingeniería social",
+      "descripcion": "Cómo operan los engaños más comunes y cuáles son sus señales de alerta.",
+      "temas": [
+        {"t": "Ingeniería social", "a": ["Social engineering"], "o": 74, "d": "Manipular personas para obtener accesos, dinero o datos; explota confianza, autoridad y urgencia, y está detrás de muchos ciberataques."},
+        {"t": "Phishing y suplantación", "a": ["Phishing persuasion"], "o": 75, "d": "Correos, mensajes y llamadas que se hacen pasar por bancos, jefes o soporte con un pretexto creíble; con IA son más pulidos y personales."},
+        {"t": "Anatomía del timo", "a": ["Confidence trick"], "o": 77, "d": "Ganar confianza, dejar ganar algo pequeño, subir la apuesta y desaparecer; lo ya invertido (costo hundido) hace que la víctima siga pagando."},
+        {"t": "Estafas románticas", "a": ["Romance scam mechanics: defensa"], "o": 76, "d": "Perfiles falsos que enamoran durante semanas y luego piden dinero o «inversiones» cripto; no envíes dinero a quien no conoces en persona."},
+        {"t": "Pirámides y esquemas Ponzi", "a": [], "nuevo": true, "d": "Pagan «ganancias» con el dinero de los nuevos inversionistas y colapsan; en Colombia, las pirámides de 2008 (DRFE, DMG) afectaron a miles."},
+        {"t": "Deepfakes y pruebas fabricadas", "a": ["Testimonio fabricado"], "o": 91, "d": "Audios, videos, capturas o testigos falsos para engañar, extorsionar o incriminar; con IA son baratos, así que verifica el origen."}
+      ]
+    },
+    {
+      "titulo": "Grupos y organizaciones",
+      "descripcion": "Manipulación y abuso a escala de grupos, empresas y espacio público.",
+      "temas": [
+        {"t": "Acoso laboral y abuso de poder", "a": ["Abuso de poder"], "o": 5, "d": "Usar la jerarquía para humillar, aislar o presionar de forma persistente; en Colombia la Ley 1010 de 2006 lo define y sanciona."},
+        {"t": "Chivo expiatorio", "a": ["Scapegoating"], "o": 72, "d": "Culpar a una persona o grupo de los problemas para unir al resto y desviar responsabilidades; común en empresas y en política."},
+        {"t": "Represalias contra disidentes y denunciantes", "a": ["Isolation of dissenters"], "o": 86, "d": "Marginar, desacreditar o castigar a quien cuestiona o denuncia para disciplinar al resto; señal de una cultura que tapa abusos."},
+        {"t": "Campañas de desprestigio", "a": ["Smear campaign"], "o": 87, "d": "Difundir acusaciones, rumores o medias verdades para destruir la credibilidad de alguien; suelen ser coordinadas y difíciles de desmentir."},
+        {"t": "Astroturfing", "a": ["Astroturfing"], "o": 73, "d": "Simular apoyo ciudadano espontáneo con cuentas falsas, bots o grupos pagados; se detecta por la coordinación más que por el contenido."},
+        {"t": "Influencia sectaria", "a": ["Cultic influence"], "o": 68, "d": "Grupos que controlan información, entorno y relaciones para moldear identidad y lealtad (Lifton); dónde empieza lo sectario se discute."}
+      ]
+    },
+    {
+      "titulo": "Defensa",
+      "descripcion": "Hábitos y herramientas para proteger tu juicio, tu tiempo y tus vínculos.",
+      "temas": [
+        {"t": "La pausa: no decidir en caliente", "a": ["Defensa: pausa obligatoria"], "o": 93, "d": "Ninguna decisión importante en el momento, con sueño o bajo estrés: el tiempo desarma la urgencia fabricada, motor de muchas estafas."},
+        {"t": "Verificar por un canal propio", "a": ["Defensa: verificación de afirmaciones"], "o": 95, "d": "Comprueba quién te contacta y lo que afirma por un canal que tú eliges (el número oficial), nunca por el que te dan."},
+        {"t": "Segunda opinión independiente", "a": ["Defensa: segunda opinión independiente"], "o": 94, "d": "Consulta a alguien de confianza sin interés en el asunto; que te pidan secreto para que no lo hagas es una señal de alerta."},
+        {"t": "Separar hecho, interpretación y presión", "a": ["Defensa: distinguir hecho, interpretación y presión"], "o": 102, "d": "Distinguir qué pasó, qué te dicen que significa y qué te piden hacer ayuda a ver dónde está la manipulación."},
+        {"t": "El derecho a decir no", "a": ["Defensa: derecho a decir no"], "o": 98, "d": "Puedes negarte sin justificarte; fijar antes tu límite y tu punto de retirada hace más fácil sostenerlo bajo presión."},
+        {"t": "Cuidar tu red de apoyo", "a": ["Defensa: preservar red de apoyo"], "o": 97, "d": "Mantener vínculos y fuentes propias protege del aislamiento, que suele acompañar al abuso prolongado y a las sectas."},
+        {"t": "Documentar patrones", "a": ["Defensa: documentar patrones"], "o": 104, "d": "Registrar con fechas hechos, mensajes y testigos protege tu memoria frente al gaslighting y sirve para denunciar."},
+        {"t": "Reducir la exposición al chantaje", "a": ["Defensa: reducir exposición a chantaje"], "o": 105, "d": "Protege imágenes íntimas, datos y secretos; ante una extorsión, pagar suele traer más exigencias: corta contacto, guarda pruebas y denuncia."}
+      ]
+    }
+  ]
+}

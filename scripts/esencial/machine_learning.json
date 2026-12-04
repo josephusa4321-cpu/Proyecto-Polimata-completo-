@@ -1,0 +1,736 @@
+{
+  "arbol": "Machine Learning y Modelado Predictivo",
+  "descripcion": "Machine Learning y Modelado Predictivo esencial (Pareto): lo que un profesional de ML usa a diario para construir, validar y explicar modelos predictivos.",
+  "ramas": [
+    {
+      "titulo": "Fundamentos del aprendizaje",
+      "descripcion": "Qué significa aprender de datos y por qué un modelo generaliza o falla.",
+      "temas": [
+        {
+          "t": "Predicción, estimación y decisión",
+          "a": [
+            "Predicción, estimación y decisión: tres objetivos distintos"
+          ],
+          "o": 1,
+          "d": "Aclarar si buscas predecir, estimar un efecto o decidir una acción; cada objetivo pide modelos y evaluación distintos."
+        },
+        {
+          "t": "Función de pérdida y riesgo empírico",
+          "a": [
+            "Riesgo esperado y función de pérdida"
+          ],
+          "o": 2,
+          "d": "Entrenar es minimizar el error promedio en tus datos como sustituto del error esperado en datos futuros."
+        },
+        {
+          "t": "Generalización fuera de muestra",
+          "a": [
+            "Generalización fuera de muestra"
+          ],
+          "o": 4,
+          "d": "Lo que importa es el desempeño en datos nuevos, no en los de entrenamiento; todo el ML gira en torno a esa diferencia."
+        },
+        {
+          "t": "Trade-off sesgo-varianza",
+          "a": [
+            "Bias-variance trade-off en aprendizaje supervisado"
+          ],
+          "o": 5,
+          "d": "El error viene de modelos demasiado simples (sesgo) o demasiado sensibles a la muestra (varianza); hay que equilibrarlos."
+        },
+        {
+          "t": "Capacidad, sobreajuste y subajuste",
+          "a": [
+            "Capacidad del modelo"
+          ],
+          "o": 9,
+          "d": "Cuánta complejidad puede ajustar un modelo: poca subajusta, demasiada memoriza ruido; la regularización y más datos la controlan."
+        },
+        {
+          "t": "Sesgo inductivo y No Free Lunch",
+          "a": [
+            "Inductive bias"
+          ],
+          "o": 8,
+          "d": "Cada algoritmo trae supuestos propios y ninguno gana en todos los problemas; por eso se compara siempre contra un baseline simple."
+        },
+        {
+          "t": "ML centrado en los datos",
+          "a": [
+            "Data-centric versus model-centric ML"
+          ],
+          "o": 15,
+          "d": "Mejorar etiquetas, limpieza y cobertura de los datos suele rendir más que cambiar de algoritmo o afinar hiperparámetros."
+        }
+      ]
+    },
+    {
+      "titulo": "Métricas de evaluación",
+      "descripcion": "Cómo medir si un modelo sirve y qué esconde cada métrica.",
+      "temas": [
+        {
+          "t": "Métrica versus función de pérdida",
+          "a": [
+            "Métrica versus función de pérdida"
+          ],
+          "o": 35,
+          "d": "La pérdida guía el entrenamiento y la métrica refleja el objetivo real; no siempre coinciden y hay que elegir ambas con cuidado."
+        },
+        {
+          "t": "Accuracy y tasas base",
+          "a": [
+            "Accuracy y base rates"
+          ],
+          "o": 36,
+          "d": "Con 1 % de fraude, decir siempre «no es fraude» da 99 % de accuracy; por eso se compara siempre con la tasa base."
+        },
+        {
+          "t": "Precision, recall y matriz de confusión",
+          "a": [
+            "Precision y dependencia de prevalencia"
+          ],
+          "o": 37,
+          "d": "Precision mide qué fracción de tus alertas acierta y recall qué fracción de los casos reales detectas; su balance depende de costos."
+        },
+        {
+          "t": "F1 y F-beta",
+          "a": [
+            "F1 score"
+          ],
+          "o": 40,
+          "d": "Resumen de precision y recall en un solo número; F-beta da más peso a uno u otro según qué error cueste más."
+        },
+        {
+          "t": "Curva ROC y ROC-AUC",
+          "a": [
+            "ROC-AUC"
+          ],
+          "o": 43,
+          "d": "Mide qué tan bien el modelo ordena positivos por encima de negativos en todos los umbrales; con mucho desbalance puede verse optimista."
+        },
+        {
+          "t": "Curva precision-recall y PR-AUC",
+          "a": [
+            "PR-AUC"
+          ],
+          "o": 45,
+          "d": "Preferible a ROC cuando la clase positiva es rara (fraude, fallas), porque refleja el costo de los falsos positivos."
+        },
+        {
+          "t": "Log-loss y Brier score",
+          "a": [
+            "Log-loss"
+          ],
+          "o": 46,
+          "d": "Evalúan las probabilidades y no solo el orden; son reglas de puntuación propias que premian probabilidades honestas."
+        },
+        {
+          "t": "Métricas de regresión: MAE y RMSE",
+          "a": [
+            "RMSE en forecasting"
+          ],
+          "o": 240,
+          "d": "MAE mide el error típico y RMSE castiga más los errores grandes; elegir entre ellas define qué errores toleras más."
+        }
+      ]
+    },
+    {
+      "titulo": "Modelos lineales",
+      "descripcion": "Los modelos más simples e interpretables, y el primer baseline de todo proyecto.",
+      "temas": [
+        {
+          "t": "Regresión lineal",
+          "a": [
+            "Regresión lineal como predictor condicional"
+          ],
+          "o": 95,
+          "d": "Predice un número como suma ponderada de variables; rápida, interpretable y el baseline obligatorio en regresión."
+        },
+        {
+          "t": "Ridge (regularización L2)",
+          "a": [
+            "Ridge regression"
+          ],
+          "o": 101,
+          "d": "Encoge los coeficientes para reducir la varianza y tolerar variables correlacionadas, a cambio de un poco de sesgo."
+        },
+        {
+          "t": "Lasso y Elastic Net",
+          "a": [
+            "Lasso regression"
+          ],
+          "o": 102,
+          "d": "La penalización L1 lleva coeficientes a cero y así selecciona variables; Elastic Net la combina con L2 para ganar estabilidad."
+        },
+        {
+          "t": "Regresión logística",
+          "a": [
+            "Logistic regression"
+          ],
+          "o": 105,
+          "d": "El clasificador lineal de referencia: da probabilidades, se interpreta con odds y es el primer baseline en clasificación."
+        },
+        {
+          "t": "Modelos lineales generalizados (GLM)",
+          "a": [
+            "Generalized Linear Models"
+          ],
+          "o": 104,
+          "d": "Extienden la regresión lineal a conteos, proporciones o montos positivos con una función de enlace (Poisson, logística, gamma)."
+        }
+      ]
+    },
+    {
+      "titulo": "Árboles y ensembles",
+      "descripcion": "La caja de herramientas dominante en datos tabulares.",
+      "temas": [
+        {
+          "t": "Árboles de decisión",
+          "a": [
+            "Decision trees"
+          ],
+          "o": 119,
+          "d": "Parten los datos con preguntas sí/no sobre las variables; fáciles de leer, pero solos sobreajustan y son inestables."
+        },
+        {
+          "t": "Random Forest",
+          "a": [
+            "Random Forest"
+          ],
+          "o": 125,
+          "d": "Promedia muchos árboles entrenados con muestras y variables al azar (bagging); robusto, con poca afinación y error out-of-bag."
+        },
+        {
+          "t": "Gradient boosting",
+          "a": [
+            "Gradient Boosting"
+          ],
+          "o": 128,
+          "d": "Suma árboles pequeños donde cada uno corrige los errores de los anteriores; suele ser el modelo más preciso en datos tabulares."
+        },
+        {
+          "t": "Hiperparámetros clave del boosting",
+          "a": [
+            "Learning rate en boosting"
+          ],
+          "o": 130,
+          "d": "Learning rate, número de árboles, profundidad y subsampling deciden el resultado; el early stopping evita sobreajustar."
+        },
+        {
+          "t": "XGBoost",
+          "a": [
+            "XGBoost"
+          ],
+          "o": 132,
+          "d": "La librería que popularizó el boosting en la industria: regularizada, rápida y con manejo nativo de valores faltantes."
+        },
+        {
+          "t": "LightGBM",
+          "a": [
+            "LightGBM"
+          ],
+          "o": 133,
+          "d": "Boosting con histogramas y crecimiento por hojas: muy rápido en datos grandes, pero sobreajusta con facilidad en datasets pequeños."
+        },
+        {
+          "t": "CatBoost",
+          "a": [
+            "CatBoost"
+          ],
+          "o": 134,
+          "d": "Boosting que codifica variables categóricas con estadísticas ordenadas del objetivo, lo que reduce la fuga y el trabajo manual."
+        },
+        {
+          "t": "Stacking y ensambles de modelos",
+          "a": [
+            "Stacking"
+          ],
+          "o": 140,
+          "d": "Combinar varios modelos con un metamodelo entrenado sobre sus predicciones fuera de fold; suma precisión a cambio de complejidad."
+        },
+        {
+          "t": "Modelos fundacionales tabulares (TabPFN)",
+          "a": [
+            "Tabular foundation models"
+          ],
+          "o": 311,
+          "d": "Redes preentrenadas que predicen en tablas pequeñas por aprendizaje en contexto; con unos miles de filas ya compiten con el boosting."
+        }
+      ]
+    },
+    {
+      "titulo": "Ingeniería de features",
+      "descripcion": "Convertir datos crudos en variables que el modelo pueda aprovechar.",
+      "temas": [
+        {
+          "t": "Escalamiento y estandarización",
+          "a": [
+            "Standardization versus normalization"
+          ],
+          "o": 66,
+          "d": "Llevar variables a escalas comparables (z-score, min-max); clave en modelos regularizados, kNN y redes, irrelevante en árboles."
+        },
+        {
+          "t": "One-hot encoding",
+          "a": [
+            "One-hot encoding"
+          ],
+          "o": 69,
+          "d": "Convertir cada categoría en una columna binaria; simple y seguro, pero multiplica columnas con categorías de alta cardinalidad."
+        },
+        {
+          "t": "Target encoding",
+          "a": [
+            "Target encoding"
+          ],
+          "o": 70,
+          "d": "Reemplazar cada categoría por el promedio del objetivo; potente en alta cardinalidad, pero filtra información si no se hace por folds."
+        },
+        {
+          "t": "Valores faltantes: imputación e indicadores",
+          "a": [
+            "Imputación orientada a predicción"
+          ],
+          "o": 89,
+          "d": "Imputar dentro del pipeline y añadir indicadores de faltante, porque que un dato falte también puede ser información."
+        },
+        {
+          "t": "Transformaciones: log, Box-Cox y Yeo-Johnson",
+          "a": [
+            "Power transforms"
+          ],
+          "o": 67,
+          "d": "Reducen la asimetría y estabilizan la varianza de variables u objetivos sesgados, como ingresos, precios o tiempos."
+        },
+        {
+          "t": "Selección de features",
+          "a": [
+            "Feature selection embedded methods"
+          ],
+          "o": 83,
+          "d": "Quedarse con las variables útiles (filtros, wrappers, L1 o importancia en árboles) para ganar simplicidad y robustez."
+        }
+      ]
+    },
+    {
+      "titulo": "Validación, fugas y ajuste",
+      "descripcion": "Estimar el desempeño real sin engañarte y ajustar el modelo sin hacer trampa.",
+      "temas": [
+        {
+          "t": "Train, validation y test",
+          "a": [
+            "Train, validation y test como roles conceptuales"
+          ],
+          "o": 16,
+          "d": "Entrenar, elegir y estimar el desempeño final con datos separados; el test se toca una sola vez, al final."
+        },
+        {
+          "t": "Target leakage",
+          "a": [
+            "Target leakage"
+          ],
+          "o": 20,
+          "d": "Usar variables que contienen el resultado o que no existirán al momento de predecir; da métricas brillantes y un modelo inútil."
+        },
+        {
+          "t": "Fugas en el pipeline de preprocesamiento",
+          "a": [
+            "Feature leakage por pipeline"
+          ],
+          "o": 21,
+          "d": "Escalar, imputar o seleccionar con todos los datos antes de partirlos filtra información; todo se ajusta solo con el train."
+        },
+        {
+          "t": "Fugas temporales",
+          "a": [
+            "Temporal leakage"
+          ],
+          "o": 18,
+          "d": "Entrenar con información posterior al momento de la predicción; con datos en el tiempo, la partición debe respetar el orden."
+        },
+        {
+          "t": "Validación cruzada k-fold y estratificada",
+          "a": [
+            "K-fold cross-validation"
+          ],
+          "o": 24,
+          "d": "Rotar qué parte de los datos valida para estimar mejor el desempeño; la versión estratificada conserva la proporción de clases."
+        },
+        {
+          "t": "Validación cruzada por grupos",
+          "a": [
+            "Group cross-validation"
+          ],
+          "o": 26,
+          "d": "Mantener en el mismo fold todos los registros de un cliente o paciente, para no premiar que el modelo los memorice."
+        },
+        {
+          "t": "Grid search y random search",
+          "a": [
+            "Random search"
+          ],
+          "o": 303,
+          "d": "Probar combinaciones de hiperparámetros; con el mismo presupuesto, random search suele explorar mejor que una grilla."
+        },
+        {
+          "t": "Optimización bayesiana de hiperparámetros",
+          "a": [
+            "Bayesian optimization"
+          ],
+          "o": 304,
+          "d": "Usa los resultados previos para elegir la siguiente configuración a probar (TPE, procesos gaussianos), como hace Optuna."
+        },
+        {
+          "t": "Nested cross-validation",
+          "a": [
+            "Nested cross-validation"
+          ],
+          "o": 32,
+          "d": "Un CV interno elige hiperparámetros y otro externo estima el desempeño, para no evaluar con los datos que usaste para elegir."
+        },
+        {
+          "t": "Sobreajuste a la validación",
+          "a": [
+            "Leaderboard overfitting"
+          ],
+          "o": 310,
+          "d": "Probar muchas variantes contra el mismo conjunto de validación o leaderboard termina ajustando su ruido e infla el resultado."
+        }
+      ]
+    },
+    {
+      "titulo": "Umbrales, desbalance y calibración",
+      "descripcion": "Pasar de puntajes a decisiones: umbrales, clases raras y probabilidades confiables.",
+      "temas": [
+        {
+          "t": "Elegir el umbral de decisión",
+          "a": [
+            "Threshold selection"
+          ],
+          "o": 54,
+          "d": "El 0,5 rara vez es el umbral correcto: se elige según costos, prevalencia y cuántos casos puedes atender."
+        },
+        {
+          "t": "Desbalance de clases como problema de decisión",
+          "a": [
+            "Class imbalance como problema de decisión"
+          ],
+          "o": 144,
+          "d": "Más que «arreglar» los datos, el desbalance se maneja con métricas adecuadas, probabilidades calibradas y un buen umbral."
+        },
+        {
+          "t": "Pesos de clase",
+          "a": [
+            "Class weights"
+          ],
+          "o": 137,
+          "d": "Dar más peso en la pérdida a los errores de la clase rara; alternativa simple al remuestreo, aunque también descalibra."
+        },
+        {
+          "t": "Remuestreo y SMOTE",
+          "a": [
+            "SMOTE"
+          ],
+          "o": 147,
+          "d": "Submuestrear, sobremuestrear o crear ejemplos sintéticos de la minoría (SMOTE); a veces ayuda, pero distorsiona las probabilidades."
+        },
+        {
+          "t": "Calibración versus discriminación",
+          "a": [
+            "Calibration versus discrimination"
+          ],
+          "o": 49,
+          "d": "Ordenar bien (AUC alto) no garantiza probabilidades correctas: si el modelo dice 70 %, debería acertar cerca del 70 % de las veces."
+        },
+        {
+          "t": "Diagrama de confiabilidad y ECE",
+          "a": [
+            "Reliability diagram"
+          ],
+          "o": 50,
+          "d": "Comparar la probabilidad predicha con la frecuencia observada por tramos para ver si el modelo está sobre o subconfiado."
+        },
+        {
+          "t": "Platt scaling y regresión isotónica",
+          "a": [
+            "Platt scaling"
+          ],
+          "o": 150,
+          "d": "Recalibrar las probabilidades de un modelo ya entrenado con datos aparte; Platt es paramétrico y la isotónica, más flexible."
+        }
+      ]
+    },
+    {
+      "titulo": "Incertidumbre y robustez",
+      "descripcion": "Saber cuándo no confiar en una predicción y por qué los modelos fallan fuera del laboratorio.",
+      "temas": [
+        {
+          "t": "Incertidumbre aleatoria y epistémica",
+          "a": [
+            "Aleatoric uncertainty"
+          ],
+          "o": 154,
+          "d": "Ruido propio de los datos que no se reduce, versus desconocimiento del modelo que sí baja con más datos; se tratan distinto."
+        },
+        {
+          "t": "Intervalos de predicción y regresión cuantílica",
+          "a": [
+            "Prediction intervals"
+          ],
+          "o": 157,
+          "d": "Dar un rango probable en vez de un solo número; la regresión cuantílica (pinball loss) es una forma directa de construirlos."
+        },
+        {
+          "t": "Conformal prediction",
+          "a": [
+            "Conformal prediction"
+          ],
+          "o": 159,
+          "d": "Envuelve cualquier modelo para dar intervalos o conjuntos con cobertura garantizada, siempre que la distribución no cambie."
+        },
+        {
+          "t": "Predicción selectiva y abstención",
+          "a": [
+            "Selective prediction"
+          ],
+          "o": 166,
+          "d": "Dejar que el modelo se abstenga en los casos dudosos y los pase a una persona: menos cobertura a cambio de menos errores."
+        },
+        {
+          "t": "Ruido en las etiquetas",
+          "a": [
+            "Label noise"
+          ],
+          "o": 186,
+          "d": "Etiquetas erróneas, al azar o sistemáticas, limitan a cualquier modelo; detectarlas y corregirlas suele rendir más que cambiar de algoritmo."
+        },
+        {
+          "t": "Correlaciones espurias y shortcut learning",
+          "a": [
+            "Spurious correlations"
+          ],
+          "o": 191,
+          "d": "El modelo aprende atajos que funcionan en tus datos pero fallan fuera de ellos, como reconocer el hospital en vez de la enfermedad."
+        }
+      ]
+    },
+    {
+      "titulo": "Interpretabilidad y equidad",
+      "descripcion": "Explicar qué hace un modelo y revisar a quién beneficia o perjudica.",
+      "temas": [
+        {
+          "t": "Explicaciones globales y locales",
+          "a": [
+            "Global versus local explanations"
+          ],
+          "o": 317,
+          "d": "Cómo se comporta el modelo en general versus por qué tomó una decisión concreta; responden preguntas distintas."
+        },
+        {
+          "t": "Importancia por permutación",
+          "a": [
+            "Permutation Feature Importance"
+          ],
+          "o": 324,
+          "d": "Cuánto empeora el modelo si barajas una variable; simple y agnóstica al modelo, pero engañosa con variables correlacionadas."
+        },
+        {
+          "t": "Valores SHAP",
+          "a": [
+            "SHAP values"
+          ],
+          "o": 318,
+          "d": "Reparten cada predicción entre las variables usando valores de Shapley; la herramienta más usada para explicar modelos tabulares."
+        },
+        {
+          "t": "PDP, ICE y ALE",
+          "a": [
+            "Partial Dependence Plots"
+          ],
+          "o": 321,
+          "d": "Muestran cómo cambia la predicción al mover una variable; ALE evita los casos irreales que PDP inventa con variables correlacionadas."
+        },
+        {
+          "t": "Explicaciones contrafactuales",
+          "a": [
+            "Counterfactual explanations"
+          ],
+          "o": 326,
+          "d": "Qué tendría que cambiar para obtener otro resultado («con más ingreso te aprobaban»); da a las personas un camino de acción."
+        },
+        {
+          "t": "Interpretabilidad no es causalidad",
+          "a": [
+            "Interpretability versus causality"
+          ],
+          "o": 329,
+          "d": "Que una variable pese en el modelo no implica que cambiarla cambie el resultado real; eso exige inferencia causal."
+        },
+        {
+          "t": "Evaluación por subgrupos",
+          "a": [
+            "Slice-based evaluation"
+          ],
+          "o": 194,
+          "d": "Medir el desempeño por segmentos (región, sexo, edad) y en el peor grupo: el promedio puede ocultar dónde el modelo falla."
+        },
+        {
+          "t": "Métricas de equidad",
+          "a": [],
+          "nuevo": true,
+          "d": "Paridad demográfica, igualdad de oportunidades y calibración por grupo: criterios de justicia que en general no pueden cumplirse a la vez."
+        }
+      ]
+    },
+    {
+      "titulo": "Aprendizaje no supervisado",
+      "descripcion": "Encontrar estructura en datos sin etiquetas.",
+      "temas": [
+        {
+          "t": "Clustering: k-means, jerárquico y DBSCAN",
+          "a": [],
+          "nuevo": true,
+          "d": "Agrupar observaciones parecidas sin etiquetas, p. ej. para segmentar clientes; cada método asume una forma distinta de grupo."
+        },
+        {
+          "t": "Visualizar en baja dimensión: t-SNE y UMAP",
+          "a": [],
+          "nuevo": true,
+          "d": "Proyecciones no lineales para ver grupos en 2D; sirven para explorar, pero las distancias y tamaños que muestran engañan."
+        },
+        {
+          "t": "Detección de anomalías",
+          "a": [
+            "Outlier versus OOD"
+          ],
+          "o": 177,
+          "d": "Encontrar casos raros sin etiquetas (fraude, fallas) con Isolation Forest o LOF, y distinguirlos de datos de otro dominio."
+        }
+      ]
+    },
+    {
+      "titulo": "Series de tiempo",
+      "descripcion": "Pronosticar con datos ordenados en el tiempo, de los métodos clásicos al machine learning.",
+      "temas": [
+        {
+          "t": "Tendencia, estacionalidad y ciclo",
+          "a": [
+            "Tendencia, estacionalidad y ciclo"
+          ],
+          "o": 198,
+          "d": "Descomponer una serie en su dirección de largo plazo, los patrones que se repiten y las oscilaciones irregulares."
+        },
+        {
+          "t": "Baselines: naive y naive estacional",
+          "a": [
+            "Seasonal naive baseline"
+          ],
+          "o": 247,
+          "d": "Repetir el último valor o el de la temporada anterior; si tu modelo no les gana, todavía no sirve."
+        },
+        {
+          "t": "ARIMA y SARIMA",
+          "a": [
+            "ARIMA"
+          ],
+          "o": 211,
+          "d": "Modelan la serie, diferenciada hasta ser estacionaria, con sus rezagos y errores pasados; SARIMA añade la estacionalidad."
+        },
+        {
+          "t": "Suavizamiento exponencial y Holt-Winters",
+          "a": [
+            "Exponential smoothing"
+          ],
+          "o": 213,
+          "d": "Promedios que pesan más lo reciente, con componentes de tendencia y estacionalidad; simples y muy competitivos."
+        },
+        {
+          "t": "Modelos globales con machine learning",
+          "a": [
+            "Global forecasting models"
+          ],
+          "o": 234,
+          "d": "Un solo modelo (p. ej. LightGBM con rezagos y ventanas móviles) entrenado con muchas series; fue clave en competencias como la M5."
+        },
+        {
+          "t": "Backtesting y validación walk-forward",
+          "a": [
+            "Backtesting temporal"
+          ],
+          "o": 246,
+          "d": "Evaluar en varios cortes históricos sucesivos, simulando el uso real del modelo, y no con k-fold aleatorio."
+        },
+        {
+          "t": "Métricas de forecasting: MAPE, WAPE y MASE",
+          "a": [
+            "MAPE y sus patologías"
+          ],
+          "o": 241,
+          "d": "MAPE explota con valores cercanos a cero y es asimétrico; WAPE y MASE son alternativas más robustas."
+        },
+        {
+          "t": "Forecasting probabilístico",
+          "a": [
+            "Probabilistic forecasting"
+          ],
+          "o": 236,
+          "d": "Pronosticar cuantiles o distribuciones en vez de un número, porque decisiones como el inventario dependen del riesgo."
+        },
+        {
+          "t": "Modelos fundacionales para series de tiempo",
+          "a": [
+            "Time-series foundation models"
+          ],
+          "o": 255,
+          "d": "Modelos preentrenados con grandes colecciones de series (Chronos, TimesFM) que pronostican sin reentrenar; baseline fuerte, no universal."
+        }
+      ]
+    },
+    {
+      "titulo": "Ranking y recomendación",
+      "descripcion": "Ordenar y recomendar ítems a partir del comportamiento de los usuarios.",
+      "temas": [
+        {
+          "t": "Filtrado colaborativo y factorización de matrices",
+          "a": [
+            "Collaborative filtering"
+          ],
+          "o": 275,
+          "d": "Recomendar según lo que hicieron usuarios parecidos; la factorización de matrices lo resume en embeddings de usuarios e ítems."
+        },
+        {
+          "t": "Generación de candidatos y ranking",
+          "a": [
+            "Candidate generation versus ranking"
+          ],
+          "o": 279,
+          "d": "Arquitectura en dos etapas: recuperar rápido cientos de candidatos (p. ej. con two-tower) y reordenarlos con un modelo más fino."
+        },
+        {
+          "t": "Learning to rank",
+          "a": [
+            "Learning to rank"
+          ],
+          "o": 268,
+          "d": "Entrenar para optimizar el orden de una lista (pointwise, pairwise o listwise) y no cada ítem por separado."
+        },
+        {
+          "t": "Métricas de ranking: NDCG y MAP",
+          "a": [
+            "NDCG"
+          ],
+          "o": 60,
+          "d": "Miden si lo relevante aparece arriba en la lista, con descuento por posición; son el estándar en búsqueda y recomendación."
+        },
+        {
+          "t": "Cold start y feedback loops",
+          "a": [
+            "Cold start en recomendación"
+          ],
+          "o": 285,
+          "d": "Usuarios e ítems nuevos sin historial, y recomendadores que aprenden de sus propias sugerencias y sesgan los datos futuros."
+        }
+      ]
+    }
+  ]
+}

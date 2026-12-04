@@ -1,0 +1,70 @@
+{
+  "arbol": "Comunicación estratégica, narrativa y señales",
+  "descripcion": "Comunicación estratégica, narrativa y señales esencial (Pareto): mensajes claros, señales creíbles, buena conversación, encuadres y defensa ante la distorsión.",
+  "ramas": [
+    {
+      "titulo": "Fundamentos",
+      "descripcion": "Objetivo, audiencia, mensaje y canal: la base de comunicar con propósito.",
+      "temas": [
+        {"t": "Comunicación estratégica", "a": ["Comunicación estratégica"], "o": 1, "d": "Comunicar con un fin: qué quieres que la audiencia sepa, sienta o haga, y cómo sabrás si lo lograste."},
+        {"t": "Audiencia", "a": ["Audiencia"], "o": 3, "d": "Todo empieza por quien escucha: qué sabe, qué le importa y qué ya cree; el mismo mensaje no sirve para todos."},
+        {"t": "Mensaje central", "a": ["Mensaje"], "o": 2, "d": "Una idea clara que la audiencia pueda recordar y repetir; todo lo demás es apoyo, y sin ella el mensaje se dispersa."},
+        {"t": "Canal y contexto", "a": ["Canal"], "o": 4, "d": "El medio y la situación cambian el significado: lo dicho en público, en privado, en persona o por escrito no pesa igual."}
+      ]
+    },
+    {
+      "titulo": "Señales y credibilidad",
+      "descripcion": "Cuándo un mensaje cambia lo que otros creen y cuándo es solo ruido.",
+      "temas": [
+        {"t": "Señal y ruido", "a": ["Señal"], "o": 7, "d": "Una señal es información que cambia lo que otros creen; distinguirla del ruido de fondo es la base para emitir y leer mensajes."},
+        {"t": "Señal costosa", "a": ["Señal costosa"], "o": 9, "d": "Una señal es creíble cuando sería caro fingirla (Spence, Zahavi): un título exigente o una garantía generosa dicen más que las palabras."},
+        {"t": "Cheap talk: palabras sin costo", "a": ["Cheap talk"], "o": 11, "d": "Palabras que no cuesta decir informan más cuanto más alineados están los intereses de quien habla y quien escucha (Crawford y Sobel)."},
+        {"t": "Señales separadoras y agrupadoras", "a": ["Separating signal"], "o": 13, "d": "Una señal separa cuando solo ciertos tipos pueden emitirla; si todos la emiten por igual (agrupación), deja de informar."},
+        {"t": "Actos versus declaraciones", "a": ["Actos versus declaraciones"], "o": 16, "d": "Lo que alguien hace, sobre todo si le cuesta, pesa más que lo que dice; la coherencia entre ambos construye credibilidad."}
+      ]
+    },
+    {
+      "titulo": "Conversación",
+      "descripcion": "Escuchar, preguntar, callar a tiempo y cuidar la imagen del otro.",
+      "temas": [
+        {"t": "Escucha activa y resumen", "a": ["Escucha activa"], "o": 41, "d": "Atender, parafrasear y resumir lo que el otro dijo demuestra comprensión, corrige malentendidos y le da razones para escucharte."},
+        {"t": "Preguntas abiertas y calibradas", "a": ["Pregunta calibrada"], "o": 39, "d": "Preguntas de 'qué' y 'cómo' que invitan al otro a explicar y a resolver contigo, en vez de cerrarlo a un sí o un no."},
+        {"t": "Preguntas de seguimiento", "a": ["Pregunta de seguimiento"], "o": 40, "d": "Preguntar más sobre lo que el otro acaba de decir aumenta cuánto le agradas, según experimentos de conversación (Huang y colegas)."},
+        {"t": "El silencio como información", "a": ["Silencio como información"], "o": 20, "d": "Callar también comunica y deja espacio para que el otro hable, pero su significado cambia mucho entre culturas y situaciones."},
+        {"t": "Facework: cuidar la imagen propia y ajena", "a": ["Facework"], "o": 73, "d": "Todos protegemos la imagen que proyectamos (Goffman; Brown y Levinson); dejar que el otro salve la cara facilita acuerdos y relaciones."}
+      ]
+    },
+    {
+      "titulo": "Encuadre y lenguaje",
+      "descripcion": "Cómo las palabras y los marcos orientan conclusiones, y cómo notarlo.",
+      "temas": [
+        {"t": "Encuadre: quién define el problema", "a": ["Definición del problema"], "o": 58, "d": "Cómo se define un problema determina qué causas, culpables y soluciones parecen razonables (Entman); disputar la definición es clave."},
+        {"t": "Reencuadrar una conversación", "a": ["Reframing en tiempo real"], "o": 44, "d": "Cambiar el marco desde el que se discute (de culpa a solución, de gasto a inversión) sin alterar los hechos."},
+        {"t": "Metáfora conceptual", "a": ["Metáfora conceptual"], "o": 52, "d": "Pensamos con metáforas (discutir es guerrear, el tiempo es dinero) y elegir una orienta conclusiones; los efectos medidos son modestos."},
+        {"t": "Presuposición lingüística", "a": ["Presuposición lingüística"], "o": 53, "d": "Lo que una frase da por sentado ('el fracaso del plan' asume que fracasó); aceptarlo sin examinar concede el punto sin discutirlo."}
+      ]
+    },
+    {
+      "titulo": "Narrativa y espacio público",
+      "descripcion": "Historias, agendas y marcos que compiten por definir la realidad.",
+      "temas": [
+        {"t": "Narrativa estratégica", "a": ["Narrativa estratégica"], "o": 46, "d": "El relato de quiénes somos, de dónde venimos y adónde vamos con el que una organización o un país orienta decisiones y alianzas."},
+        {"t": "Agenda setting", "a": ["Agenda setting"], "o": 59, "d": "Los medios influyen menos en qué pensamos que en sobre qué pensamos: lo más cubierto se vuelve prioritario (McCombs y Shaw)."},
+        {"t": "Competencia de marcos", "a": ["Frame contest"], "o": 45, "d": "En el debate público compiten encuadres rivales; los marcos fuertes y repetidos ganan, y oír ambos puede neutralizar su efecto."},
+        {"t": "Discurso público y negociación privada", "a": ["Narrativa pública versus negociación privada"], "o": 49, "d": "Lo dicho ante el público cuesta retractarlo; por eso los acuerdos se exploran por canales discretos y se anuncian después."}
+      ]
+    },
+    {
+      "titulo": "Revelar, ocultar y distorsionar",
+      "descripcion": "Qué se comparte, qué se calla y cómo reconocer la distorsión informativa.",
+      "temas": [
+        {"t": "Confidencialidad y transparencia selectiva", "a": ["Transparencia selectiva: límites éticos"], "o": 32, "d": "Elegir qué compartir y con quién es legítimo hasta que la omisión engaña o perjudica a quien necesitaba saberlo."},
+        {"t": "Ambigüedad estratégica", "a": ["Ambigüedad estratégica"], "o": 34, "d": "Mensajes abiertos a varias lecturas unen audiencias diversas y dan margen (Eisenberg); cruzan a engaño si buscan crear creencias falsas."},
+        {"t": "Spin", "a": ["Spin"], "o": 60, "d": "Presentar hechos del modo más favorable sin mentir de forma abierta; reconocerlo exige comparar con la fuente y con lo que se omite."},
+        {"t": "Efecto de verdad ilusoria", "a": ["Illusory truth effect"], "o": 61, "d": "Lo repetido parece más cierto, incluso cuando se sabe que es falso (Fazio y colegas); por eso la desinformación insiste."},
+        {"t": "Inundación informativa", "a": ["Information flooding"], "o": 65, "d": "Saturar con mensajes numerosos, rápidos y contradictorios para confundir más que convencer, como en la 'manguera de falsedades'."},
+        {"t": "Distracción táctica y cortinas de humo", "a": ["Diversión táctica como fenómeno"], "o": 62, "d": "Desviar la atención en vez de responder; hay evidencia de su uso estatal, como la propaganda china en redes sociales (King, Pan y Roberts)."}
+      ]
+    }
+  ]
+}

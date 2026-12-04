@@ -1,0 +1,63 @@
+{
+  "arbol": "Crisis, conflicto y ética de la influencia",
+  "descripcion": "Crisis, conflicto y ética de la influencia esencial (Pareto): cómo escalan y se desactivan los conflictos, cómo actuar en una crisis y dónde está la línea ética.",
+  "ramas": [
+    {
+      "titulo": "Dinámica del conflicto",
+      "descripcion": "Por qué los conflictos crecen y qué los alimenta.",
+      "temas": [
+        {"t": "Qué es un conflicto (y cuándo daña)", "a": ["Conflicto"], "o": 1, "d": "Choque percibido de metas o valores; discrepar sobre tareas a veces ayuda, pero el conflicto personal casi siempre daña (metaanálisis)."},
+        {"t": "Escalada", "a": ["Escalada"], "o": 2, "d": "El conflicto crece: más temas y partes, tácticas más duras, metas de dañar al otro, y cada represalia suele superar a la anterior."},
+        {"t": "Provocación: el anzuelo de la sobrerreacción", "a": ["Provocación"], "o": 6, "d": "Provocar busca que el otro reaccione de forma desmedida y pierda apoyo o legitimidad; no morder el anzuelo es una defensa clave."},
+        {"t": "Imagen, estatus y humillación", "a": ["Face threat"], "o": 10, "d": "Hacer perder la cara convierte un desacuerdo en una defensa del honor; la humillación y la pérdida de estatus alimentan la escalada."},
+        {"t": "Identidad y valores sagrados", "a": ["Amenaza a identidad"], "o": 14, "d": "Si el conflicto toca la identidad o valores sagrados, pagar por ceder ofende y endurece; los gestos simbólicos ayudan (Ginges y Atran)."},
+        {"t": "Amenazas, advertencias y ultimátums", "a": ["Amenaza"], "o": 42, "d": "La advertencia describe consecuencias; la amenaza las impone; el ultimátum cierra salidas y a menudo endurece al otro."},
+        {"t": "Disuasión y compelencia (Schelling)", "a": ["Deterrence"], "o": 44, "d": "Disuadir es evitar que el otro actúe; compeler, forzarlo a cambiar, y es más difícil; ambas dependen de compromisos creíbles."}
+      ]
+    },
+    {
+      "titulo": "Desescalada",
+      "descripcion": "Cómo bajar la intensidad, abrir salidas y resolver con ayuda de terceros.",
+      "temas": [
+        {"t": "Sun Tzu: ganar sin luchar", "a": ["Sun Tzu: ganar sin luchar como principio estratégico"], "o": 69, "d": "La mejor victoria evita la batalla: lograr el objetivo con posición, alianzas e información; valioso como principio, no como recetario."},
+        {"t": "Desescalada", "a": ["Desescalada"], "o": 3, "d": "Bajar la intensidad antes de buscar soluciones: reducir amenazas, ganar tiempo, separar a las partes y abrir salidas."},
+        {"t": "Activación emocional y pausas", "a": ["Arousal emocional"], "o": 17, "d": "Con mucha activación se piensa peor y se reacciona más; una pausa o tiempo fuera deja que baje antes de seguir hablando."},
+        {"t": "Puente de plata: dejar una salida al rival", "a": ["Golden bridge"], "o": 45, "d": "A un rival acorralado solo le queda pelear: dejarle una salida que pueda presentar como propia (Sun Tzu, Ury) reduce su resistencia."},
+        {"t": "GRIT: desescalada gradual y recíproca", "a": [], "nuevo": true, "d": "Concesiones pequeñas, anunciadas y verificables que invitan a reciprocar (Osgood); probada en laboratorio y ligada a la distensión de 1963."},
+        {"t": "Mediación de conflictos", "a": ["Mediación de conflictos"], "o": 39, "d": "Un tercero neutral ayuda a las partes a comunicarse y acordar sin imponer; rinde más en conflictos moderados que en los muy escalados."},
+        {"t": "Comunicación no violenta", "a": ["Nonviolent communication como herramienta"], "o": 40, "d": "Observar sin juzgar, nombrar sentimientos y necesidades, y pedir algo concreto (Rosenberg); muy popular, con evidencia aún limitada."}
+      ]
+    },
+    {
+      "titulo": "Negociación de crisis",
+      "descripcion": "Principios ante personas en crisis: escuchar, bajar la tensión y proteger la vida.",
+      "temas": [
+        {"t": "Principios de la negociación de crisis", "a": ["Negociación de rehenes: principios generales"], "o": 31, "d": "Contener, ganar tiempo y bajar la activación antes de pedir nada: la lógica policial que prioriza la vida sobre la rapidez."},
+        {"t": "La escalera del cambio conductual (BCSM)", "a": ["Behavioral Change Stairway Model como marco"], "o": 32, "d": "Escucha activa, empatía, rapport, influencia y cambio, en ese orden (FBI); marco práctico más que probado, pero escuchar va primero."},
+        {"t": "Validar sin dar la razón", "a": ["Validación sin acuerdo"], "o": 25, "d": "Reconocer que la emoción del otro tiene sentido desde su lugar no es aceptar sus demandas, y suele bajar la tensión."},
+        {"t": "Preguntar por el riesgo de suicidio", "a": ["Preguntas de seguridad"], "o": 28, "d": "Preguntar de forma directa si alguien piensa en suicidarse no aumenta el riesgo (metaanálisis) y abre la puerta para ayudarlo."}
+      ]
+    },
+    {
+      "titulo": "Crisis y confianza",
+      "descripcion": "Gestionar crisis, reparar la confianza y equilibrar justicia y paz.",
+      "temas": [
+        {"t": "Gestión de crisis reputacionales", "a": ["Crisis reputacional"], "o": 47, "d": "Responder rápido, asumir la responsabilidad que corresponde y actuar; la respuesta adecuada depende de cuánta culpa se atribuye (Coombs)."},
+        {"t": "Reparar la confianza", "a": ["Reparación de confianza"], "o": 48, "d": "Disculparse repara mejor fallas de competencia; las de integridad cuestan más y piden hechos verificables, no solo palabras (Kim y colegas)."},
+        {"t": "Rendición de cuentas", "a": ["Accountability"], "o": 49, "d": "Responder ante otros por decisiones y resultados, con consecuencias reales; sin ella los abusos y los errores se repiten."},
+        {"t": "Amnistías negociadas: paz y justicia", "a": ["Amnistía negociada como concepto"], "o": 46, "d": "Beneficios legales a cambio de desarme, verdad y reparación: el dilema entre paz y justicia que Colombia enfrentó con la JEP."}
+      ]
+    },
+    {
+      "titulo": "Ética de la influencia",
+      "descripcion": "Criterios para separar la estrategia legítima del abuso.",
+      "temas": [
+        {"t": "Pruebas de reversibilidad y publicidad", "a": ["Principio de reversibilidad ética"], "o": 64, "d": "¿Aceptarías que te lo hicieran a ti, o que el otro supiera cómo lo influiste? Si no, probablemente cruzaste la línea (Bok)."},
+        {"t": "Engaño permisible: el debate", "a": ["Decepción permisible: debate"], "o": 57, "d": "¿Hay mentiras justificadas, como engañar a un agresor para proteger a alguien? Kant dice que no; consecuencialistas y Bok matizan."},
+        {"t": "Explotar asimetrías: ¿cuándo es abuso?", "a": ["Explotación de asimetrías"], "o": 59, "d": "Sacar ventaja de que el otro sabe, tiene o puede menos: cuándo es competencia normal y cuándo explotación (Wertheimer)."},
+        {"t": "Influencia indebida y vicios del consentimiento", "a": ["Undue influence"], "o": 60, "d": "El derecho puede anular pactos logrados con fuerza, dolo (engaño) o abuso de confianza o dependencia: es la frontera legal de la influencia."},
+        {"t": "Las 48 leyes del poder: lectura crítica", "a": ["48 Laws of Power como texto para lectura crítica"], "o": 67, "d": "Aforismos de Greene útiles para reconocer jugadas de poder, pero sin base empírica: léelos como hipótesis a contrastar, no como leyes."}
+      ]
+    }
+  ]
+}

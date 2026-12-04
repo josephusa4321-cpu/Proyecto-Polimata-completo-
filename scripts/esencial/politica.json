@@ -1,0 +1,408 @@
+{
+  "arbol": "Política",
+  "descripcion": "Política esencial (Pareto): quién manda, por qué se le obedece y cómo se decide en común.",
+  "ramas": [
+    {
+      "titulo": "Conceptos básicos",
+      "descripcion": "Las palabras con las que se piensa la política.",
+      "temas": [
+        {
+          "t": "Poder",
+          "a": [
+            "Poder político",
+            "Poder"
+          ]
+        },
+        {
+          "t": "Estado",
+          "a": [
+            "Estado",
+            "Estado moderno"
+          ]
+        },
+        {
+          "t": "Soberanía",
+          "a": [
+            "Soberanía"
+          ]
+        },
+        {
+          "t": "Legitimidad (Weber)",
+          "a": [
+            "Legitimidad",
+            "Tipos de dominación"
+          ]
+        },
+        {
+          "t": "Nación y nacionalismo",
+          "a": [],
+          "nuevo": true,
+          "d": "La idea de pertenecer a una nación y el poder político que despierta, para unir o para excluir."
+        }
+      ]
+    },
+    {
+      "titulo": "Ideologías",
+      "descripcion": "Las grandes visiones de cómo debería organizarse la sociedad.",
+      "temas": [
+        {
+          "t": "Liberalismo",
+          "a": [
+            "Liberalismo"
+          ]
+        },
+        {
+          "t": "Conservadurismo",
+          "a": [
+            "Conservadurismo"
+          ]
+        },
+        {
+          "t": "Socialismo",
+          "a": [
+            "Socialismo"
+          ],
+          "o": 1672
+        },
+        {
+          "t": "Populismo",
+          "a": [
+            "Populismo"
+          ],
+          "o": 2102
+        },
+        {
+          "t": "Fascismo",
+          "a": [],
+          "nuevo": true,
+          "d": "Nacionalismo extremo, culto al líder y supresión de la oposición: cómo surgió y por qué sigue siendo una advertencia."
+        },
+        {
+          "t": "Espectro izquierda-derecha",
+          "a": [
+            "Izquierda y derecha",
+            "Espectro político"
+          ],
+          "o": 749
+        }
+      ]
+    },
+    {
+      "titulo": "Regímenes políticos",
+      "descripcion": "Las formas de gobierno y cómo se pasa de una a otra.",
+      "temas": [
+        {
+          "t": "Democracia",
+          "a": [
+            "Democracia"
+          ]
+        },
+        {
+          "t": "Autoritarismo",
+          "a": [
+            "Autoritarismo"
+          ]
+        },
+        {
+          "t": "Totalitarismo",
+          "a": [
+            "Totalitarismo"
+          ]
+        },
+        {
+          "t": "Transiciones y retrocesos democráticos",
+          "a": [
+            "Transición democrática",
+            "Erosión democrática",
+            "Retroceso democrático"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Instituciones",
+      "descripcion": "Las reglas del juego del poder.",
+      "temas": [
+        {
+          "t": "Separación de poderes",
+          "a": [
+            "Separación de poderes",
+            "Pesos y contrapesos"
+          ]
+        },
+        {
+          "t": "Presidencialismo y parlamentarismo",
+          "a": [
+            "Presidencialismo",
+            "Parlamentarismo"
+          ]
+        },
+        {
+          "t": "Constitución y Estado de derecho",
+          "a": [
+            "Estado de derecho",
+            "Constitucionalismo",
+            "Constitución"
+          ]
+        },
+        {
+          "t": "Federalismo y descentralización",
+          "a": [
+            "Federalismo",
+            "Descentralización"
+          ]
+        },
+        {
+          "t": "Burocracia",
+          "a": [
+            "Burocracia"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Participación y elecciones",
+      "descripcion": "Cómo la gente influye en quién gobierna y qué se decide.",
+      "temas": [
+        {
+          "t": "Sistemas electorales",
+          "a": [],
+          "nuevo": true,
+          "d": "Mayoritario o proporcional: cómo las reglas para contar votos cambian quién gana y cuántos partidos hay."
+        },
+        {
+          "t": "Partidos políticos",
+          "a": [
+            "Partido político",
+            "Partidos políticos"
+          ]
+        },
+        {
+          "t": "Opinión pública",
+          "a": [
+            "Opinión pública"
+          ]
+        },
+        {
+          "t": "Movimientos sociales y protesta",
+          "a": [],
+          "nuevo": true,
+          "d": "Cómo la gente organizada desde abajo presiona y cambia la política."
+        },
+        {
+          "t": "Grupos de interés y lobby",
+          "a": [
+            "Grupo de interés",
+            "Lobby",
+            "Cabildeo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Estado y políticas públicas",
+      "descripcion": "Cómo se decide y se ejecuta lo que hace el gobierno.",
+      "temas": [
+        {
+          "t": "Ciclo de las políticas públicas",
+          "a": [
+            "Política pública",
+            "Ciclo de políticas públicas"
+          ]
+        },
+        {
+          "t": "Corrupción",
+          "a": [
+            "Corrupción"
+          ]
+        },
+        {
+          "t": "Clientelismo",
+          "a": [
+            "Clientelismo"
+          ]
+        },
+        {
+          "t": "Capacidad estatal",
+          "a": [
+            "Capacidad estatal",
+            "Estado fallido"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Pensamiento político",
+      "descripcion": "Las ideas clásicas sobre el poder y la justicia.",
+      "temas": [
+        {
+          "t": "Maquiavelo y el realismo político",
+          "a": [
+            "Maquiavelo",
+            "El Príncipe"
+          ]
+        },
+        {
+          "t": "Contrato social",
+          "a": [
+            "Contrato social"
+          ]
+        },
+        {
+          "t": "Teoría de la elección racional",
+          "a": [],
+          "nuevo": true,
+          "d": "Explicar la política suponiendo que políticos y votantes buscan su propio interés."
+        },
+        {
+          "t": "Acción colectiva",
+          "a": [
+            "Acción colectiva",
+            "Problema de la acción colectiva"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Relaciones internacionales",
+      "descripcion": "Cómo se relacionan los Estados: poder, cooperación y guerra.",
+      "temas": [
+        {
+          "t": "Realismo en relaciones internacionales",
+          "a": [
+            "Realismo",
+            "Realismo internacional",
+            "Equilibrio de poder"
+          ]
+        },
+        {
+          "t": "Liberalismo internacional y cooperación",
+          "a": [
+            "Liberalismo internacional",
+            "Institucionalismo liberal",
+            "Interdependencia"
+          ]
+        },
+        {
+          "t": "Naciones Unidas y orden internacional",
+          "a": [
+            "Naciones Unidas",
+            "ONU",
+            "Orden internacional liberal"
+          ],
+          "o": 1499
+        },
+        {
+          "t": "Guerra y paz",
+          "a": [],
+          "nuevo": true,
+          "d": "Por qué los Estados van a la guerra, cómo se hace la paz y por qué las democracias casi no pelean entre sí."
+        },
+        {
+          "t": "Geopolítica",
+          "a": [
+            "Geopolítica"
+          ]
+        },
+        {
+          "t": "Poder blando",
+          "a": [
+            "Poder blando",
+            "Soft power"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Política en América Latina",
+      "descripcion": "Patrones políticos de la región.",
+      "temas": [
+        {
+          "t": "Caudillismo y populismo latinoamericano",
+          "a": [
+            "Caudillismo",
+            "Populismo latinoamericano"
+          ]
+        },
+        {
+          "t": "Dictaduras y transiciones en América Latina",
+          "a": [
+            "Dictaduras latinoamericanas",
+            "Operación Cóndor"
+          ],
+          "o": 83
+        }
+      ]
+    },
+    {
+      "titulo": "Política colombiana",
+      "descripcion": "Cómo funciona el poder en Colombia.",
+      "temas": [
+        {
+          "t": "Constitución de 1991",
+          "a": [
+            "Constitución de 1991",
+            "Constitución colombiana de 1991"
+          ]
+        },
+        {
+          "t": "Sistema político colombiano",
+          "a": [
+            "Sistema político colombiano",
+            "Congreso de Colombia"
+          ]
+        },
+        {
+          "t": "Conflicto armado y paz",
+          "a": [
+            "Conflicto armado colombiano",
+            "Acuerdo de paz",
+            "Proceso de paz"
+          ]
+        },
+        {
+          "t": "Narcotráfico y Estado",
+          "a": [
+            "Narcotráfico",
+            "Narcopolítica"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Desafíos actuales",
+      "descripcion": "Lo que hoy pone a prueba a las democracias.",
+      "temas": [
+        {
+          "t": "Polarización",
+          "a": [
+            "Polarización",
+            "Polarización política"
+          ]
+        },
+        {
+          "t": "Desinformación y democracia",
+          "a": [
+            "Desinformación",
+            "Noticias falsas"
+          ]
+        },
+        {
+          "t": "Tecnología, IA y poder",
+          "a": [
+            "AI geopolitics",
+            "Regulación de la IA",
+            "Gobernanza de la IA"
+          ]
+        },
+        {
+          "t": "Cambio climático y política",
+          "a": [
+            "Política climática",
+            "Cambio climático"
+          ]
+        }
+      ]
+    }
+  ]
+}

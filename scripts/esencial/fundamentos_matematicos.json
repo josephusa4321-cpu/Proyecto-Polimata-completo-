@@ -1,0 +1,124 @@
+{
+  "arbol": "Fundamentos Matemáticos y Estadísticos",
+  "descripcion": "Fundamentos Matemáticos y Estadísticos esencial (Pareto): el álgebra lineal, el cálculo, la probabilidad y la inferencia que sostienen el trabajo en datos e IA.",
+  "ramas": [
+    {
+      "titulo": "Álgebra lineal",
+      "descripcion": "Vectores y matrices: el lenguaje en que se escriben los datos y los modelos.",
+      "temas": [
+        {"t": "Vectores y espacios vectoriales", "a": ["Álgebra de vectores y geometría en R^n"], "o": 96, "d": "Un dato o un embedding es un vector en Rⁿ; sumarlos, escalarlos y hablar de base y dimensión es el punto de partida."},
+        {"t": "Producto punto, normas y similitud coseno", "a": ["Producto interno, normas y métricas"], "o": 100, "d": "Medir tamaño, distancia y ángulo entre vectores: normas L1 y L2 y la similitud coseno de la búsqueda con embeddings."},
+        {"t": "Matrices como transformaciones lineales", "a": ["Transformaciones lineales y matrices"], "o": 98, "d": "Una matriz es una función lineal que rota, escala o proyecta vectores; multiplicarlas es componerlas, como en capas lineales."},
+        {"t": "Rango, espacio columna y espacio nulo", "a": ["Rango, espacio columna y espacio nulo"], "o": 99, "d": "El rango cuenta las direcciones independientes de una matriz; el espacio nulo explica la colinealidad y las soluciones ambiguas."},
+        {"t": "Mínimos cuadrados como proyección", "a": ["Mínimos cuadrados como proyección"], "o": 102, "d": "Ajustar una regresión lineal es proyectar y ortogonalmente sobre el espacio columna de X; de ahí salen las ecuaciones normales."},
+        {"t": "Valores y vectores propios", "a": ["Valores propios y vectores propios"], "o": 104, "d": "Direcciones que una matriz solo estira; si es simétrica (covarianza, hessiano) son ortogonales, y con valores ≥ 0 es semidefinida positiva."},
+        {"t": "Descomposición en valores singulares (SVD)", "a": ["Descomposición en valores singulares (SVD)"], "o": 107, "d": "Toda matriz se factoriza en rotación, escala y rotación; da el rango, la mejor aproximación de bajo rango y la pseudoinversa."},
+        {"t": "PCA: componentes principales", "a": ["PCA como proyección y como SVD"], "o": 109, "d": "Proyectar los datos centrados en las direcciones de máxima varianza (vía SVD) para reducir dimensión, visualizar y quitar ruido."}
+      ]
+    },
+    {
+      "titulo": "Cálculo y optimización",
+      "descripcion": "Derivadas y gradientes: cómo aprende un modelo minimizando una pérdida.",
+      "temas": [
+        {"t": "Derivadas y regla de la cadena", "a": [], "nuevo": true, "d": "Tasa de cambio, derivadas parciales y regla de la cadena: la base del gradiente y del backpropagation."},
+        {"t": "Gradiente, jacobiano y hessiano", "a": ["Cálculo matricial: gradiente, jacobiano y hessiano"], "o": 113, "d": "Derivadas de funciones de muchas variables: el gradiente apunta hacia donde más sube la función y el hessiano mide su curvatura."},
+        {"t": "Convexidad", "a": ["Convexidad de conjuntos y funciones"], "o": 114, "d": "En un problema convexo todo mínimo local es global; por eso la regresión logística se optimiza sin sorpresas y una red neuronal no."},
+        {"t": "Descenso por gradiente", "a": ["Descenso por gradiente"], "o": 117, "d": "Avanzar en contra del gradiente con un tamaño de paso (learning rate) bien elegido: el algoritmo con que se entrena casi todo."},
+        {"t": "Descenso de gradiente estocástico (SGD)", "a": ["Descenso de gradiente estocástico"], "o": 118, "d": "Estimar el gradiente con minilotes: barato y ruidoso; el momentum suaviza ese ruido y es la base de optimizadores como Adam."},
+        {"t": "Optimización con restricciones: Lagrange y KKT", "a": ["Optimización con restricciones y Lagrangianos"], "o": 121, "d": "Multiplicadores de Lagrange y condiciones KKT para optimizar con restricciones, como en SVM o al limitar una divergencia KL."}
+      ]
+    },
+    {
+      "titulo": "Probabilidad",
+      "descripcion": "Las reglas para razonar con incertidumbre y actualizar con evidencia.",
+      "temas": [
+        {"t": "Espacio muestral, eventos y axiomas", "a": ["Espacio muestral, eventos y sigma-álgebras"], "o": 1, "d": "Qué resultados son posibles, qué eventos se pueden medir y los axiomas de Kolmogórov que toda probabilidad cumple."},
+        {"t": "Probabilidad condicional", "a": ["Probabilidad condicional"], "o": 3, "d": "Cómo cambia una probabilidad cuando sabes algo; con la regla del producto y la de la cadena se arma cualquier distribución conjunta."},
+        {"t": "Independencia e independencia condicional", "a": ["Independencia estadística"], "o": 4, "d": "Cuándo conocer una variable no informa sobre otra, sola o dado un tercero; base de Naive Bayes y de los modelos gráficos."},
+        {"t": "Teorema de Bayes", "a": ["Teorema de Bayes y actualización secuencial"], "o": 8, "d": "Invertir condicionales para actualizar creencias con evidencia, sin ignorar la tasa base: de pruebas médicas a filtros de spam."}
+      ]
+    },
+    {
+      "titulo": "Variables aleatorias",
+      "descripcion": "Cantidades inciertas, cómo se reparten y los números que las resumen.",
+      "temas": [
+        {"t": "Variables aleatorias: PMF, PDF y CDF", "a": ["PMF, PDF y CDF"], "o": 11, "d": "Describir una variable aleatoria por su masa (PMF), densidad (PDF) o probabilidad acumulada (CDF); una densidad puede superar 1."},
+        {"t": "Distribuciones conjuntas, marginales y condicionales", "a": ["Distribuciones conjuntas, marginales y condicionales"], "o": 12, "d": "Cómo se reparten varias variables a la vez, cómo obtener la marginal de una y cómo condicionar en otra."},
+        {"t": "Esperanza y varianza", "a": ["Esperanza matemática"], "o": 14, "d": "El valor promedio y la dispersión de una variable; la linealidad de la esperanza simplifica casi cualquier cálculo."},
+        {"t": "Covarianza y correlación", "a": ["Covarianza y correlación"], "o": 16, "d": "Cuánto varían juntas dos variables; la correlación solo capta relación lineal y una correlación nula no implica independencia."},
+        {"t": "Esperanza condicional", "a": ["Esperanza condicional"], "o": 17, "d": "E[Y|X] es la mejor predicción de Y dado X bajo error cuadrático: justo lo que intenta estimar un modelo de regresión."}
+      ]
+    },
+    {
+      "titulo": "Distribuciones y teoremas límite",
+      "descripcion": "Los modelos de azar más usados y por qué los promedios se estabilizan.",
+      "temas": [
+        {"t": "Bernoulli, binomial y categórica", "a": ["Distribución Bernoulli y binomial"], "o": 32, "d": "Éxitos y fracasos como conversiones o clics; la categórica generaliza a K clases, como la salida softmax de un clasificador."},
+        {"t": "Poisson y exponencial", "a": ["Distribución Poisson y procesos de conteo"], "o": 33, "d": "Conteos de eventos por unidad de tiempo (Poisson) y tiempos de espera entre ellos (exponencial), como llegadas o fallas."},
+        {"t": "Distribución normal", "a": ["Distribución normal y geometría gaussiana"], "o": 35, "d": "La campana en una y en varias dimensiones, definida por su media y su matriz de covarianza; es el límite del teorema central."},
+        {"t": "Modelos de mezcla y variables latentes", "a": ["Modelos de mezcla y variables latentes"], "o": 42, "d": "Datos generados por grupos no observados, como un GMM ajustado con EM; la idea de variable latente reaparece en VAEs y difusión."},
+        {"t": "Ley de los grandes números", "a": ["Ley débil y ley fuerte de los grandes números"], "o": 22, "d": "Con suficientes datos el promedio muestral se acerca al valor esperado: la base de toda estimación y de Monte Carlo."},
+        {"t": "Teorema central del límite", "a": ["Teorema central del límite"], "o": 23, "d": "La suma de muchas variables independientes con varianza finita tiende a una normal: por eso funcionan intervalos y pruebas z y t."},
+        {"t": "Colas pesadas", "a": ["Colas pesadas y distribuciones robustas"], "o": 31, "d": "Ingresos, latencias o popularidad tienen extremos que dominan la media y frenan el TCL; conviene usar medianas, recortes o logaritmos."}
+      ]
+    },
+    {
+      "titulo": "Estimación",
+      "descripcion": "Aprender parámetros desde los datos y saber cuánto confiar en ellos.",
+      "temas": [
+        {"t": "Proceso generador de datos", "a": ["Proceso generador de datos"], "o": 43, "d": "Pensar en el mecanismo que produjo los datos (población, muestreo, medición y selección) antes de modelarlos."},
+        {"t": "Distribución muestral de un estadístico", "a": ["Distribución muestral de un estadístico"], "o": 45, "d": "Cómo variaría una estimación si repitieras el muestreo; no es la distribución de los datos y es la base del error estándar."},
+        {"t": "Sesgo, varianza y MSE de un estimador", "a": ["Sesgo, varianza y MSE de un estimador"], "o": 51, "d": "Un estimador puede fallar por sesgo o por varianza; el error cuadrático medio (MSE) combina ambos y guía el trade-off."},
+        {"t": "Máxima verosimilitud (MLE)", "a": ["Máxima verosimilitud como inversión del proceso generador"], "o": 47, "d": "Elegir los parámetros que hacen más probables los datos observados; minimizar la log-loss equivale a hacer MLE."},
+        {"t": "Error estándar y normalidad asintótica", "a": ["Asintótica normal y errores estándar"], "o": 53, "d": "Con n grande muchos estimadores son aproximadamente normales; su desviación estándar es el error estándar de intervalos y pruebas."},
+        {"t": "Maldición de la dimensionalidad", "a": ["Curse of dimensionality e identificabilidad en alta dimensión"], "o": 63, "d": "Con muchas variables los datos se vuelven escasos y las distancias pierden contraste; estimar exige más datos o más supuestos."}
+      ]
+    },
+    {
+      "titulo": "Intervalos y pruebas de hipótesis",
+      "descripcion": "Cuantificar la incertidumbre y decidir si un efecto es real.",
+      "temas": [
+        {"t": "Intervalos de confianza", "a": ["Intervalos de confianza"], "o": 69, "d": "Un procedimiento que cubre el valor real en el 95 % de las repeticiones; no dice que el parámetro tenga 95 % de probabilidad de estar ahí."},
+        {"t": "Bootstrap", "a": ["Bootstrap no paramétrico"], "o": 72, "d": "Remuestrear los datos con reemplazo aproxima la incertidumbre de casi cualquier estadístico; ojo con datos dependientes o colas extremas."},
+        {"t": "Pruebas de hipótesis y errores tipo I y II", "a": ["Pruebas de hipótesis: H0, H1 y región crítica"], "o": 77, "d": "Plantear H0 y H1, fijar α y entender los falsos positivos (error tipo I) y falsos negativos (error tipo II) de la decisión."},
+        {"t": "Valor p: qué significa y cómo se abusa", "a": ["p-valor: significado exacto y abuso"], "o": 80, "d": "La probabilidad de datos tan extremos si H0 fuera cierta; no es la probabilidad de que H0 sea cierta ni mide el tamaño del efecto."},
+        {"t": "Distribución t y prueba t", "a": ["Distribución t de Student"], "o": 39, "d": "La t incorpora la incertidumbre de estimar la varianza; la prueba t de Welch es la forma estándar de comparar dos medias."},
+        {"t": "Tamaño del efecto vs. significancia", "a": ["Tamaño del efecto versus significancia estadística"], "o": 84, "d": "Con muchos datos casi todo es significativo; para decidir importan la magnitud del efecto y su intervalo, no solo el valor p."},
+        {"t": "Comparaciones múltiples: FWER y FDR", "a": ["Comparaciones múltiples y FWER"], "o": 86, "d": "Probar muchas hipótesis infla los falsos positivos; Bonferroni y Holm controlan el FWER y Benjamini-Hochberg, la FDR."},
+        {"t": "Winner's curse e inferencia selectiva", "a": ["Selective inference y winner's curse"], "o": 89, "d": "Elegir el mejor resultado con los mismos datos que lo midieron sobreestima su efecto: pasa en A/B tests y en benchmarks."}
+      ]
+    },
+    {
+      "titulo": "Inferencia bayesiana",
+      "descripcion": "Actualizar creencias con datos y expresar la incertidumbre como distribución.",
+      "temas": [
+        {"t": "Prior, verosimilitud y posterior", "a": ["Prior, likelihood y posterior"], "o": 64, "d": "El posterior combina lo que creías (prior) con lo que dicen los datos (verosimilitud); el prior pesa más cuando hay pocos datos."},
+        {"t": "Conjugación: el caso Beta-Binomial", "a": ["Conjugación bayesiana"], "o": 66, "d": "Pares prior-verosimilitud cuyo posterior queda en la misma familia; el Beta-Binomial resuelve tasas de conversión casi a mano."},
+        {"t": "Intervalos creíbles", "a": ["Intervalos creíbles"], "o": 70, "d": "El rango con 95 % de probabilidad posterior de contener el parámetro: lo que mucha gente cree, por error, que dice un IC."},
+        {"t": "MAP y regularización como prior", "a": ["MAP y regularización como prior"], "o": 50, "d": "El MAP con prior gaussiano equivale a una penalización L2 (Ridge) y con prior de Laplace a una L1 (Lasso)."}
+      ]
+    },
+    {
+      "titulo": "Teoría de la información",
+      "descripcion": "Medir incertidumbre y diferencias entre distribuciones: el lenguaje de las pérdidas.",
+      "temas": [
+        {"t": "Entropía", "a": ["Self-information y entropía"], "o": 129, "d": "La sorpresa promedio de una variable, medida en bits o nats: cuantifica cuánta incertidumbre hay antes de observarla."},
+        {"t": "Entropía cruzada", "a": ["Entropía cruzada"], "o": 130, "d": "El costo de describir datos de p con un modelo q; minimizarla es la log-loss con la que se entrenan clasificadores y LLMs."},
+        {"t": "Divergencia KL", "a": ["Divergencia KL"], "o": 131, "d": "Qué tan distinta es una distribución de otra, de forma asimétrica; aparece en VAEs, en destilación y en la penalización de RLHF."},
+        {"t": "Información mutua", "a": ["Información mutua"], "o": 132, "d": "Cuánto reduce una variable la incertidumbre sobre otra, incluso si la relación no es lineal; útil para seleccionar variables."}
+      ]
+    },
+    {
+      "titulo": "Cómputo estadístico y numérico",
+      "descripcion": "Simular, aproximar posteriores y calcular sin que los números te traicionen.",
+      "temas": [
+        {"t": "Monte Carlo", "a": ["Monte Carlo como integración por simulación"], "o": 136, "d": "Estimar esperanzas e integrales promediando simulaciones, con error que cae como 1/√n; sirve para riesgo y cálculo de potencia."},
+        {"t": "Importance sampling", "a": ["Importance sampling"], "o": 137, "d": "Estimar bajo una distribución con muestras de otra, reponderando; es la idea detrás de IPW y off-policy, pero los pesos pueden explotar."},
+        {"t": "MCMC", "a": ["Markov Chain Monte Carlo"], "o": 138, "d": "Muestrear un posterior complejo con una cadena de Markov (Metropolis, Gibbs, HMC) y diagnosticar si ya convergió."},
+        {"t": "Inferencia variacional y ELBO", "a": ["Variational inference"], "o": 142, "d": "Aproximar un posterior difícil con una distribución simple que maximiza el ELBO; así se entrenan los VAEs."},
+        {"t": "Floating point y estabilidad numérica", "a": ["Estabilidad numérica y floating point"], "o": 112, "d": "Redondeo, overflow y underflow en fp32, fp16 y bf16; por eso se calcula en escala log (log-sum-exp) y se evita el mal condicionamiento."},
+        {"t": "Semillas y reproducibilidad estadística", "a": ["Reproducibilidad estocástica y semillas"], "o": 144, "d": "La semilla permite repetir una corrida, pero no basta: compara modelos en varias semillas y mira su dispersión, no una corrida con suerte."}
+      ]
+    }
+  ]
+}

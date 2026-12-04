@@ -1,0 +1,176 @@
+{
+  "arbol": "Ingeniería de Datos, MLOps y Gobernanza",
+  "descripcion": "Ingeniería de datos, MLOps y gobernanza esencial (Pareto): del almacenamiento y los pipelines al despliegue, monitoreo y regulación de modelos.",
+  "ramas": [
+    {
+      "titulo": "Arquitectura de datos",
+      "descripcion": "Los sistemas y arquitecturas donde viven los datos analíticos.",
+      "temas": [
+        {"t": "OLTP vs OLAP", "a": ["OLTP versus OLAP"], "o": 2, "d": "Sistemas transaccionales (muchas escrituras pequeñas) frente a analíticos (lecturas masivas): distinto motor, diseño y modelado."},
+        {"t": "Transacciones ACID", "a": ["Transactions ACID"], "o": 29, "d": "Garantizan que una escritura no quede a medias, no choque con otras y no se pierda tras un fallo."},
+        {"t": "Data warehouse", "a": ["Data warehouse"], "o": 179, "d": "Base analítica estructurada y gobernada (BigQuery, Snowflake, Redshift), optimizada para SQL, reportes y métricas."},
+        {"t": "Data lake", "a": ["Data lake"], "o": 178, "d": "Datos crudos de cualquier formato en object storage barato (S3, GCS); sin gobierno se vuelve un pantano de datos."},
+        {"t": "Data lakehouse", "a": ["Lakehouse"], "o": 180, "d": "Archivos abiertos en object storage más una capa transaccional que da ACID y capacidades de warehouse, con cómputo separado."},
+        {"t": "Arquitectura medallion", "a": ["Medallion architecture"], "o": 268, "d": "Capas bronze (crudo), silver (limpio y conformado) y gold (listo para consumo), con calidad creciente en cada paso."},
+        {"t": "Data mesh y data products", "a": ["Data mesh"], "o": 154, "d": "Cada dominio publica sus datos como productos con dueño y contrato, sobre una plataforma común y gobierno federado."}
+      ]
+    },
+    {
+      "titulo": "Almacenamiento y formatos",
+      "descripcion": "Cómo se guardan físicamente los datos y por qué eso define el rendimiento.",
+      "temas": [
+        {"t": "Almacenamiento por filas vs columnar", "a": ["Sistemas row-oriented versus column-oriented"], "o": 3, "d": "Por columnas se agregan y comprimen mejor grandes volúmenes; por filas se lee o escribe rápido un registro individual."},
+        {"t": "Parquet", "a": ["Parquet"], "o": 182, "d": "El formato columnar estándar: comprime bien y guarda estadísticas (mín/máx) por row group que permiten saltar datos al consultar."},
+        {"t": "Open table formats", "a": ["Open table formats"], "o": 181, "d": "Capa de metadatos sobre archivos Parquet que añade transacciones ACID, snapshots, time travel y evolución de esquema."},
+        {"t": "Apache Iceberg y Delta Lake", "a": ["Apache Iceberg"], "o": 200, "d": "Los table formats más usados: Iceberg, proyecto Apache con soporte de muchos motores, y Delta Lake, creado por Databricks."},
+        {"t": "Particionamiento y compactación", "a": ["Partitioning in data lakes"], "o": 193, "d": "Organizar archivos por columnas de filtro para leer menos datos, sin crear miles de archivos pequeños que luego hay que compactar."}
+      ]
+    },
+    {
+      "titulo": "Modelado de datos",
+      "descripcion": "Cómo estructurar tablas para que respondan bien a las preguntas del negocio.",
+      "temas": [
+        {"t": "Normalización y desnormalización", "a": ["Normalización"], "o": 120, "d": "Normalizar quita redundancia y anomalías de actualización; desnormalizar duplica a propósito para leer más rápido (One Big Table)."},
+        {"t": "Modelado dimensional y star schema", "a": ["Modelo dimensional"], "o": 124, "d": "El modelo de Kimball: una tabla de hechos con medidas al centro y dimensiones con el contexto alrededor; base de los warehouses."},
+        {"t": "Grano de la tabla de hechos", "a": ["Grano de una fact table"], "o": 126, "d": "Definir qué representa exactamente una fila antes de elegir columnas; si no está claro, las métricas se duplican o mienten."},
+        {"t": "Slowly Changing Dimensions (SCD)", "a": ["Slowly Changing Dimension Type 2"], "o": 138, "d": "Registrar cambios en dimensiones: el tipo 1 sobrescribe y el tipo 2 crea versiones con fechas de vigencia para conservar historia."},
+        {"t": "Semantic layer", "a": ["Semantic layer"], "o": 163, "d": "Definir cada métrica y entidad una sola vez para que BI, notebooks y agentes de IA calculen lo mismo."}
+      ]
+    },
+    {
+      "titulo": "Ingesta y procesamiento batch",
+      "descripcion": "Mover y transformar datos por lotes de forma confiable y repetible.",
+      "temas": [
+        {"t": "ETL vs ELT", "a": ["ETL"], "o": 230, "d": "Transformar antes de cargar (ETL) o cargar crudo y transformar dentro del warehouse o lakehouse (ELT), hoy lo más común."},
+        {"t": "Procesamiento distribuido (Spark y MPP)", "a": ["MPP query engines"], "o": 99, "d": "Spark, Trino o BigQuery reparten el trabajo entre muchos nodos; el shuffle y el data skew son sus cuellos de botella típicos."},
+        {"t": "Carga incremental", "a": ["Incremental load"], "o": 236, "d": "Procesar solo lo nuevo o modificado con un cursor o high-water mark, y decidir cómo tratar updates y deletes."},
+        {"t": "Change Data Capture (CDC)", "a": ["Change Data Capture"], "o": 239, "d": "Capturar inserts, updates y deletes leyendo el log de la base de datos fuente (p. ej. con Debezium) sin extracciones completas."},
+        {"t": "Upserts y MERGE", "a": ["MERGE"], "o": 248, "d": "Insertar, actualizar o borrar en una sola operación según una clave; ojo con claves duplicadas en el origen."},
+        {"t": "Idempotencia en pipelines", "a": ["Idempotencia en pipelines"], "o": 33, "d": "Que re-ejecutar un pipeline dé el mismo resultado sin duplicar datos: requisito para reintentos y backfills seguros."},
+        {"t": "Backfills", "a": ["Backfill"], "o": 256, "d": "Recalcular el histórico con lógica nueva o datos faltantes sin afectar a quienes ya consumen los datos y controlando el costo."}
+      ]
+    },
+    {
+      "titulo": "Orquestación y transformación",
+      "descripcion": "Coordinar pipelines y escribir transformaciones como software.",
+      "temas": [
+        {"t": "Orquestación de pipelines", "a": ["Orquestación de pipelines"], "o": 338, "d": "Herramientas como Airflow o Dagster ejecutan DAGs de tareas con dependencias, horarios, reintentos, backfills y alertas."},
+        {"t": "Orquestación por assets", "a": ["Asset-based orchestration"], "o": 345, "d": "Modelar tablas y modelos como assets y dejar que dependencias y frescura decidan qué ejecutar, no solo un horario."},
+        {"t": "Transformaciones SQL como código (dbt)", "a": ["SQL-based transformation frameworks"], "o": 366, "d": "Frameworks estilo dbt: modelos SQL versionados en git, con dependencias, tests, entornos y documentación."},
+        {"t": "Materializaciones: vista, tabla e incremental", "a": ["Incremental materialization"], "o": 371, "d": "Decidir si un modelo se calcula en cada consulta (vista), se reconstruye completo (tabla) o procesa solo lo nuevo (incremental)."},
+        {"t": "Data CI", "a": ["Data CI"], "o": 377, "d": "Compilar, testear y medir el impacto de cada pull request sobre los datos antes de fusionarlo."}
+      ]
+    },
+    {
+      "titulo": "Streaming",
+      "descripcion": "Procesar eventos en tiempo real con Kafka y motores de streaming.",
+      "temas": [
+        {"t": "Batch vs streaming", "a": ["Streaming ingestion"], "o": 234, "d": "Procesar por lotes es más simple y barato; procesar eventos de forma continua da baja latencia a cambio de más complejidad."},
+        {"t": "Event streaming y Kafka", "a": ["Event streaming"], "o": 289, "d": "Un log ordenado y persistente de eventos (Kafka) como columna vertebral para integrar sistemas y procesar en tiempo real."},
+        {"t": "Particiones, consumer groups y lag", "a": ["Kafka partition"], "o": 292, "d": "La partición es la unidad de orden y paralelismo; los consumer groups se reparten particiones y el lag mide cuánto van atrasados."},
+        {"t": "At-least-once vs exactly-once", "a": ["Exactly-once semantics"], "o": 34, "d": "Garantías de entrega: at-least-once puede duplicar; exactly-once de extremo a extremo exige sinks idempotentes o transaccionales."},
+        {"t": "Event time y watermarks", "a": ["Watermarks"], "o": 303, "d": "Agrupar por cuándo ocurrió el evento, no por cuándo llegó; los watermarks estiman ese progreso para cerrar ventanas pese a retrasos."},
+        {"t": "Ventanas: tumbling, sliding y session", "a": ["Windowing"], "o": 305, "d": "Dividir un flujo infinito en ventanas fijas, deslizantes o por sesión para calcular agregados."},
+        {"t": "Procesamiento con estado", "a": ["Stateful stream processing"], "o": 309, "d": "Mantener estado por clave o ventana entre eventos (Flink, Spark Structured Streaming), con checkpoints para recuperarse de fallos."}
+      ]
+    },
+    {
+      "titulo": "Calidad y observabilidad de datos",
+      "descripcion": "Probar, vigilar y rastrear los datos para poder confiar en ellos.",
+      "temas": [
+        {"t": "Dimensiones de calidad de datos", "a": ["Data quality dimensions"], "o": 396, "d": "Completitud, validez, unicidad, consistencia, oportunidad y exactitud: el vocabulario para medir si un dato sirve."},
+        {"t": "Tests de datos", "a": ["Schema tests"], "o": 403, "d": "Chequeos automáticos de tipos, nulos, claves, rangos y reglas de negocio en cada carga, más tests unitarios de la lógica."},
+        {"t": "Data contracts", "a": ["Data contracts"], "o": 167, "d": "Acuerdo explícito entre productor y consumidor sobre esquema, significado, calidad y cambios permitidos de un dataset."},
+        {"t": "Evolución de esquemas", "a": ["Schema evolution"], "o": 173, "d": "Agregar, renombrar o quitar campos sin romper consumidores: compatibilidad, versiones y schema registry (Avro, Protobuf)."},
+        {"t": "Data observability", "a": ["Data observability"], "o": 425, "d": "Vigilar frescura, volumen, distribución, esquema y linaje para detectar problemas en los datos antes que los usuarios."},
+        {"t": "Linaje de datos", "a": ["Table-level lineage"], "o": 428, "d": "Mapa de qué tablas y columnas alimentan a cuáles: sirve para hallar la causa de un error y medir el impacto de un cambio."},
+        {"t": "Incidentes de datos", "a": ["Data incident response"], "o": 441, "d": "Detectar, contener, comunicar y reparar datos malos, y cerrar con un postmortem sin culpas que evite que se repita."}
+      ]
+    },
+    {
+      "titulo": "Gobernanza, privacidad y seguridad",
+      "descripcion": "Quién responde por los datos, qué exige la ley y cómo se protege el acceso.",
+      "temas": [
+        {"t": "Metadatos y catálogo de datos", "a": ["Data catalog"], "o": 463, "d": "Inventario buscable de datasets con descripción, dueño, esquema, linaje y sensibilidad; sin él cuesta encontrar datos y confiar en ellos."},
+        {"t": "Ownership y stewardship", "a": ["Data ownership"], "o": 471, "d": "Cada dataset necesita un dueño responsable de su definición, calidad y acceso; los stewards aplican esas reglas en el día a día."},
+        {"t": "Clasificación de datos y PII", "a": ["PII classification"], "o": 479, "d": "Etiquetar qué datos son personales o sensibles para saber dónde aplicar acceso restringido, enmascaramiento y obligaciones legales."},
+        {"t": "Ley 1581 de 2012: protección de datos en Colombia", "a": [], "nuevo": true, "d": "Habeas data en Colombia: exige autorización previa e informada, finalidad clara y respetar los derechos del titular; la vigila la SIC."},
+        {"t": "Derechos del titular y supresión", "a": ["Right to erasure"], "o": 503, "d": "Conocer, corregir y borrar datos personales a pedido del titular (Ley 1581, GDPR); borrar exige propagarlo a copias y tablas derivadas."},
+        {"t": "Anonimización y seudonimización", "a": ["Anonymization"], "o": 487, "d": "Seudonimizar reemplaza identificadores pero permite reidentificar; anonimizar busca impedirlo y es más difícil de lo que parece."},
+        {"t": "Privacidad diferencial", "a": ["Differential privacy"], "o": 491, "d": "Añadir ruido calibrado para que un resultado casi no cambie si una persona está o no en los datos; epsilon acota la pérdida de privacidad."},
+        {"t": "Control de acceso y mínimo privilegio", "a": ["RBAC"], "o": 521, "d": "Permisos por roles (RBAC) o atributos (ABAC), solo los necesarios y hasta nivel de fila y columna."},
+        {"t": "Gestión de secretos y cifrado", "a": ["Secret management"], "o": 528, "d": "Credenciales en un secret manager, nunca en el código, y rotadas; datos cifrados en reposo y en tránsito con llaves en un KMS."}
+      ]
+    },
+    {
+      "titulo": "Ciclo de vida de ML",
+      "descripcion": "Del experimento a un modelo versionado y reproducible, con features consistentes.",
+      "temas": [
+        {"t": "MLOps y ciclo de vida de ML", "a": ["MLOps"], "o": 565, "d": "Prácticas de ingeniería y operación para llevar modelos a producción y mantenerlos: datos, entrenamiento, despliegue, monitoreo y retiro."},
+        {"t": "Del notebook a producción", "a": ["Notebook-to-production transition"], "o": 623, "d": "Convertir código exploratorio en software con módulos, tests, configuración y control de versiones, que corre sin intervención manual."},
+        {"t": "Experiment tracking", "a": ["Experiment tracking"], "o": 567, "d": "Registrar parámetros, métricas, código, datos y artefactos de cada run (MLflow, Weights & Biases) para comparar y reproducir."},
+        {"t": "Versionado de datos", "a": ["Dataset versioning"], "o": 571, "d": "Saber con exactitud qué datos entrenaron y evaluaron cada modelo, con snapshots, time travel o herramientas como DVC o lakeFS."},
+        {"t": "Entrenamiento reproducible", "a": ["Reproducible training"], "o": 575, "d": "Recrear un modelo con el mismo código, datos, entorno y semillas; en GPU suele lograrse solo dentro de cierta tolerancia."},
+        {"t": "Model registry", "a": ["Model registry"], "o": 578, "d": "Catálogo de versiones de modelos con metadata, linaje y alias (champion, candidato) desde donde se promueven a producción."},
+        {"t": "Feature store", "a": ["Feature store"], "o": 597, "d": "Gestiona features reutilizables: almacén offline para entrenar y online de baja latencia para servir, con una sola definición."},
+        {"t": "Point-in-time joins", "a": ["Point-in-time joins"], "o": 601, "d": "Armar datos de entrenamiento solo con lo que se sabía al momento de cada predicción, para no filtrar información del futuro."},
+        {"t": "Training-serving skew", "a": ["Training-serving skew"], "o": 594, "d": "Diferencias entre cómo se calculan las features al entrenar y al servir; degradan el modelo en silencio y se evitan compartiendo lógica."}
+      ]
+    },
+    {
+      "titulo": "CI/CD, contenedores y nube",
+      "descripcion": "La infraestructura y la automatización para llevar modelos a producción.",
+      "temas": [
+        {"t": "Fundamentos de nube: IaaS, PaaS y serverless", "a": [], "nuevo": true, "d": "Modelos de servicio, regiones y responsabilidad compartida: qué gestiona el proveedor (AWS, GCP, Azure) y qué te toca a ti."},
+        {"t": "Contenedores (Docker)", "a": ["Container image"], "o": 763, "d": "Empaquetar código, dependencias y runtime en una imagen que corre igual en tu equipo, en CI y en producción."},
+        {"t": "Kubernetes para datos y ML", "a": ["Kubernetes for data/ML workloads"], "o": 749, "d": "Orquesta contenedores, jobs y servicios con escalado y GPUs; es potente, pero su complejidad solo se justifica a cierta escala."},
+        {"t": "Infraestructura como código", "a": ["Infrastructure as Code"], "o": 744, "d": "Definir recursos de nube, redes y permisos en archivos versionados (p. ej. Terraform) en lugar de clics en una consola."},
+        {"t": "Empaquetado de modelos", "a": ["Model packaging"], "o": 590, "d": "Empacar pesos, preprocesamiento, esquema de entrada y salida y runtime para que el modelo funcione igual en cualquier entorno."},
+        {"t": "Pipeline de entrenamiento", "a": ["Training pipeline"], "o": 584, "d": "Automatizar preparación de datos, entrenamiento, evaluación contra criterios de aceptación y registro del modelo."},
+        {"t": "CI/CD para ML", "a": ["CI/CD for ML"], "o": 766, "d": "Automatizar tests de código y datos, gates de evaluación y despliegue para que cada cambio llegue a producción de forma segura."},
+        {"t": "FinOps para datos y ML", "a": ["FinOps for data"], "o": 802, "d": "Tratar el costo como métrica operativa: costo por consulta, entrenamiento o predicción, uso de GPU, instancias spot y recursos ociosos."}
+      ]
+    },
+    {
+      "titulo": "Serving e inferencia",
+      "descripcion": "Cómo servir predicciones con la latencia, la confiabilidad y el costo adecuados.",
+      "temas": [
+        {"t": "Inferencia batch", "a": ["Batch inference"], "o": 628, "d": "Predecir sobre lotes grandes de forma programada y guardar los resultados; lo más simple y barato si no se necesita tiempo real."},
+        {"t": "Inferencia online", "a": ["Online inference"], "o": 629, "d": "Responder cada request en milisegundos vía API; exige baja latencia, alta disponibilidad y features frescas."},
+        {"t": "Inferencia streaming", "a": ["Streaming inference"], "o": 630, "d": "Aplicar el modelo de forma continua a eventos que llegan por un stream como Kafka, sin esperar una petición."},
+        {"t": "Servidores de inferencia", "a": ["Inference server"], "o": 634, "d": "Software que carga modelos y atiende requests REST o gRPC con batching y concurrencia (p. ej. Triton, KServe, vLLM)."},
+        {"t": "Latencia, throughput y p99", "a": ["Tail latency"], "o": 644, "d": "Medir no solo el promedio sino la cola (p95, p99), que es lo que viven los usuarios peor atendidos, junto a requests por segundo."},
+        {"t": "Autoscaling y cold starts", "a": ["Autoscaling"], "o": 647, "d": "Ajustar réplicas según tráfico, cola o uso de GPU; escalar a cero ahorra, pero el arranque en frío añade latencia."},
+        {"t": "GPUs y optimización de inferencia", "a": ["GPU inference"], "o": 678, "d": "Sacar provecho de la GPU con batching dinámico, cuantización y runtimes optimizados (ONNX Runtime, TensorRT)."},
+        {"t": "Canary, shadow y rollback", "a": ["Canary model deployment"], "o": 658, "d": "Lanzar un modelo nuevo a poco tráfico o en sombra sin afectar respuestas, compararlo y volver atrás rápido si empeora."}
+      ]
+    },
+    {
+      "titulo": "Monitoreo y operación de modelos",
+      "descripcion": "Detectar cuándo un modelo se degrada y qué hacer al respecto.",
+      "temas": [
+        {"t": "Monitoreo de modelos", "a": ["Model monitoring"], "o": 687, "d": "Vigilar salud del servicio, entradas, predicciones y desempeño, también por segmentos, porque los modelos fallan en silencio."},
+        {"t": "Logging de predicciones", "a": ["Prediction logging"], "o": 725, "d": "Guardar entradas, salidas y versión del modelo de cada predicción, cuidando la privacidad: base para monitorear, auditar y reentrenar."},
+        {"t": "Data drift", "a": ["Feature drift"], "o": 689, "d": "Cambio en la distribución de las features entre entrenamiento y producción; alerta temprano, aunque no siempre baja el desempeño."},
+        {"t": "Concept drift", "a": ["Concept drift monitoring"], "o": 692, "d": "Cambia la relación entre entradas y resultado: el mundo cambió y el modelo acierta menos aunque los datos se vean parecidos."},
+        {"t": "Cómo medir drift: PSI y KS", "a": ["Population Stability Index in monitoring"], "o": 699, "d": "PSI, KS o Jensen-Shannon comparan distribuciones; con muchos datos todo sale significativo, así que los umbrales deben ser prácticos."},
+        {"t": "Desempeño con etiquetas tardías", "a": ["Performance monitoring with delayed labels"], "o": 693, "d": "Cuando la verdad llega semanas después, se vigilan métricas proxy y la distribución de predicciones mientras tanto."},
+        {"t": "Reentrenamiento y continuous training", "a": ["Continuous training"], "o": 716, "d": "Reentrenar por calendario, drift o caída de desempeño con gates de calidad, sin desplegar automáticamente sin evaluar."},
+        {"t": "Incidentes de modelos", "a": ["Model incident"], "o": 721, "d": "Tratar la degradación de un modelo como incidente: responsable, mitigación (rollback o fallback) y postmortem sin culpas."}
+      ]
+    },
+    {
+      "titulo": "Gobernanza de modelos y regulación",
+      "descripcion": "Riesgo, documentación, sesgo y regulación de la IA en producción.",
+      "temas": [
+        {"t": "Gobernanza e inventario de modelos", "a": ["Model governance"], "o": 835, "d": "Saber qué modelos están en uso, para qué, con qué datos y quién responde, y qué controles y aprobaciones aplican a cada uno."},
+        {"t": "Gestión de riesgo de modelos", "a": ["Model risk management"], "o": 840, "d": "Clasificar modelos por impacto y aplicar controles proporcionales: validación independiente, monitoreo y aprobación de los críticos."},
+        {"t": "Model cards y documentación", "a": ["Model card"], "o": 613, "d": "Documentar uso previsto, datos, desempeño por grupos, limitaciones y riesgos de un modelo para quien lo usa o lo audita."},
+        {"t": "Auditoría de sesgo", "a": ["Bias audit"], "o": 866, "d": "Revisar datos, etiquetas, muestreo, modelo y reglas de decisión en busca de disparidades injustas entre grupos, y monitorearlas."},
+        {"t": "Supervisión humana", "a": ["Human override"], "o": 851, "d": "Definir dónde y cómo una persona puede revisar o anular decisiones del modelo, dejando registro auditable."},
+        {"t": "Riesgo de modelos de terceros", "a": ["Third-party model risk"], "o": 875, "d": "Evaluar modelos y APIs externos antes de depender de ellos: uso de tus datos, SLAs, cambios de versión y origen de los pesos."},
+        {"t": "EU AI Act (Reglamento Europeo de IA)", "a": [], "nuevo": true, "d": "Ley europea que regula la IA por niveles de riesgo: prohíbe ciertos usos y exige documentación y supervisión humana a los de alto riesgo."}
+      ]
+    }
+  ]
+}

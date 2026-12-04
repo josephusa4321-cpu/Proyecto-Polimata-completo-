@@ -1,0 +1,79 @@
+{
+  "arbol": "Poder, redes y coaliciones",
+  "descripcion": "Poder, redes y coaliciones esencial (Pareto): de dónde sale el poder real, cómo circula por redes y alianzas, y qué lo limita.",
+  "ramas": [
+    {
+      "titulo": "Fuentes del poder",
+      "descripcion": "Qué es el poder real y de qué recursos nace.",
+      "temas": [
+        {"t": "Poder real versus cargo", "a": ["Poder real versus cargo"], "o": 4, "d": "El cargo da autoridad formal, pero el poder real depende de recursos, dependencias y redes; a menudo no coinciden."},
+        {"t": "Las bases del poder (French y Raven)", "a": ["Recursos de poder"], "o": 16, "d": "Seis fuentes clásicas de influencia: coerción, recompensa, legitimidad, pericia, referencia (admiración) e información."},
+        {"t": "Coerción y recompensa: obediencia sin compromiso", "a": ["Poder coercitivo"], "o": 21, "d": "Premios y castigos logran cumplimiento mientras haya vigilancia, pero generan resistencia y desgastan la confianza."},
+        {"t": "Poder experto y referente: influir sin cargo", "a": ["Poder experto"], "o": 24, "d": "La influencia que nace de saber y de ser admirado o confiable: produce más compromiso que la coerción y no depende del puesto."},
+        {"t": "Justicia procedimental: por qué se acepta el poder", "a": ["Legitimidad"], "o": 37, "d": "La gente acepta decisiones que la perjudican si el proceso le parece justo y respetuoso (Tyler); así se gana legitimidad."},
+        {"t": "Estatus: dominancia y prestigio", "a": ["Estatus"], "o": 40, "d": "El estatus es el respeto que otros te conceden, distinto del poder; se gana por miedo (dominancia) o por admiración (prestigio)."},
+        {"t": "Reputación como recurso de poder", "a": ["Reputación"], "o": 41, "d": "Lo que otros esperan de ti por tu historial: abre puertas y abarata la cooperación, y se pierde mucho más rápido de lo que se gana."}
+      ]
+    },
+    {
+      "titulo": "Dependencia",
+      "descripcion": "El mecanismo de fondo: quién necesita a quién y qué alternativas tiene.",
+      "temas": [
+        {"t": "Poder y dependencia (Emerson)", "a": ["Asimetría de dependencia"], "o": 29, "d": "Tu poder sobre alguien equivale a cuánto depende de ti y de cuántas alternativas tiene; la asimetría decide quién cede."},
+        {"t": "Dependencia de recursos (Pfeffer y Salancik)", "a": ["Dependencia de recursos"], "o": 28, "d": "Las organizaciones dependen de recursos ajenos y buscan reducir esa dependencia con alianzas, fusiones o diversificación."},
+        {"t": "Salida, voz y lealtad (Hirschman)", "a": ["Opciones de salida"], "o": 87, "d": "Ante un deterioro puedes irte o protestar; tener una salida creíble es lo que hace que tu voz pese."},
+        {"t": "Interdependencia como arma", "a": ["Interdependencia"], "o": 30, "d": "Depender mutuamente no garantiza paz: quien controla nodos críticos (chips, pagos, energía) puede presionar con ellos."}
+      ]
+    },
+    {
+      "titulo": "Agenda, información y veto",
+      "descripcion": "Las formas menos visibles del poder: qué se discute, qué se sabe y qué se bloquea.",
+      "temas": [
+        {"t": "Control de la agenda: las caras del poder", "a": ["Control de agenda"], "o": 20, "d": "El poder no solo gana decisiones: también decide qué se discute y moldea lo que la gente desea (Dahl, Bachrach y Baratz, Lukes)."},
+        {"t": "Control de información y de acceso", "a": ["Control de información"], "o": 18, "d": "Quien filtra lo que llega a quien decide, o controla el acceso a él (gatekeeper), tiene poder aunque no figure en el organigrama."},
+        {"t": "Actores de veto (Tsebelis)", "a": ["Actor de veto"], "o": 11, "d": "Quienes deben aprobar un cambio para que ocurra; cuantos más y más distintos sean, más difícil es cambiar algo."},
+        {"t": "Poder estructural: fijar las reglas del juego", "a": ["Poder estructural"], "o": 33, "d": "El poder de fijar las reglas y estructuras en que otros compiten (Strange), como estándares técnicos, plataformas o el sistema financiero."}
+      ]
+    },
+    {
+      "titulo": "Redes",
+      "descripcion": "Cómo la posición en una red da información, acceso e influencia.",
+      "temas": [
+        {"t": "Redes informales: el organigrama oculto", "a": ["Poder informal"], "o": 3, "d": "Las redes de consejo y confianza revelan quién influye de verdad en una organización, más allá del organigrama (Krackhardt)."},
+        {"t": "Centralidad y poder en redes", "a": ["Centralidad de red"], "o": 62, "d": "Tener muchos vínculos, estar cerca de todos o entre grupos (grado, cercanía, intermediación) predice influencia (Brass)."},
+        {"t": "Agujeros estructurales (Burt)", "a": ["Structural holes"], "o": 63, "d": "Quien conecta grupos que no se hablan accede a información nueva; Burt halló que quienes hacen de puente tienen mejores ideas y ascensos."},
+        {"t": "Intermediar: separar o unir (tertius iungens)", "a": ["Brokerage"], "o": 57, "d": "El intermediario puede ganar manteniendo separados a otros (tertius gaudens) o conectándolos (tertius iungens, Obstfeld)."}
+      ]
+    },
+    {
+      "titulo": "Coaliciones y alianzas",
+      "descripcion": "Sumar fuerzas: cómo se forman, crecen y se rompen las coaliciones.",
+      "temas": [
+        {"t": "Coaliciones: sumar poder", "a": ["Coalición"], "o": 47, "d": "Casi nada importante se logra solo: las coaliciones juntan actores con intereses convergentes, no necesariamente idénticos."},
+        {"t": "Coalición mínima ganadora (Riker)", "a": ["Coalición mínima ganadora"], "o": 48, "d": "En teoría se busca la coalición más pequeña que gana, para repartir entre menos; en la práctica abundan las sobredimensionadas."},
+        {"t": "Coaliciones de bloqueo", "a": ["Coalición de bloqueo"], "o": 50, "d": "Para frenar algo basta reunir a quienes pueden vetarlo, mucho menos que para aprobarlo; muchos cambios mueren así."},
+        {"t": "Alianzas reversibles", "a": ["Alianza reversible"], "o": 53, "d": "Las alianzas por interés duran lo que dura la coincidencia de intereses; el aliado de hoy puede ser el rival de mañana."},
+        {"t": "Convertir oposición en neutralidad", "a": ["Convertir oposición en neutralidad"], "o": 56, "d": "No hace falta que todos apoyen: atender las preocupaciones de un opositor puede bastar para que no bloquee."}
+      ]
+    },
+    {
+      "titulo": "Política organizacional",
+      "descripcion": "Cómo se mueve el poder dentro de empresas e instituciones.",
+      "temas": [
+        {"t": "Política organizacional", "a": ["Territorio de decisión"], "o": 72, "d": "Las organizaciones son arenas donde áreas y personas defienden territorio, presupuesto y decisiones; ignorarlo no te saca del juego."},
+        {"t": "Mapa de actores: poder, interés y postura", "a": ["Cartografía de actores"], "o": 6, "d": "Ubicar a los involucrados según su poder, su interés y si apoyan o se oponen: la base de cualquier plan de cambio."},
+        {"t": "Quién decide, quién bloquea, quién implementa", "a": ["Quién decide"], "o": 7, "d": "Una decisión tiene roles distintos: quien decide, quien puede vetar, quien valida y quien ejecuta; olvidar uno la hace fracasar."},
+        {"t": "Patrocinadores: quién habla por ti", "a": ["Sponsor organizacional"], "o": 82, "d": "Un sponsor usa su capital para promoverte cuando no estás; según encuestas, pesa más que un mentor en los ascensos."},
+        {"t": "Ventanas de oportunidad (Kingdon)", "a": ["Ventana de oportunidad política"], "o": 77, "d": "Los cambios ocurren cuando coinciden un problema visible, una solución lista y un clima político favorable; esas ventanas se cierran rápido."}
+      ]
+    },
+    {
+      "titulo": "Límites del poder",
+      "descripcion": "Qué le hace el poder a quien lo tiene y cómo se controla.",
+      "temas": [
+        {"t": "Cómo el poder cambia a quien lo tiene", "a": ["Ética del poder"], "o": 89, "d": "El poder tiende a desinhibir, a enfocarte en tus metas y a atender menos a los demás; también amplifica los valores que ya tenías."},
+        {"t": "Contrapesos y resistencia a la captura", "a": ["Contrapesos"], "o": 85, "d": "Mecanismos que impiden concentrar el poder o capturar a quien debe vigilar: rendición de cuentas, rotación, transparencia."}
+      ]
+    }
+  ]
+}

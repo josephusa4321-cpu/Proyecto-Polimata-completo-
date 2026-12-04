@@ -1,0 +1,514 @@
+{
+  "arbol": "Biología",
+  "descripcion": "Biología esencial (Pareto): cómo funciona la vida, de la célula a los ecosistemas.",
+  "ramas": [
+    {
+      "titulo": "Bases de la vida",
+      "descripcion": "Qué hace que algo esté vivo y de qué moléculas está hecho.",
+      "temas": [
+        {
+          "t": "Características de los seres vivos",
+          "a": [
+            "Características de la vida",
+            "Ser vivo",
+            "Vida"
+          ],
+          "o": 7
+        },
+        {
+          "t": "Niveles de organización biológica",
+          "a": [
+            "Niveles de organización",
+            "Organización biológica"
+          ]
+        },
+        {
+          "t": "El agua y la vida",
+          "a": [
+            "Agua",
+            "Propiedades del agua"
+          ],
+          "o": 15
+        },
+        {
+          "t": "Biomoléculas",
+          "a": [
+            "Biomolécula",
+            "Macromoléculas biológicas",
+            "Biomoléculas"
+          ],
+          "o": 26
+        }
+      ]
+    },
+    {
+      "titulo": "La célula",
+      "descripcion": "La unidad de la vida: sus partes, sus fronteras y cómo se divide.",
+      "temas": [
+        {
+          "t": "Teoría celular",
+          "a": [
+            "Teoría celular"
+          ]
+        },
+        {
+          "t": "Células procariotas y eucariotas",
+          "a": [
+            "Célula procariota",
+            "Célula eucariota",
+            "Procariota"
+          ]
+        },
+        {
+          "t": "Membrana celular y transporte",
+          "a": [
+            "Membrana plasmática",
+            "Transporte de membrana",
+            "Membrana celular"
+          ]
+        },
+        {
+          "t": "Organelos",
+          "a": [
+            "Orgánulo",
+            "Organelo",
+            "Mitocondria"
+          ]
+        },
+        {
+          "t": "Ciclo celular",
+          "a": [],
+          "nuevo": true,
+          "d": "Las etapas por las que una célula crece, copia su ADN y se divide; si se descontrola aparece el cáncer."
+        },
+        {
+          "t": "Mitosis",
+          "a": [],
+          "nuevo": true,
+          "d": "División celular que produce dos células idénticas: así creces y reparas tejidos."
+        },
+        {
+          "t": "Meiosis",
+          "a": [
+            "Meiosis"
+          ],
+          "o": 245
+        }
+      ]
+    },
+    {
+      "titulo": "Energía y metabolismo",
+      "descripcion": "Cómo la vida obtiene, guarda y usa energía.",
+      "temas": [
+        {
+          "t": "Metabolismo y ATP",
+          "a": [],
+          "nuevo": true,
+          "d": "El conjunto de reacciones que mantienen viva a la célula; el ATP es su moneda de energía."
+        },
+        {
+          "t": "Enzimas",
+          "a": [
+            "Enzima",
+            "Enzimas"
+          ]
+        },
+        {
+          "t": "Respiración celular",
+          "a": [
+            "Respiración celular"
+          ],
+          "o": 405
+        },
+        {
+          "t": "Fotosíntesis",
+          "a": [
+            "Fotosíntesis"
+          ]
+        },
+        {
+          "t": "Fermentación",
+          "a": [],
+          "nuevo": true,
+          "d": "Obtener energía sin oxígeno: del pan y la cerveza al ardor de los músculos cansados."
+        }
+      ]
+    },
+    {
+      "titulo": "Genética molecular",
+      "descripcion": "El ADN y cómo su información se convierte en proteínas y en ti.",
+      "temas": [
+        {
+          "t": "ADN: estructura y replicación",
+          "a": [
+            "ADN",
+            "Replicación del ADN",
+            "Doble hélice"
+          ]
+        },
+        {
+          "t": "Dogma central: transcripción y traducción",
+          "a": [
+            "Dogma central de la biología molecular",
+            "Transcripción",
+            "Traducción"
+          ]
+        },
+        {
+          "t": "Código genético",
+          "a": [],
+          "nuevo": true,
+          "d": "La regla que traduce tripletes de ADN/ARN en aminoácidos; es casi universal en toda la vida."
+        },
+        {
+          "t": "Regulación de la expresión génica",
+          "a": [
+            "Regulación génica",
+            "Expresión génica",
+            "Operón"
+          ]
+        },
+        {
+          "t": "Mutaciones",
+          "a": [
+            "Mutación",
+            "Mutaciones"
+          ]
+        },
+        {
+          "t": "Epigenética",
+          "a": [
+            "Epigenética"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Herencia",
+      "descripcion": "Cómo pasan los rasgos de padres a hijos y cómo cambian en las poblaciones.",
+      "temas": [
+        {
+          "t": "Leyes de Mendel",
+          "a": [
+            "Leyes de Mendel",
+            "Herencia mendeliana"
+          ],
+          "o": 222
+        },
+        {
+          "t": "Genotipo y fenotipo",
+          "a": [
+            "Genotipo",
+            "Fenotipo"
+          ]
+        },
+        {
+          "t": "Alelos dominantes y recesivos",
+          "a": [
+            "Alelo",
+            "Dominancia",
+            "Alelo recesivo"
+          ]
+        },
+        {
+          "t": "Herencia ligada al sexo",
+          "a": [
+            "Herencia ligada al sexo",
+            "Cromosomas sexuales"
+          ]
+        },
+        {
+          "t": "Genética de poblaciones (Hardy-Weinberg)",
+          "a": [
+            "Equilibrio de Hardy-Weinberg",
+            "Genética de poblaciones"
+          ],
+          "o": 264
+        }
+      ]
+    },
+    {
+      "titulo": "Evolución",
+      "descripcion": "La gran idea que une toda la biología: cómo cambian las especies.",
+      "temas": [
+        {
+          "t": "Selección natural",
+          "a": [
+            "Selección natural"
+          ]
+        },
+        {
+          "t": "Evidencias de la evolución",
+          "a": [],
+          "nuevo": true,
+          "d": "Fósiles, anatomía comparada, ADN y observación directa: por qué sabemos que la evolución ocurrió."
+        },
+        {
+          "t": "Deriva genética",
+          "a": [
+            "Deriva genética"
+          ]
+        },
+        {
+          "t": "Especiación",
+          "a": [
+            "Especiación"
+          ]
+        },
+        {
+          "t": "Filogenia y árbol de la vida",
+          "a": [],
+          "nuevo": true,
+          "d": "Cómo se reconstruye el parentesco entre especies a partir de rasgos y genes."
+        },
+        {
+          "t": "Origen de la vida",
+          "a": [],
+          "nuevo": true,
+          "d": "Las hipótesis sobre cómo surgió la vida a partir de química hace unos 4.000 millones de años."
+        },
+        {
+          "t": "Evolución humana",
+          "a": [],
+          "nuevo": true,
+          "d": "De los primeros homínidos a Homo sapiens: qué nos hizo humanos."
+        }
+      ]
+    },
+    {
+      "titulo": "Diversidad de la vida",
+      "descripcion": "Los grandes grupos de seres vivos y cómo los clasificamos.",
+      "temas": [
+        {
+          "t": "Clasificación de los seres vivos",
+          "a": [],
+          "nuevo": true,
+          "d": "Cómo se ordena la vida en dominios, reinos, especies… y por qué la clasificación sigue el parentesco."
+        },
+        {
+          "t": "Bacterias y arqueas",
+          "a": [
+            "Bacteria",
+            "Arquea",
+            "Bacterias"
+          ]
+        },
+        {
+          "t": "Virus",
+          "a": [
+            "Virus"
+          ]
+        },
+        {
+          "t": "Hongos",
+          "a": [
+            "Hongo",
+            "Hongos",
+            "Fungi"
+          ]
+        },
+        {
+          "t": "Plantas",
+          "a": [
+            "Planta",
+            "Plantas",
+            "Reino vegetal"
+          ]
+        },
+        {
+          "t": "Animales",
+          "a": [],
+          "nuevo": true,
+          "d": "Los grandes planes corporales del reino animal y cómo se diversificaron."
+        }
+      ]
+    },
+    {
+      "titulo": "Cuerpo humano",
+      "descripcion": "Cómo funcionan los sistemas que te mantienen vivo y en equilibrio.",
+      "temas": [
+        {
+          "t": "Homeostasis",
+          "a": [
+            "Homeostasis"
+          ]
+        },
+        {
+          "t": "Sistema nervioso y neuronas",
+          "a": [
+            "Neurona",
+            "Sistema nervioso",
+            "Sinapsis"
+          ]
+        },
+        {
+          "t": "Sistema endocrino y hormonas",
+          "a": [
+            "Hormona",
+            "Sistema endocrino"
+          ]
+        },
+        {
+          "t": "Sistema inmunitario",
+          "a": [
+            "Sistema inmunitario",
+            "Inmunidad",
+            "Sistema inmune"
+          ]
+        },
+        {
+          "t": "Sistema circulatorio y respiratorio",
+          "a": [
+            "Sistema circulatorio",
+            "Corazón",
+            "Sistema respiratorio"
+          ]
+        },
+        {
+          "t": "Sistema digestivo y nutrición",
+          "a": [
+            "Sistema digestivo",
+            "Digestión",
+            "Nutrición"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Ecología",
+      "descripcion": "Cómo se relacionan los seres vivos entre sí y con su ambiente.",
+      "temas": [
+        {
+          "t": "Ecosistemas",
+          "a": [
+            "Ecosistema",
+            "Ecosistemas"
+          ]
+        },
+        {
+          "t": "Cadenas y redes tróficas",
+          "a": [
+            "Red trófica",
+            "Cadena trófica",
+            "Nivel trófico"
+          ]
+        },
+        {
+          "t": "Ciclos biogeoquímicos",
+          "a": [
+            "Ciclo biogeoquímico",
+            "Ciclo del carbono",
+            "Ciclo del nitrógeno"
+          ]
+        },
+        {
+          "t": "Poblaciones y crecimiento",
+          "a": [
+            "Dinámica de poblaciones",
+            "Crecimiento poblacional",
+            "Capacidad de carga"
+          ],
+          "o": 660
+        },
+        {
+          "t": "Interacciones entre especies",
+          "a": [
+            "Simbiosis",
+            "Depredación",
+            "Competencia interespecífica"
+          ]
+        },
+        {
+          "t": "Biodiversidad",
+          "a": [],
+          "nuevo": true,
+          "d": "La variedad de genes, especies y ecosistemas, por qué importa y cómo se mide."
+        },
+        {
+          "t": "Cambio climático y extinción",
+          "a": [
+            "Cambio climático",
+            "Extinción",
+            "Sexta extinción"
+          ],
+          "o": 706
+        }
+      ]
+    },
+    {
+      "titulo": "Desarrollo y comportamiento",
+      "descripcion": "De una célula a un organismo, y por qué los animales hacen lo que hacen.",
+      "temas": [
+        {
+          "t": "Desarrollo embrionario",
+          "a": [
+            "Desarrollo embrionario",
+            "Embriogénesis"
+          ],
+          "o": 610
+        },
+        {
+          "t": "Células madre",
+          "a": [
+            "Célula madre",
+            "Células madre"
+          ]
+        },
+        {
+          "t": "Comportamiento animal",
+          "a": [],
+          "nuevo": true,
+          "d": "Por qué los animales hacen lo que hacen: instinto, aprendizaje y evolución de la conducta."
+        },
+        {
+          "t": "Envejecimiento",
+          "a": [
+            "Envejecimiento",
+            "Senescencia"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Biotecnología y fronteras",
+      "descripcion": "Leer y editar la vida: las herramientas que están cambiando la medicina.",
+      "temas": [
+        {
+          "t": "Ingeniería genética",
+          "a": [
+            "Ingeniería genética",
+            "ADN recombinante"
+          ]
+        },
+        {
+          "t": "CRISPR y edición genética",
+          "a": [
+            "CRISPR",
+            "CRISPR-Cas9",
+            "Edición genética"
+          ]
+        },
+        {
+          "t": "Genómica",
+          "a": [
+            "Genómica",
+            "Genoma humano"
+          ],
+          "o": 142
+        },
+        {
+          "t": "Microbioma",
+          "a": [],
+          "nuevo": true,
+          "d": "Los billones de microbios que viven en ti y que influyen en tu digestión, defensas y ánimo."
+        },
+        {
+          "t": "Biología sintética",
+          "a": [],
+          "nuevo": true,
+          "d": "Diseñar y construir sistemas biológicos nuevos como si fueran circuitos."
+        }
+      ]
+    }
+  ]
+}

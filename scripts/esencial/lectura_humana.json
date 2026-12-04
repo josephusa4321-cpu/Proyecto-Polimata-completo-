@@ -1,0 +1,70 @@
+{
+  "arbol": "Lectura humana, comportamiento y límites de inferencia",
+  "descripcion": "Lectura humana, comportamiento y límites de inferencia esencial (Pareto): observar con método, conocer los límites de lo que se infiere y desmontar mitos.",
+  "ramas": [
+    {
+      "titulo": "Observar antes de interpretar",
+      "descripcion": "Separar lo que se ve de lo que se supone, con la persona y su contexto como referencia.",
+      "temas": [
+        {"t": "Leer el comportamiento: qué se puede inferir", "a": ["Lectura de comportamiento"], "o": 1, "d": "Inferir estados o intenciones a partir de la conducta sirve como hipótesis por comprobar, nunca como veredicto sobre alguien."},
+        {"t": "Observación versus inferencia", "a": ["Observación conductual"], "o": 2, "d": "'Cruzó los brazos' es un dato; 'está a la defensiva' es una interpretación; separarlos es el primer control de calidad."},
+        {"t": "Línea base individual", "a": ["Baseline individual"], "o": 3, "d": "Comparar a alguien consigo mismo y no con un promedio; útil, aunque la conducta cambia por muchas razones además de mentir."},
+        {"t": "Contexto de la conducta", "a": ["Contexto conductual"], "o": 7, "d": "La misma conducta significa cosas distintas según la situación; ignorarla lleva a atribuir al carácter lo que es circunstancia."},
+        {"t": "Conjuntos de señales, no gestos aislados", "a": ["Clusters de señales"], "o": 8, "d": "Un gesto aislado casi nunca significa algo; solo patrones consistentes y repetidos justifican una hipótesis, y aun así pueden fallar."},
+        {"t": "Patrones repetidos de conducta", "a": ["Patrones repetidos de conducta"], "o": 50, "d": "Lo que alguien hizo antes en situaciones parecidas predice mejor su conducta que cualquier gesto del momento."}
+      ]
+    },
+    {
+      "titulo": "Límites de la inferencia",
+      "descripcion": "Por qué incluso buenos indicadores fallan y cuánto fiarse de la intuición.",
+      "temas": [
+        {"t": "Tasas base al interpretar conductas", "a": ["Base rates en interpretación humana"], "o": 9, "d": "Si lo que buscas es raro (mentira, amenaza), incluso un indicador bastante bueno dará más falsas alarmas que aciertos."},
+        {"t": "Falsos positivos en lectura conductual", "a": ["Falso positivo en lectura conductual"], "o": 10, "d": "Señalar a un inocente por una señal ambigua tiene costos altos; todo método de lectura humana debería informar su tasa de error."},
+        {"t": "Confianza versus precisión al leer personas", "a": ["Sobreconfianza"], "o": 45, "d": "Sentirse seguro al detectar mentiras apenas se relaciona con acertar, incluso en policías y otros profesionales (DePaulo y colegas)."},
+        {"t": "Leer la mente: suponer sin preguntar", "a": ["Mind reading fallacy"], "o": 12, "d": "Dar por hecho lo que el otro piensa o siente sin verificarlo; distorsión común que alimenta conflictos y se corrige preguntando."},
+        {"t": "Thin slicing: juicios en segundos", "a": ["Thin slicing"], "o": 13, "d": "Impresiones de pocos segundos aciertan algo en rasgos visibles como la extraversión, pero fallan en lo oculto: no son intuición infalible."}
+      ]
+    },
+    {
+      "titulo": "Rostro, cuerpo y voz",
+      "descripcion": "Qué revelan expresiones, gestos y voz, y qué se les atribuye sin evidencia.",
+      "temas": [
+        {"t": "Ekman: contribuciones y controversias", "a": ["Paul Ekman: contribuciones y controversias"], "o": 20, "d": "Impulsó el estudio de las emociones básicas y el FACS; hoy se discute cuánto revela el rostro y qué tan universal es (Barrett y colegas)."},
+        {"t": "Microexpresiones: qué son y sus límites", "a": ["Microexpresiones y detección de engaño: límites"], "o": 15, "d": "Expresiones fugaces que pueden filtrar una emoción, pero son raras y no prueban mentira; entrenarse en ellas no mejora la detección."},
+        {"t": "FACS: codificar el rostro", "a": ["FACS como sistema descriptivo"], "o": 19, "d": "Sistema que describe movimientos faciales por unidades de acción; base de la visión por computador afectiva, no un lector de emociones."},
+        {"t": "Lenguaje corporal", "a": ["Lenguaje corporal"], "o": 21, "d": "Posturas, gestos y distancias comunican, pero rara vez tienen un significado fijo; los 'diccionarios' de gestos carecen de respaldo."},
+        {"t": "Voz y paralenguaje", "a": ["Paralingüística"], "o": 24, "d": "Tono, ritmo, volumen y pausas transmiten emoción y seguridad; un cambio de tono o un titubeo no es un indicador fiable de mentira."}
+      ]
+    },
+    {
+      "titulo": "Detectar engaño",
+      "descripcion": "Lo que la investigación sabe sobre la mentira y cómo indagar sin acusar.",
+      "temas": [
+        {"t": "No existe la nariz de Pinocho", "a": ["“No existe una nariz de Pinocho” en detección de mentiras"], "o": 32, "d": "No hay una señal única de la mentira; en promedio la gente acierta 54% al juzgar engaños, apenas más que el azar (Bond y DePaulo)."},
+        {"t": "Carga cognitiva y engaño", "a": ["Carga cognitiva y engaño"], "o": 28, "d": "Mentir suele costar más esfuerzo mental, y subir la carga (relatar al revés) amplía diferencias; enfoque prometedor pero discutido (Vrij)."},
+        {"t": "Contenido verbal y verificabilidad", "a": ["Verificabilidad de detalles"], "o": 30, "d": "Los relatos veraces suelen traer más detalles comprobables; el contenido discrimina algo mejor que el cuerpo, y SCAN carece de validación."},
+        {"t": "Errores honestos: confabulación y memoria", "a": ["Confabulación"], "o": 34, "d": "La memoria reconstruye y rellena huecos sin intención de engañar; un relato inconsistente o con errores no prueba una mentira."},
+        {"t": "Entrevista basada en evidencia", "a": [], "nuevo": true, "d": "Preguntas abiertas, sin acusar, y uso estratégico de pruebas detectan engaño mejor que vigilar nervios y reducen confesiones falsas."}
+      ]
+    },
+    {
+      "titulo": "Rasgos y estados",
+      "descripcion": "Rasgos medibles y estados pasajeros que cambian la conducta, sin etiquetar a nadie.",
+      "temas": [
+        {"t": "Tríada oscura", "a": ["Tríada oscura"], "o": 40, "d": "Narcisismo, maquiavelismo y psicopatía subclínicos: rasgos medibles en la población general, no etiquetas para diagnosticar a otros."},
+        {"t": "Estrés agudo y función ejecutiva", "a": ["Estrés agudo y función ejecutiva"], "o": 58, "d": "El estrés intenso reduce la memoria de trabajo y la flexibilidad; bajo presión, la conducta refleja la situación más que el carácter."},
+        {"t": "Hormonas y conducta: oxitocina y testosterona", "a": ["Oxitocina y confianza: efectos dependientes del contexto"], "o": 59, "d": "Ni la oxitocina es 'la hormona de la confianza' ni la testosterona dicta la dominancia: efectos pequeños y dependientes del contexto."}
+      ]
+    },
+    {
+      "titulo": "Mitos y marcos controvertidos",
+      "descripcion": "Ideas populares sobre leer personas y lo que dice realmente la evidencia.",
+      "temas": [
+        {"t": "PNL y el sistema VAK", "a": ["PNL como marco controvertido"], "o": 61, "d": "Promete leer a las personas por movimientos oculares o estilos sensoriales; las pruebas empíricas no respaldan esas afirmaciones."},
+        {"t": "Teoría polivagal: alcance y controversias", "a": ["Teoría polivagal: alcance y controversias"], "o": 55, "d": "Marco muy popular en terapia sobre el nervio vago y la sensación de seguridad; varias de sus bases fisiológicas y evolutivas se cuestionan."},
+        {"t": "Agotamiento del ego: debate de replicación", "a": ["Agotamiento del ego: debate de replicación"], "o": 56, "d": "La idea de que el autocontrol se agota como un músculo replicó mal en estudios multilaboratorio (Hagger y colegas, 2016)."},
+        {"t": "Lectura en frío (cold reading)", "a": ["Cold reading"], "o": 62, "d": "Técnica de videntes y mentalistas que parece adivinar a alguien con generalidades y sus reacciones; el efecto Barnum explica que convenza."}
+      ]
+    }
+  ]
+}
