@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { Lienzo } from "./Lienzo";
 import { PanelNodo, type ArbolInfo } from "./PanelNodo";
 import { RutaArbol } from "./RutaArbol";
-import { cambiarEstadoNodo, cambiarEstadoVarios } from "@/app/acciones";
+import { cambiarEstadoNodo } from "@/app/acciones";
 import { altoCaja, disponerMapa, disponerRadial, FUERZA, limites, r1, type Caja, type Conexion, type Estado, type Nodo } from "@/lib/universo";
 
 export type NodoLigero = Pick<Nodo, "id" | "padre_id" | "tipo" | "titulo" | "codigo" | "orden" | "estado" | "icono">;
@@ -46,7 +46,7 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
   inicial?: string | null;
 }) {
   const [nodos, setNodos] = useState(iniciales);
-  const [conexiones, setConexiones] = useState(conexionesIniciales);
+  const conexiones = conexionesIniciales;
   const [vista, setVista] = useState<Vista>("ruta");
   const [focoRuta, setFocoRuta] = useState<{ id: string; n: number } | null>(null);
   const [todoAbierto, setTodoAbierto] = useState(false);
@@ -205,17 +205,6 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
   const totalExternas = conexiones.filter((c) => c.desde_arbol_id !== c.hacia_arbol_id).length;
 
   /* ---------- Cambios de estado (optimistas) ---------- */
-  const descendientes = useCallback((id: string) => {
-    const ids: string[] = [];
-    const pila = [...(hijosDe.get(id) ?? [])];
-    while (pila.length) {
-      const x = pila.pop()!;
-      if (!x.startsWith("bloque:")) ids.push(x);
-      pila.push(...(hijosDe.get(x) ?? []));
-    }
-    return ids;
-  }, [hijosDe]);
-
   function cambiarEstado(id: string, estado: Estado) {
     const n = porId.get(id);
     if (!n || n.bloque) return;
@@ -227,17 +216,9 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
       if (r.error) setNodos((ns) => ns.map((x) => (x.id === id ? { ...x, estado: antes } : x)));
     });
   }
-  function cambiarEstadoTodo(id: string, estado: Estado) {
-    const ids = descendientes(id);
-    const n = porId.get(id);
-    if (n && !n.bloque && n.tipo !== "arbol") ids.push(id);
-    const copia = nodos;
-    const set = new Set(ids);
-    setNodos((ns) => ns.map((x) => (set.has(x.id) && x.tipo !== "arbol" ? { ...x, estado } : x)));
-    iniciar(async () => {
-      const r = await cambiarEstadoVarios(ids, estado);
-      if (r.error) setNodos(copia);
-    });
+  /** Refleja en el mapa un estado que el servidor ya guardó (al guardar una ficha o repasar). */
+  function fijarEstado(id: string, estado: Estado) {
+    setNodos((ns) => ns.map((x) => (x.id === id ? { ...x, estado } : x)));
   }
 
   /* ---------- Búsqueda ---------- */
@@ -444,9 +425,7 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
           cerrar={() => setAbierto(null)}
           abrir={(id) => { if (porId.has(id)) irANodo(id); }}
           cambiarEstado={(e) => cambiarEstado(sel.id, e)}
-          cambiarEstadoTodo={(e) => cambiarEstadoTodo(sel.id, e)}
-          alCrearConexion={(c) => setConexiones((cs) => [...cs, c])}
-          alBorrarConexion={(id) => setConexiones((cs) => cs.filter((c) => c.id !== id))} />
+          fijarEstado={(e) => fijarEstado(sel.id, e)} />
       )}
     </div>
   );

@@ -3,9 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient, requireUser } from "@/lib/supabase/server";
-import { hoy } from "@/lib/fechas";
+import { hoy, sumarDias } from "@/lib/fechas";
 import { leerMonto, leerMovimientos, llaveMov } from "@/lib/importar";
-import { COLUMNAS_CONEXION, leerEsquema, type NodoEsquema } from "@/lib/universo";
+import { leerEsquema, type NodoEsquema } from "@/lib/universo";
+import { agendar, calificarExamen, comoExamen, comoFicha, esNota, estadoTrasNota, leerFicha, type Agenda, type DetalleTema, type Fallo, type Lectura, type Nota, type Respuesta, type Resultado } from "@/lib/bitacora";
 
 const txt = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const opcional = (fd: FormData, k: string) => txt(fd, k) || null;
@@ -266,23 +267,30 @@ export async function cambiarEstadoNodo(id: string, estado: string) {
   return { ok: true };
 }
 
-/** Cambia el estado de muchos nodos a la vez (por ejemplo, «ya estudié toda esta rama»). */
-export async function cambiarEstadoVarios(ids: string[], estado: string) {
-  if (!ESTADOS_NODO.includes(estado)) return { error: "Estado no válido" };
-  const { supabase } = await requireUser();
-  for (let i = 0; i < ids.length; i += 200) {
-    const { error } = await supabase.from("nodos").update({ estado, actualizado: ahora() }).in("id", ids.slice(i, i + 200)).in("tipo", ["seccion", "tema", "reto"]);
-    if (error) return { error: error.message };
-  }
-  refrescar();
-  return { ok: true };
-}
+type Cliente = Awaited<ReturnType<typeof requireUser>>["supabase"];
+const fallo = (error: string): Fallo => ({ ok: false, error });
 
-/** Lo pesado de un nodo (descripción, notas, recursos) se trae solo al abrirlo. */
-export async function detalleNodo(id: string) {
+/** Lo pesado de un tema se trae solo al abrirlo: notas, ficha, examen, agenda y últimos repasos. */
+export async function detalleNodo(id: string): Promise<DetalleTema | null> {
   const { supabase } = await requireUser();
-  const { data } = await supabase.from("nodos").select("descripcion, notas, recursos, fuente").eq("id", id).maybeSingle();
-  return data;
+  const [{ data: n }, { data: repasos }] = await Promise.all([
+    supabase.from("nodos").select("descripcion, notas, fuente, ficha, examen, ficha_en, repaso_nivel, repaso_proximo").eq("id", id).maybeSingle(),
+    supabase.from("repasos").select("tipo, nota, respuesta, puntaje, total, falsas, created_at").eq("nodo_id", id).order("created_at", { ascending: false }).limit(20),
+  ]);
+  if (!n) return null;
+  const lista = repasos ?? [];
+  return {
+    descripcion: n.descripcion as string | null,
+    notas: n.notas as string | null,
+    fuente: n.fuente as string | null,
+    ficha: comoFicha(n.ficha),
+    examen: comoExamen(n.examen),
+    fichaEn: n.ficha_en as string | null,
+    nivel: Number(n.repaso_nivel) || 0,
+    proximo: n.repaso_proximo as string | null,
+    ultimoRecordar: lista.find((r) => r.tipo === "recordar") ?? null,
+    ultimoExamen: lista.find((r) => r.tipo === "examen") ?? null,
+  };
 }
 
 export async function guardarNotasNodo(id: string, notas: string) {
@@ -291,47 +299,88 @@ export async function guardarNotasNodo(id: string, notas: string) {
   return error ? { error: error.message } : { ok: true };
 }
 
-export async function guardarRecursosNodo(id: string, recursos: { titulo: string; url: string }[]) {
-  const limpios = recursos
-    .map((r) => ({ titulo: String(r.titulo ?? "").trim().slice(0, 200), url: String(r.url ?? "").trim() }))
-    .filter((r) => /^https?:\/\/\S+$/i.test(r.url))
-    .slice(0, 30)
-    .map((r) => ({ ...r, titulo: r.titulo || r.url }));
+/** Guarda lo que pegaste de la IA: la ficha (con su examen) o solo un examen nuevo. Se vuelve a leer aquí. */
+export async function guardarFicha(id: string, texto: string): Promise<{ ok: true; estado: string; modo: Lectura["modo"]; preguntas: number } | Fallo> {
+  const lectura = leerFicha(String(texto ?? "").slice(0, 60000));
+  if (lectura.faltan.length) return fallo(lectura.faltan[0]);
   const { supabase } = await requireUser();
-  const { error } = await supabase.from("nodos").update({ recursos: limpios }).eq("id", id);
-  return error ? { error: error.message } : { ok: true, recursos: limpios };
-}
-
-/** Busca nodos de todo el universo por título (para conectar áreas). */
-export async function buscarNodos(q: string) {
-  const texto = q.trim().replace(/[%_,()]/g, " ");
-  if (texto.length < 2) return [];
-  const { supabase } = await requireUser();
-  const { data } = await supabase.from("nodos").select("id, titulo, tipo, arbol_id, icono")
-    .ilike("titulo", `%${texto}%`).neq("tipo", "raiz").eq("archivado", false).order("tipo").limit(14);
-  const arboles = [...new Set((data ?? []).map((n) => n.arbol_id).filter(Boolean))] as string[];
-  const { data: nombres } = arboles.length ? await supabase.from("nodos").select("id, titulo, icono").in("id", arboles) : { data: [] };
-  const mapa = new Map((nombres ?? []).map((a) => [a.id, `${a.icono ?? ""} ${a.titulo}`.trim()]));
-  return (data ?? []).map((n) => ({ ...n, arbol: n.arbol_id ? mapa.get(n.arbol_id) ?? null : null }));
-}
-
-export async function crearConexion(desde: string, hacia: string, tipo: string, fuerza: string | null, nota: string) {
-  if (desde === hacia) return { error: "Un nodo no se puede conectar consigo mismo." };
-  if (!["prerequisito", "relacion"].includes(tipo)) return { error: "Tipo no válido" };
-  if (fuerza && !["critico", "alto", "medio"].includes(fuerza)) return { error: "Fuerza no válida" };
-  const { supabase } = await requireUser();
-  const { data, error } = await supabase.from("conexiones")
-    .insert({ desde_id: desde, hacia_id: hacia, tipo, fuerza: fuerza || null, nota: nota.trim() || null })
-    .select("id").single();
-  if (error) return { error: error.code === "23505" ? "Esa conexión ya existe." : error.message };
-  const { data: detalle } = await supabase.from("conexiones_detalle").select(COLUMNAS_CONEXION).eq("id", data.id).single();
+  const { data: nodo } = await supabase.from("nodos").select("estado, ficha, repaso_proximo").eq("id", id).maybeSingle();
+  if (!nodo) return fallo("No encontré el tema.");
+  let estado = nodo.estado as string;
+  const cambios: Record<string, unknown> = { actualizado: ahora() };
+  if (lectura.modo === "ficha") {
+    cambios.ficha = lectura.ficha;
+    cambios.ficha_en = ahora();
+    if (estado === "pendiente" || estado === "saltado") {
+      estado = "aprendiendo";
+      cambios.estado = estado;
+    }
+    // El primer repaso (el examen) queda para mañana.
+    if (!nodo.repaso_proximo) {
+      cambios.repaso_nivel = 0;
+      cambios.repaso_proximo = sumarDias(hoy(), 1);
+    }
+  } else if (!comoFicha(nodo.ficha)) {
+    return fallo("Este tema todavía no tiene ficha. Pega primero la ficha completa.");
+  }
+  if (lectura.preguntas.length) cambios.examen = { preguntas: lectura.preguntas, pendientes: [], intentos: 0, creado: ahora() };
+  const { error } = await supabase.from("nodos").update(cambios).eq("id", id);
+  if (error) return fallo(error.message);
   refrescar();
-  return { ok: true, conexion: detalle };
+  return { ok: true, estado, modo: lectura.modo, preguntas: lectura.preguntas.length };
 }
 
-export async function borrarConexion(id: string) {
+/** Agenda el próximo repaso según la nota y actualiza el estado del tema. */
+async function agendarRepaso(supabase: Cliente, id: string, nodo: { estado: string; repaso_nivel: number }, nota: Nota, extra: Record<string, unknown> = {}): Promise<Agenda | Fallo> {
+  const { nivel, dias } = agendar(Number(nodo.repaso_nivel) || 0, nota);
+  const proximo = sumarDias(hoy(), dias);
+  const estado = estadoTrasNota(nota, nodo.estado);
+  const { error } = await supabase.from("nodos")
+    .update({ repaso_nivel: nivel, repaso_proximo: proximo, repaso_ultimo: ahora(), estado, actualizado: ahora(), ...extra })
+    .eq("id", id);
+  return error ? fallo(error.message) : { ok: true, nota, nivel, proximo, estado };
+}
+
+/** Repaso a ciegas: guarda lo que escribiste sin mirar, tu nota y el próximo repaso. */
+export async function calificarRecordar(id: string, nota: string, respuesta: string): Promise<Agenda | Fallo> {
+  if (!esNota(nota)) return fallo("Nota no válida");
   const { supabase } = await requireUser();
-  const { error } = await supabase.from("conexiones").delete().eq("id", id);
+  const { data: nodo } = await supabase.from("nodos").select("estado, repaso_nivel").eq("id", id).maybeSingle();
+  if (!nodo) return fallo("No encontré el tema.");
+  const agenda = await agendarRepaso(supabase, id, nodo, nota);
+  if (!agenda.ok) return agenda;
+  const { error } = await supabase.from("repasos").insert({ nodo_id: id, tipo: "recordar", nota, respuesta: String(respuesta ?? "").trim().slice(0, 4000) || null });
+  if (error) return fallo(error.message);
   refrescar();
-  return error ? { error: error.message } : { ok: true };
+  return agenda;
+}
+
+const CONFIANZAS = ["seguro", "dudo", "adivino"];
+const PROPIAS = ["bien", "medias", "mal"];
+
+/** Califica el examen contra las respuestas guardadas (no contra lo que diga el navegador) y agenda el repaso. */
+export async function guardarExamen(id: string, respuestas: Respuesta[]): Promise<(Agenda & { resultado: Resultado }) | Fallo> {
+  const { supabase } = await requireUser();
+  const { data: nodo } = await supabase.from("nodos").select("estado, repaso_nivel, examen").eq("id", id).maybeSingle();
+  const examen = comoExamen(nodo?.examen);
+  if (!nodo || !examen) return fallo("Este tema no tiene examen.");
+  const limpias: Respuesta[] = (Array.isArray(respuestas) ? respuestas : []).slice(0, 50).map((r) => ({
+    n: Number(r?.n) || 0,
+    elegida: typeof r?.elegida === "string" ? r.elegida.slice(0, 1).toUpperCase() : undefined,
+    confianza: CONFIANZAS.includes(String(r?.confianza)) ? r.confianza : undefined,
+    propia: PROPIAS.includes(String(r?.propia)) ? r.propia : undefined,
+    texto: typeof r?.texto === "string" ? r.texto.trim().slice(0, 2000) || undefined : undefined,
+  }));
+  const resultado = calificarExamen(examen.preguntas, limpias);
+  const agenda = await agendarRepaso(supabase, id, nodo, resultado.nota, {
+    examen: { ...examen, pendientes: resultado.pendientes, intentos: examen.intentos + 1 },
+  });
+  if (!agenda.ok) return agenda;
+  const { error } = await supabase.from("repasos").insert({
+    nodo_id: id, tipo: "examen", nota: resultado.nota, puntaje: resultado.puntaje, total: resultado.total,
+    falsas: resultado.falsas.length, detalle: limpias,
+  });
+  if (error) return fallo(error.message);
+  refrescar();
+  return { ...agenda, resultado };
 }

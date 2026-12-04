@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Icono, type NombreIcono } from "./Iconos";
 
-async function copiar(texto: string) {
+export async function copiar(texto: string) {
   try {
     await navigator.clipboard.writeText(texto);
     return true;
