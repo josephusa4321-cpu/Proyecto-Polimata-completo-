@@ -3,12 +3,21 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Lienzo } from "./Lienzo";
 import { PanelNodo, type ArbolInfo } from "./PanelNodo";
+import { RutaArbol } from "./RutaArbol";
 import { cambiarEstadoNodo, cambiarEstadoVarios } from "@/app/acciones";
 import { altoCaja, disponerMapa, disponerRadial, FUERZA, limites, r1, type Caja, type Conexion, type Estado, type Nodo } from "@/lib/universo";
 
 export type NodoLigero = Pick<Nodo, "id" | "padre_id" | "tipo" | "titulo" | "codigo" | "orden" | "estado" | "icono">;
 /** Bloques automáticos para materias con cientos de temas seguidos (no existen en la base de datos). */
 export type NodoVista = NodoLigero & { bloque?: { hijos: string[]; desde: number; hasta: number } };
+
+/** «ruta»: hoja de ruta en zigzag (la principal). «ramas» y «radial»: el mapa en el lienzo. */
+type Vista = "ruta" | "ramas" | "radial";
+const VISTAS: { valor: Vista; texto: string }[] = [
+  { valor: "ruta", texto: "🧭 Ruta" },
+  { valor: "ramas", texto: "🌿 Ramas" },
+  { valor: "radial", texto: "🌌 Radial" },
+];
 
 const MAX_HIJOS = 30;
 const BLOQUE = 25;
@@ -38,7 +47,9 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
 }) {
   const [nodos, setNodos] = useState(iniciales);
   const [conexiones, setConexiones] = useState(conexionesIniciales);
-  const [vista, setVista] = useState<"ramas" | "radial">("ramas");
+  const [vista, setVista] = useState<Vista>("ruta");
+  const [focoRuta, setFocoRuta] = useState<{ id: string; n: number } | null>(null);
+  const [todoAbierto, setTodoAbierto] = useState(false);
   const [verConexiones, setVerConexiones] = useState(true);
   const [abierto, setAbierto] = useState<string | null>(null);
   const [busqueda, setBusqueda] = useState("");
@@ -121,6 +132,7 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
 
   /* ---------- Disposición ---------- */
   const cajas = useMemo(() => {
+    if (vista === "ruta") return new Map<string, Caja>(); // la ruta no usa el lienzo
     const medida = (id: string) => {
       const n = porId.get(id)!;
       const w = vista === "radial" ? (n.tipo === "arbol" ? 220 : 172) : ANCHO[n.tipo as keyof typeof ANCHO] ?? 220;
@@ -136,6 +148,14 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
   // Centrar en un nodo cuando ya tiene posición (búsqueda, enlace directo).
   useEffect(() => {
     if (!enfocar) return;
+    if (vista === "ruta") {
+      // En la ruta no hay cámara: se abre el panel y la página baja hasta el tema.
+      contador.current += 1;
+      setFocoRuta({ id: enfocar, n: contador.current });
+      setAbierto(enfocar);
+      setEnfocar(null);
+      return;
+    }
     const c = cajas.get(enfocar);
     if (!c) return;
     const p = centro(c);
@@ -144,7 +164,7 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
     setAbierto(enfocar);
     setEnfocar(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enfocar, cajas]);
+  }, [enfocar, cajas, vista]);
 
   // Al desplegar una rama: llevar la cámara hacia sus hijos (sin abrir el panel).
   useEffect(() => {
@@ -292,18 +312,27 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
         )}
       </div>
       <div className="flex rounded-full bg-panel p-1 shadow-[0_6px_20px_-10px_rgb(17_19_24/0.3)]">
-        {(["ramas", "radial"] as const).map((v) => (
-          <button key={v} type="button" onClick={() => setVista(v)}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${vista === v ? "bg-texto text-white" : "text-suave hover:text-texto"}`}>
-            {v === "ramas" ? "🌿 Ramas" : "🌌 Radial"}
+        {VISTAS.map((v) => (
+          <button key={v.valor} type="button" onClick={() => { setVista(v.valor); setFocoRuta(null); }}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${vista === v.valor ? "bg-texto text-white" : "text-suave hover:text-texto"}`}>
+            {v.texto}
           </button>
         ))}
       </div>
-      <button type="button" onClick={() => setVerConexiones((v) => !v)}
-        className={`rounded-full px-3 py-2 text-xs font-semibold shadow-[0_6px_20px_-10px_rgb(17_19_24/0.3)] ${verConexiones ? "bg-texto text-white" : "bg-panel text-suave"}`}>
-        🔗 Conexiones
-      </button>
-      <button type="button" onClick={() => setPlegados(new Set())} className="hidden rounded-full bg-panel px-3 py-2 text-xs font-semibold text-suave shadow-[0_6px_20px_-10px_rgb(17_19_24/0.3)] hover:text-texto sm:block">Desplegar todo</button>
+      {vista === "ruta" ? (
+        <button type="button" onClick={() => setTodoAbierto((v) => !v)}
+          className={`rounded-full px-3 py-2 text-xs font-semibold shadow-[0_6px_20px_-10px_rgb(17_19_24/0.3)] ${todoAbierto ? "bg-texto text-white" : "bg-panel text-suave hover:text-texto"}`}>
+          {todoAbierto ? "Mostrar menos" : "Ver todos los temas"}
+        </button>
+      ) : (
+        <>
+          <button type="button" onClick={() => setVerConexiones((v) => !v)}
+            className={`rounded-full px-3 py-2 text-xs font-semibold shadow-[0_6px_20px_-10px_rgb(17_19_24/0.3)] ${verConexiones ? "bg-texto text-white" : "bg-panel text-suave"}`}>
+            🔗 Conexiones
+          </button>
+          <button type="button" onClick={() => setPlegados(new Set())} className="hidden rounded-full bg-panel px-3 py-2 text-xs font-semibold text-suave shadow-[0_6px_20px_-10px_rgb(17_19_24/0.3)] hover:text-texto sm:block">Desplegar todo</button>
+        </>
+      )}
     </>
   );
 
@@ -337,11 +366,17 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
           <span className="flex items-center gap-1.5"><span className="size-3 rounded-sm border-2 border-texto bg-[#ffc8a8]" />Aprendiendo · {p.aprendiendo}</span>
           <span className="flex items-center gap-1.5"><span className="size-3 rounded-sm border-2 border-texto bg-[#b9ecd0]" />Dominados · {p.hechos}</span>
           {totalExternas > 0 && <span className="font-semibold text-texto">🔗 {totalExternas} conexiones con otras áreas</span>}
-          <span className="text-tenue">Toca un tema para estudiarlo · «+N» abre una rama</span>
+          <span className="text-tenue">{vista === "ruta" ? "Sigue el camino en orden · toca un tema para estudiarlo" : "Toca un tema para estudiarlo · «+N» abre una rama"}</span>
         </div>
       </section>
 
-      {/* Lienzo */}
+      {vista === "ruta" ? (
+        <>
+          <div className="flex flex-wrap items-center gap-2">{barra}</div>
+          <RutaArbol arbol={arbol} nodos={nodos} color={color} externas={externas} abierto={abierto} foco={focoRuta}
+            todoAbierto={todoAbierto} abrir={setAbierto} irA={irANodo} />
+        </>
+      ) : (
       <Lienzo contenido={{ w: lim.w + PAD * 2, h: lim.h + PAD * 2 }} foco={foco} clave={vista} barra={barra}>
         <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={lim.w + PAD * 2} height={lim.h + PAD * 2} aria-hidden>
           <defs>
@@ -397,6 +432,7 @@ export function ArbolVista({ arbol, nodos: iniciales, conexiones: conexionesInic
           );
         })}
       </Lienzo>
+      )}
 
       {sel && (
         <PanelNodo key={sel.id} nodo={sel} arbol={arbol} arboles={arboles}
