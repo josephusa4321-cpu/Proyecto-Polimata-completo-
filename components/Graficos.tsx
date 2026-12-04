@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { iconoCategoria } from "@/lib/categorias";
 
 /** Colores para categorías: los primeros son los más fuertes. */
 export const PALETA = ["#f2582a", "#15171c", "#3b7ddd", "#17a05d", "#9b6bdf", "#e8a317", "#e5484d", "#14b8a6", "#8a8f99", "#c2c6cd"];
@@ -111,7 +112,7 @@ export function GraficoMeses({ serie, elegido, ruta, alto = 208 }: { serie: Punt
         })}
         {p && activo !== null && (
           <Burbuja dentro x={activo < serie.length / 2 ? ((activo + 1) / serie.length) * 100 + 2 : (activo / serie.length) * 100 - 2}>
-            <p className="mb-2 text-sm font-semibold capitalize">{nombreMes(p.mes)}</p>
+            <p className="mb-2 text-sm font-semibold">{nombreMes(p.mes)}</p>
             <Fila color="bg-white" texto="Entró" valor={pesos(p.ingresos)} />
             <Fila color="bg-oro" texto="Salió" valor={pesos(p.gastos)} />
             <Fila texto="Balance" valor={pesos(p.ingresos - p.gastos)} fuerte />
@@ -306,5 +307,63 @@ export function Cambio({ valor, buenoSiSube }: { valor: number | null; buenoSiSu
     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${bueno ? "bg-menta/10 text-menta" : "bg-coral/10 text-coral"}`}>
       {valor > 0 ? "↑" : valor < 0 ? "↓" : "="} {Math.abs(valor)}%
     </span>
+  );
+}
+
+/**
+ * Categorías como anillos (pensado para el celular): cada círculo lleva su ícono
+ * y un arco que muestra qué parte del gasto se llevó. Tocar uno muestra el detalle.
+ */
+export function CategoriasAnillos({ partes }: { partes: ParteCategoria[] }) {
+  const [activo, setActivo] = useState<number | null>(null);
+  const total = partes.reduce((s, p) => s + p.valor, 0);
+  const tam = 60, grosor = 4, r = (tam - grosor) / 2, c = 2 * Math.PI * r;
+  const p = activo !== null ? partes[activo] : null;
+  return (
+    <div>
+      <ul className="grid grid-cols-4 gap-x-1 gap-y-3">
+        {partes.map((parte, i) => {
+          const pct = total ? parte.valor / total : 0;
+          const on = activo === i;
+          return (
+            <li key={parte.nombre}>
+              <button type="button" onClick={() => setActivo(on ? null : i)} aria-pressed={on}
+                className={`flex w-full flex-col items-center gap-1 rounded-2xl py-1.5 transition active:scale-95 ${activo !== null && !on ? "opacity-45" : ""}`}>
+                <span className="relative grid place-items-center" style={{ width: tam, height: tam }}>
+                  <svg width={tam} height={tam} className="absolute inset-0 -rotate-90" aria-hidden>
+                    <circle cx={tam / 2} cy={tam / 2} r={r} fill="none" stroke="var(--color-panel-3)" strokeWidth={grosor} />
+                    <circle cx={tam / 2} cy={tam / 2} r={r} fill="none" stroke={PALETA[i % PALETA.length]} strokeWidth={grosor}
+                      strokeLinecap="round" strokeDasharray={`${Math.max(0.01, pct * c)} ${c}`} />
+                  </svg>
+                  <span className={`grid size-11 place-items-center rounded-full text-xl ${on ? "bg-texto" : "bg-panel-2"}`} aria-hidden>{iconoCategoria(parte.nombre)}</span>
+                </span>
+                <span className="w-full truncate px-0.5 text-center text-[11px] text-suave">{parte.nombre}</span>
+                <span className="cifra -mt-0.5 w-full truncate text-center text-xs text-texto">{pesos(parte.valor)}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-4 rounded-2xl bg-panel-2 px-4 py-3 text-sm" aria-live="polite">
+        {p ? (
+          <>
+            <p className="flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-texto">{p.nombre}</span>
+              <span className="cifra text-texto">{pesos(p.valor)}</span>
+            </p>
+            <p className="mt-0.5 text-xs text-tenue">
+              {total ? Math.round((p.valor / total) * 100) : 0}% del gasto
+              {p.veces ? ` · ${p.veces} ${p.veces === 1 ? "movimiento" : "movimientos"}` : ""}
+              {p.antes !== undefined ? ` · mes anterior ${pesos(p.antes)}` : ""}
+            </p>
+          </>
+        ) : (
+          <p className="flex items-baseline justify-between gap-2">
+            <span className="text-suave">Total en {partes.length} categorías</span>
+            <span className="cifra font-semibold text-texto">{pesos(total)}</span>
+          </p>
+        )}
+      </div>
+    </div>
   );
 }

@@ -67,20 +67,20 @@ export default async function Hoy() {
         <h1 className="display mt-2 text-[2.6rem] leading-[1.02] text-texto sm:text-5xl">
           {saludo()},<br /><span className="text-oro">a por el día.</span>
         </h1>
-        <div className="mt-5 grid grid-cols-3 divide-x divide-linea rounded-3xl border border-linea bg-panel/60">
-          <div className="flex items-center gap-3 p-3.5">
+        <div className="mt-5 grid grid-cols-2 rounded-3xl border border-linea bg-panel/60 sm:grid-cols-3">
+          <div className="flex items-center gap-3 border-r border-linea p-3.5">
             <Anillo pct={pctHabitos} tam={44} grosor={4}><span className="cifra text-[10px] text-suave">{pctHabitos}%</span></Anillo>
             <div className="min-w-0"><p className="text-[10px] uppercase tracking-[0.14em] text-tenue">Hábitos</p><p className="cifra text-lg text-texto">{hechosHoy.size}/{listaHabitos.length}</p></div>
           </div>
-          <div className="p-3.5">
+          <div className="p-3.5 sm:border-r sm:border-linea">
             <p className="text-[10px] uppercase tracking-[0.14em] text-tenue">Estudio</p>
             <p className="cifra text-lg text-texto">{enCurso} <span className="text-xs text-tenue">aprendiendo</span></p>
             <p className="text-[11px] text-tenue">{dominados} dominados</p>
           </div>
-          <Link href="/finanzas" className="p-3.5">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-tenue">{cuentas.length ? "Tu plata" : "Ingresos mes"}</p>
-            <p className={`cifra truncate text-lg ${plata < 0 ? "text-coral" : "text-menta"}`}>{pesos(cuentas.length ? plata : ingresoMes)}</p>
-            <p className="cifra truncate text-[11px] text-tenue">−{pesos(gastoMes)} este mes</p>
+          <Link href="/finanzas" className="col-span-2 flex items-baseline justify-between gap-3 border-t border-linea p-3.5 sm:col-span-1 sm:block sm:border-t-0">
+            <p className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-tenue">{cuentas.length ? "Tu plata" : "Ingresos mes"}</p>
+            <p className={`cifra min-w-0 truncate text-lg ${plata < 0 ? "text-coral" : "text-menta"}`}>{pesos(cuentas.length ? plata : ingresoMes)}</p>
+            <p className="cifra shrink-0 text-[11px] text-tenue">{gastoMes >= 0 ? "−" : "+"}{pesos(Math.abs(gastoMes))} este mes</p>
           </Link>
         </div>
       </section>

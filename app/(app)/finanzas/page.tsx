@@ -4,12 +4,13 @@ import { hoy, mesValido, nombreMes, pesos } from "@/lib/fechas";
 import { promptPantallazos } from "@/lib/importar";
 import { analizar } from "@/lib/analisis";
 import { SelectorMes } from "@/components/ui";
-import { BarrasDia, Cambio, Categorias, GraficoMeses, Ranking } from "@/components/Graficos";
+import { BarrasDia, Cambio, Categorias, CategoriasAnillos, GraficoMeses, Ranking } from "@/components/Graficos";
 import { FormMovimiento } from "@/components/formularios";
 import { ImportarMovimientos } from "@/components/ImportarMovimientos";
 import { TablaMovimientos } from "@/components/TablaMovimientos";
 import { Icono } from "@/components/Iconos";
 import { TuPlata } from "@/components/TuPlata";
+import { AbrirAncla } from "@/components/AbrirAncla";
 import { aCuenta, trmHoy } from "@/lib/cuentas";
 
 function KpiCard({ titulo, valor, cambio, buenoSiSube, destacado = false, nota, antes, ayuda }: {
@@ -18,7 +19,7 @@ function KpiCard({ titulo, valor, cambio, buenoSiSube, destacado = false, nota, 
   return (
     <div tabIndex={0} className={`group relative flex flex-col justify-between rounded-[1.5rem] p-4 outline-none transition hover:-translate-y-0.5 focus:-translate-y-0.5 ${destacado ? "bg-gradient-to-br from-oro-2 to-oro text-white shadow-[0_12px_28px_-12px_rgb(242_88_42/0.7)]" : "bg-panel-2"}`}>
       <p className={`text-[13px] font-medium ${destacado ? "text-white/85" : "text-suave"}`}>{titulo}</p>
-      <p className={`cifra mt-3 truncate text-[1.45rem] leading-none ${destacado ? "text-white" : "text-texto"}`}>{valor}</p>
+      <p className={`cifra mt-3 truncate text-[1.15rem] leading-none sm:text-[1.45rem] ${destacado ? "text-white" : "text-texto"}`}>{valor}</p>
       <div className="mt-2.5 flex items-center gap-1.5">
         {destacado ? (
           <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold text-white">
@@ -68,13 +69,17 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
 
   return (
     <main className="entrada space-y-5">
+      <AbrirAncla />
       {/* Encabezado */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="display text-3xl text-texto sm:text-4xl">Tu dinero</h1>
-          <p className="mt-1 text-sm text-suave">Qué entró, qué salió y en qué se fue la plata en <span className="capitalize">{nombreMes(mes)}</span>.</p>
+          <p className="mt-1 text-sm text-suave">Qué entró, qué salió y en qué se fue la plata en {nombreMes(mes).toLowerCase()}.</p>
         </div>
-        <SelectorMes mes={mes} ruta="/finanzas" />
+        <div className="flex items-center gap-2">
+          <SelectorMes mes={mes} ruta="/finanzas" />
+          <a href="#anotar" aria-label="Anotar un movimiento" className="grid size-11 place-items-center rounded-full bg-texto text-xl text-white shadow-[0_8px_20px_-8px_rgb(17_19_24/0.5)] transition active:scale-95">+</a>
+        </div>
       </div>
 
       <TuPlata cuentas={cuentas} trm={trm} />
@@ -121,13 +126,16 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
           <div className="mb-5 flex items-start justify-between gap-3">
             <div>
               <h2 className="display text-xl text-texto">¿En qué se fue la plata?</h2>
-              <p className="text-sm text-tenue">Pasa el cursor por la dona o la lista para ver el detalle</p>
+              <p className="text-sm text-tenue">Toca una categoría para ver el detalle</p>
             </div>
           </div>
           {a.categorias.length === 0 ? (
             <p className="py-10 text-center text-sm text-tenue">Sin gastos este mes.</p>
           ) : (
-            <Categorias partes={partes} tam={200} />
+            <>
+              <div className="sm:hidden"><CategoriasAnillos partes={partes} /></div>
+              <div className="hidden sm:block"><Categorias partes={partes} tam={200} /></div>
+            </>
           )}
         </section>
 
@@ -148,7 +156,7 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
           <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="display text-xl text-texto">Entradas vs salidas</h2>
-              <p className="text-sm text-tenue">Últimos 8 meses · pasa el cursor para ver el detalle</p>
+              <p className="text-sm text-tenue">Últimos 8 meses · toca una barra para ver el detalle</p>
             </div>
             <div className="flex gap-3 text-xs text-suave">
               <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-texto" />Entró</span>
@@ -160,7 +168,7 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
 
         <section className="tarjeta flex flex-col lg:col-span-5">
           <h2 className="display text-xl text-texto">Gasto día a día</h2>
-          <p className="mb-5 text-sm text-tenue">Pasa el cursor o toca un día para ver en qué se fue</p>
+          <p className="mb-5 text-sm text-tenue">Toca un día para ver en qué se fue</p>
           <BarrasDia dias={a.porDia} hoyDia={dia.startsWith(mes) ? Number(dia.slice(8)) : null} />
           {a.mayor && (
             <div className="mt-auto flex items-center gap-3 rounded-2xl bg-panel-2 p-3.5 pt-3.5">
@@ -180,7 +188,7 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
             <h2 className="display text-xl text-texto">Movimientos</h2>
-            <p className="text-sm text-tenue">{delMes.length} en <span className="capitalize">{nombreMes(mes)}</span> · toca una celda para corregirla</p>
+            <p className="text-sm text-tenue">{delMes.length} en {nombreMes(mes).toLowerCase()} · toca una celda para corregirla</p>
           </div>
         </div>
         <TablaMovimientos filas={delMes} mes={mes} cuentas={cuentas} />
@@ -198,7 +206,7 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
           </summary>
           <div className="mt-5"><ImportarMovimientos prompt={promptPantallazos(dia, cuentas.map((c) => c.nombre))} /></div>
         </details>
-        <details className="tarjeta group">
+        <details id="anotar" className="tarjeta group scroll-mt-6">
           <summary className="flex cursor-pointer items-center justify-between gap-3">
             <span>
               <span className="display block text-xl text-texto">Anotar a mano</span>

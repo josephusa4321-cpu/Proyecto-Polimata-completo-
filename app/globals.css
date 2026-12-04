@@ -33,12 +33,17 @@
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-jakarta);
   --font-mono: var(--font-jakarta);
+  --font-serif: var(--font-source-serif);
 }
 
 html { color-scheme: light; }
 
+/* En grids, que ningún hijo empuje el ancho (evita scroll lateral en el celular). */
+.grid > * { min-width: 0; }
+
 body {
   background: var(--color-fondo);
+  overflow-x: clip;
   color: var(--color-texto);
   -webkit-tap-highlight-color: transparent;
 }
@@ -51,7 +56,7 @@ body {
   box-shadow: 0 1px 2px rgb(17 19 24 / 0.04), 0 8px 24px -12px rgb(17 19 24 / 0.08);
 }
 .campo {
-  @apply w-full rounded-xl border border-linea-2 bg-panel px-3.5 py-2.5 text-sm text-texto outline-none transition placeholder:text-tenue focus:border-texto/40 focus:ring-4 focus:ring-texto/5;
+  @apply w-full rounded-xl border border-linea-2 bg-panel px-3.5 py-2.5 text-base text-texto sm:text-sm outline-none transition placeholder:text-tenue focus:border-texto/40 focus:ring-4 focus:ring-texto/5;
 }
 select.campo { @apply appearance-none bg-no-repeat pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235d6370' stroke-width='2'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E"); background-position: right 0.9rem center; }
 .boton {
@@ -63,6 +68,8 @@ select.campo { @apply appearance-none bg-no-repeat pr-9; background-image: url("
 .etiqueta { @apply mb-1.5 block text-xs font-medium text-tenue; }
 .kicker { @apply text-xs font-semibold uppercase tracking-[0.12em] text-oro; }
 .display { font-weight: 650; letter-spacing: -0.025em; }
+/* Títulos de página y de sección en serif. */
+h1.display, h2.display { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.015em; }
 .cifra { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; font-weight: 600; }
 
 /* Entrada escalonada al cargar */
