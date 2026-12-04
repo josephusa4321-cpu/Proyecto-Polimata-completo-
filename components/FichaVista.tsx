@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import type { Ficha } from "@/lib/bitacora";
 import { TextoRico } from "./TextoRico";
 
-type Parte = "trata" | "concepto" | "ancla" | "recordar" | "pregunta" | "hechos" | "fuentes";
-const TODAS: Parte[] = ["trata", "concepto", "ancla", "recordar", "pregunta", "hechos", "fuentes"];
+type Parte = "trata" | "concepto" | "distinguir" | "ancla" | "recordar" | "pregunta" | "hechos" | "fuentes";
+const TODAS: Parte[] = ["trata", "concepto", "distinguir", "ancla", "recordar", "pregunta", "hechos", "fuentes"];
 
 /** La ficha guardada de un tema. `partes` elige qué mostrar (al repasar, solo lo esencial). */
 export function FichaVista({ ficha, partes = TODAS }: { ficha: Ficha; partes?: Parte[] }) {
@@ -18,6 +18,18 @@ export function FichaVista({ ficha, partes = TODAS }: { ficha: Ficha; partes?: P
       {ver("concepto") && ficha.concepto && (
         <Seccion titulo="Concepto">
           <TextoRico texto={ficha.concepto} className="text-texto" />
+        </Seccion>
+      )}
+      {ver("distinguir") && ficha.distinguir?.length > 0 && (
+        <Seccion titulo="Cómo distinguirlo">
+          <ul className="space-y-2">
+            {ficha.distinguir.map((d, i) => (
+              <li key={i} className="flex gap-2">
+                <span aria-hidden className="text-tenue">↔</span>
+                <TextoRico texto={d} />
+              </li>
+            ))}
+          </ul>
         </Seccion>
       )}
       {ver("ancla") && ficha.ancla && (
