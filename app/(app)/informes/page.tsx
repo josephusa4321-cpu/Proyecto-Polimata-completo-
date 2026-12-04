@@ -41,7 +41,7 @@ export default async function Informes() {
           <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="display text-xl text-texto">Todos tus meses</h2>
-              <p className="text-sm text-tenue">Pasa el cursor por un mes para ver el resumen · tócalo para abrir su tablero</p>
+              <p className="text-sm text-tenue">Toca un mes para abrir su tablero</p>
             </div>
             <div className="flex gap-3 text-xs text-suave">
               <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-texto" />Entró</span>
@@ -60,9 +60,9 @@ export default async function Informes() {
         const s = SEMAFORO[m.semaforo.color];
         return (
           <section key={m.mes} className={`tarjeta space-y-5 border ${s.borde}`}>
-            <div className="flex items-start justify-between gap-3">
-              <Link href={`/finanzas?mes=${m.mes}`} className="group/mes">
-                <h2 className="display text-3xl capitalize leading-none text-texto group-hover/mes:text-oro">{nombreMes(m.mes)}</h2>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <Link href={`/finanzas?mes=${m.mes}`} className="group/mes min-w-0">
+                <h2 className="display text-2xl leading-none sm:text-3xl text-texto group-hover/mes:text-oro">{nombreMes(m.mes)}</h2>
                 <span className="text-xs text-tenue group-hover/mes:text-oro">Ver tablero del mes →</span>
               </Link>
               <span className={`flex shrink-0 items-center gap-2 rounded-full border border-linea px-3 py-1 text-xs font-medium ${s.texto}`}>

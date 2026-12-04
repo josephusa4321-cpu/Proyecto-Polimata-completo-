@@ -30,7 +30,7 @@ export function SelectorMes({ mes, ruta }: { mes: string; ruta: string }) {
   return (
     <div className="flex items-center gap-1 rounded-full border border-linea bg-panel/70 p-1 text-sm">
       <Link href={`${ruta}?mes=${mesVecino(mes, -1)}`} className="grid size-8 place-items-center rounded-full text-suave hover:bg-panel-3 hover:text-texto" aria-label="Mes anterior">‹</Link>
-      <span className="min-w-28 text-center font-medium capitalize">{nombreMes(mes)}</span>
+      <span className="min-w-28 text-center font-medium">{nombreMes(mes)}</span>
       <Link href={`${ruta}?mes=${mesVecino(mes, 1)}`} className="grid size-8 place-items-center rounded-full text-suave hover:bg-panel-3 hover:text-texto" aria-label="Mes siguiente">›</Link>
     </div>
   );

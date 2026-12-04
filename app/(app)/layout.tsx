@@ -5,7 +5,7 @@ import { salir } from "@/app/acciones";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-32 pt-5 sm:px-6 md:pb-12">
+    <div className="mx-auto max-w-6xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] sm:px-6 md:pb-12">
       <header className="mb-7 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-2.5 rounded-full bg-panel py-1.5 pl-1.5 pr-4 shadow-[0_1px_2px_rgb(17_19_24/0.05)]">
           <span className="grid size-8 place-items-center rounded-full bg-oro text-sm font-bold text-white">P</span>
