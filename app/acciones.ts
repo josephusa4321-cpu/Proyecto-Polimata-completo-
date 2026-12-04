@@ -4,8 +4,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient, requireUser } from "@/lib/supabase/server";
 import { hoy, sumarDias } from "@/lib/fechas";
-import { leerMonto, leerMovimientos, llaveMov } from "@/lib/importar";
+import { cuentaDeComentario, leerMonto, leerMovimientos, llaveMov } from "@/lib/importar";
 import { leerEsquema, type NodoEsquema } from "@/lib/universo";
+import { trmHoy } from "@/lib/cuentas";
 import { agendar, calificarExamen, comoExamen, comoFicha, esNota, estadoTrasNota, leerFicha, type Agenda, type DetalleTema, type Fallo, type Lectura, type Nota, type Respuesta, type Resultado } from "@/lib/bitacora";
 
 const txt = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
@@ -64,19 +65,72 @@ export async function salir() {
 }
 
 // ---------- Finanzas ----------
-export async function crearMovimiento(fd: FormData) {
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const redondo = (n: number, d = 0) => Math.round(n * 10 ** d) / 10 ** d;
+
+/**
+ * Guarda un movimiento. `monto` llega en la moneda de la cuenta de origen; `recibido` es lo que
+ * llegó a la cuenta de destino cuando las monedas son distintas (ej. 100 USD de ARQ → 350.000 a Nequi).
+ * En la base `monto` siempre queda en pesos y `monto_original` en dólares.
+ */
+export async function crearMovimiento(fd: FormData): Promise<{ error?: string; ok?: string }> {
   const { supabase } = await requireUser();
   const tipo = ["ingreso", "transferencia", "reverso"].includes(txt(fd, "tipo")) ? txt(fd, "tipo") : "gasto";
-  const monto = Number(txt(fd, "monto").replace(/[^\d]/g, ""));
+  const entrada = leerMonto(txt(fd, "monto"));
+  const recibido = leerMonto(txt(fd, "recibido"));
   const concepto = txt(fd, "concepto");
-  if (!concepto || !(monto > 0)) return;
-  await supabase.from("movimientos").insert({
-    tipo, concepto, monto, fecha: fecha(fd),
+  if (!concepto) return { error: "Escribe en qué fue." };
+  if (!(entrada > 0)) return { error: "Escribe el monto." };
+  const cuentaId = UUID.test(txt(fd, "cuenta")) ? txt(fd, "cuenta") : null;
+  const destinoId = tipo === "transferencia" && UUID.test(txt(fd, "destino")) ? txt(fd, "destino") : null;
+  if (destinoId && destinoId === cuentaId) return { error: "La cuenta de origen y la de destino son la misma." };
+
+  const ids = [cuentaId, destinoId].filter(Boolean) as string[];
+  const { data: cuentas } = ids.length ? await supabase.from("cuentas").select("id, moneda").in("id", ids) : { data: [] };
+  const moneda = (id: string | null) => (cuentas ?? []).find((c) => c.id === id)?.moneda as string | undefined;
+  const mOrigen = moneda(cuentaId), mDestino = moneda(destinoId);
+
+  let monto = entrada;
+  let montoOriginal: number | null = null;
+  if (mOrigen === "USD" || mDestino === "USD") {
+    const cambio = mOrigen !== mDestino && destinoId && recibido > 0 ? recibido : null;
+    const trm = cambio ? null : (await trmHoy())?.valor;
+    if (!cambio && !trm) return { error: "No pude consultar el dólar de hoy. Escribe cuánto llegó en la otra moneda." };
+    if (mOrigen === "USD") {
+      montoOriginal = redondo(entrada, 2);
+      monto = mDestino === "COP" && cambio ? redondo(cambio, 2) : redondo(entrada * trm!);
+    } else {
+      monto = redondo(entrada, 2);
+      montoOriginal = cambio ? redondo(cambio, 2) : redondo(entrada / trm!, 2);
+    }
+  }
+
+  const { error } = await supabase.from("movimientos").insert({
+    tipo, concepto, monto: redondo(monto, 2), monto_original: montoOriginal, fecha: fecha(fd),
+    cuenta_id: cuentaId, destino_id: destinoId,
     categoria: txt(fd, "categoria") || "Otros",
     subcategoria: opcional(fd, "subcategoria"),
     comentario: opcional(fd, "comentario"),
   });
+  if (error) return { error: error.message };
   refrescar();
+  return { ok: "Guardado ✓" };
+}
+
+/** «Cuadrar»: escribes el saldo real de la cuenta; se guarda cuánto faltaba por registrar. */
+export async function cuadrarCuenta(id: string, valor: string): Promise<{ error?: string; diferencia?: number }> {
+  const real = leerMonto(valor) * (/^\s*-/.test(valor) ? -1 : 1);
+  if (!UUID.test(id) || !Number.isFinite(real) || valor.trim() === "") return { error: "Escribe el saldo que ves en la app del banco." };
+  const { supabase, userId } = await requireUser();
+  const { data: actual } = await supabase.from("saldos_cuentas").select("saldo").eq("id", id).maybeSingle();
+  if (!actual) return { error: "No encontré esa cuenta." };
+  const saldoApp = Number(actual.saldo);
+  const { error: e1 } = await supabase.from("cuadres").insert({ user_id: userId, cuenta_id: id, saldo_app: saldoApp, saldo_real: real });
+  if (e1) return { error: e1.message };
+  const { error: e2 } = await supabase.from("cuentas").update({ saldo_inicial: real, corte: new Date().toISOString() }).eq("id", id);
+  if (e2) return { error: e2.message };
+  refrescar();
+  return { diferencia: redondo(real - saldoApp, 2) };
 }
 
 export async function borrarMovimiento(fd: FormData) {
@@ -86,7 +140,7 @@ export async function borrarMovimiento(fd: FormData) {
 }
 
 const TIPOS_MOV = ["gasto", "ingreso", "transferencia", "reverso"];
-const CAMPOS_MOV = ["fecha", "tipo", "concepto", "categoria", "subcategoria", "comentario", "monto"] as const;
+const CAMPOS_MOV = ["fecha", "tipo", "concepto", "categoria", "subcategoria", "comentario", "monto", "cuenta_id"] as const;
 
 /** Edita una celda de la tabla de movimientos. */
 export async function editarMovimiento(id: string, campo: string, valor: string) {
@@ -100,8 +154,24 @@ export async function editarMovimiento(id: string, campo: string, valor: string)
   if (campo === "fecha" && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return { error: "Fecha no válida" };
   if (campo === "tipo" && !TIPOS_MOV.includes(v)) return { error: "Tipo no válido" };
   if ((campo === "concepto" || campo === "categoria") && !v) return { error: "No puede quedar vacío" };
+  if (campo === "cuenta_id" && v && !UUID.test(v)) return { error: "Cuenta no válida" };
   const { supabase } = await requireUser();
-  const { error } = await supabase.from("movimientos").update({ [campo]: dato }).eq("id", id);
+  const cambios: Record<string, string | number | null> = { [campo]: dato };
+  // Si deja de ser transferencia, ya no tiene cuenta de destino.
+  if (campo === "tipo" && v !== "transferencia") cambios.destino_id = null;
+  // Pasar un movimiento a una cuenta en dólares: se calcula su monto en dólares con la TRM.
+  if (campo === "cuenta_id" && v) {
+    const [{ data: c }, { data: m }] = await Promise.all([
+      supabase.from("cuentas").select("moneda").eq("id", v).maybeSingle(),
+      supabase.from("movimientos").select("monto, monto_original").eq("id", id).maybeSingle(),
+    ]);
+    if (c?.moneda === "USD" && m && m.monto_original == null) {
+      const trm = (await trmHoy())?.valor;
+      if (!trm) return { error: "No pude consultar el dólar de hoy. Intenta más tarde." };
+      cambios.monto_original = redondo(Number(m.monto) / trm, 2);
+    }
+  }
+  const { error } = await supabase.from("movimientos").update(cambios).eq("id", id);
   if (error) return { error: error.message };
   refrescar();
   return { ok: true };
@@ -126,7 +196,9 @@ export async function importarMovimientos(_: unknown, fd: FormData) {
     return true;
   });
   if (nuevos.length) {
-    const { error } = await supabase.from("movimientos").insert(nuevos);
+    const { data: cuentas } = await supabase.from("cuentas").select("id, nombre, moneda").eq("archivada", false);
+    const filas = nuevos.map((m) => ({ ...m, ...cuentaDeComentario(m.comentario, m.tipo, cuentas ?? []) }));
+    const { error } = await supabase.from("movimientos").insert(filas);
     if (error) return { error: error.message };
   }
   refrescar();

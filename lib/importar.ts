@@ -13,8 +13,29 @@ export type MovImportado = {
 
 export type ResultadoLectura = { movimientos: MovImportado[]; errores: { linea: number; texto: string; motivo: string }[] };
 
+/**
+ * La cuenta sale del inicio del comentario: «Nequi», «Nu a 3 meses», «Nequi → Nu».
+ * Una cuenta en dólares solo se asigna si el comentario trae el monto en dólares («ARQ US$100»).
+ */
+export function cuentaDeComentario(comentario: string | null, tipo: string, cuentas: { id: string; nombre: string; moneda: string }[]) {
+  const sin = { cuenta_id: null as string | null, destino_id: null as string | null, monto_original: null as number | null };
+  if (!comentario) return sin;
+  const usd = comentario.match(/(?:US\$|USD)\s*([\d.,]+)/i);
+  const montoUsd = usd ? leerMonto(usd[1]) : 0;
+  const pesosCop = cuentas.filter((c) => c.moneda === "COP" || montoUsd > 0);
+  const escapar = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const buscar = (t: string) => pesosCop.find((c) => new RegExp(`^${escapar(c.nombre)}(?![\\p{L}\\d])`, "iu").test(t.trim()));
+  const [a, b] = comentario.split(/\s*(?:→|->)\s*/);
+  const origen = buscar(a);
+  if (!origen) return sin;
+  const destino = tipo === "transferencia" && b ? buscar(b) : undefined;
+  const ids = { cuenta_id: origen.id, destino_id: destino && destino.id !== origen.id ? destino.id : null };
+  const tocaUsd = [origen, ids.destino_id ? destino : undefined].some((c) => c?.moneda === "USD");
+  return { ...ids, monto_original: tocaUsd ? montoUsd : null };
+}
+
 /** Prompt para pegar junto a los pantallazos en cualquier IA (ChatGPT, Gemini, Claude…). */
-export function promptPantallazos(hoy: string) {
+export function promptPantallazos(hoy: string, cuentas: string[] = ["Nequi", "Nu"]) {
   return `Eres mi asistente contable. Te paso pantallazos de mi banco o billetera (Nequi, Nu, Bancolombia, recibos…).
 Lee TODOS los movimientos de dinero que se vean y devuélvelos en el formato de abajo, sin nada más.
 
@@ -23,14 +44,18 @@ fecha | tipo | monto | concepto | categoría | subcategoría | comentario
 
 REGLAS
 - fecha: AAAA-MM-DD. Hoy es ${hoy}; si el pantallazo no dice el año, usa el más reciente que no sea futuro. "Hoy" y "ayer" se convierten a fecha real.
-- tipo: gasto, ingreso, transferencia (envío a una persona cuya finalidad no sé) o reverso (devolución de una compra).
+- tipo: gasto, ingreso, transferencia o reverso (devolución de una compra).
+  Transferencia = plata que pasa entre MIS cuentas (ej. pagar la tarjeta Nu desde Nequi) o un envío a una persona cuya finalidad no sé.
 - monto: solo números, sin $ ni puntos de miles. Decimales con punto (ej. 33320.08).
 - concepto: el nombre del comercio o la persona, tal como aparece.
 - categoría: elige UNA de esta lista.
   Gastos: ${CATEGORIAS_GASTO.join(", ")}.
   Ingresos: ${CATEGORIAS_INGRESO.join(", ")}.
 - subcategoría: corta (ej. Supermercado, DiDi, Gimnasio). Si no sabes, déjala vacía.
-- comentario: la billetera o banco (Nequi, Nu…) y cualquier duda. Si una compra es a cuotas, dilo aquí (ej. "Nu a 3 meses").
+- comentario: EMPIEZA con la cuenta de donde salió o a donde entró la plata: ${cuentas.join(", ")}. Luego cualquier duda.
+  Si la plata pasó entre mis cuentas, escribe origen → destino (ej. "Nequi → Nu" al pagar la tarjeta Nu desde Nequi).
+  Si una compra es a cuotas, dilo aquí (ej. "Nu a 3 meses").
+  Si el movimiento es en dólares (ej. ARQ): el monto va EN PESOS al cambio del pantallazo y en el comentario pones los dólares (ej. "ARQ → Nequi US$100").
 - No inventes movimientos. Si un dato no se lee bien, ponlo igual y escribe "REVISAR" en el comentario.
 - No repitas un movimiento que aparezca en dos pantallazos.
 
@@ -39,6 +64,7 @@ Responde SOLO con este bloque, para que yo lo copie:
 MOVIMIENTOS
 2026-11-05 | gasto | 17540 | Tienda D1 Sabaneta | Alimentación | Supermercado | Nu
 2026-11-20 | ingreso | 696670 | SAS (Nómina) | Trabajo | Nómina | Nequi
+2026-11-21 | transferencia | 350000 | Pago tarjeta Nu | Otros | Pago tarjeta | Nequi → Nu
 FIN`;
 }
 

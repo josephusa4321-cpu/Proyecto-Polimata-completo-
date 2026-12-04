@@ -38,9 +38,19 @@ Listo. Aparece un aviso con cuántas filas mandó. Recarga la hoja y verás el m
 - El **Tipo** debe empezar por Gasto, Ingreso, Transferencia o Reverso. También sirven «Transferencia enviada», «Devolución», etc.
 - La **Fecha** puede ser fecha de la hoja o texto `30/11/2026`.
 - El **Monto** puede llevar `$` y comas (`$70,000.00`).
+- **Cuenta (columna H)**: de dónde salió o a dónde entró la plata. Usa el nombre exacto de la app: `Nequi`, `Nu`, `ARQ`.
+  - Si la plata pasó entre tus cuentas, escribe origen → destino y pon el Tipo en Transferencia. Ejemplos: `Nequi → Nu` (pagar la tarjeta), `ARQ → Nequi`. No cuenta como gasto.
+  - Vacía: el movimiento entra a la app sin cuenta y no mueve ningún saldo.
+  - Un nombre que la app no conoce sale con `⚠ cuenta «…» no existe en la app`.
+- **Moneda (columna I)**: `COP` o `USD`. Con `USD`, el Monto está en dólares y la app lo pasa a pesos con la TRM del día.
+
+## Pestaña «Cuentas»
+
+En cada vuelta el script escribe ahí el saldo de hoy de cada cuenta, el total en pesos y el dólar del día. No la edites a mano: si un saldo no cuadra con tu banco, usa **Cuadrar** en la app (Dinero → Tu plata hoy). Debajo está el resumen histórico que antes estaba en K1:L4 de la BD.
 
 ## Ojo
 
+- **Después de actualizar este script, vuelve a pegarlo** en Extensiones → Apps Script (pasos 2 y 3). No hace falta repetir los demás.
 - **Si corriges una fila que ya se mandó**, la app no se entera. Corrígela también en la app, tocando la celda en Dinero, o borra la marca de la columna L para que se mande de nuevo.
 - **Dos gastos idénticos el mismo día** (misma fecha, tipo, monto y concepto) se toman como uno solo. Si de verdad fueron dos, cambia un poco el concepto (por ejemplo, «DiDi 2»).
 - Tu contraseña queda guardada en las propiedades del script. Solo tú las ves, porque el script vive dentro de tu hoja. Si cambias la contraseña de la app, actualízala ahí.

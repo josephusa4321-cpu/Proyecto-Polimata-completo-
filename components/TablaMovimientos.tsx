@@ -13,9 +13,15 @@ export type FilaMov = {
   categoria: string;
   subcategoria: string | null;
   comentario: string | null;
+  cuenta_id: string | null;
+  destino_id: string | null;
+  monto_original: number | null;
 };
 
-type Campo = "fecha" | "tipo" | "concepto" | "categoria" | "subcategoria" | "comentario" | "monto";
+/** Nombre de cada cuenta, para mostrarla en la tabla. */
+export type CuentaTabla = { id: string; nombre: string; moneda: string };
+
+type Campo = "fecha" | "tipo" | "concepto" | "categoria" | "subcategoria" | "comentario" | "cuenta_id" | "monto";
 type Filtro = "todo" | "ingreso" | "gasto" | "otros";
 
 const COLUMNAS: { campo: Campo; titulo: string; ancho: string; derecha?: boolean }[] = [
@@ -25,9 +31,10 @@ const COLUMNAS: { campo: Campo; titulo: string; ancho: string; derecha?: boolean
   { campo: "categoria", titulo: "Categoría", ancho: "min-w-[9rem]" },
   { campo: "subcategoria", titulo: "Subcategoría", ancho: "min-w-[8rem]" },
   { campo: "comentario", titulo: "Comentario", ancho: "min-w-[10rem]" },
+  { campo: "cuenta_id", titulo: "Cuenta", ancho: "min-w-[7rem]" },
   { campo: "monto", titulo: "Monto", ancho: "w-[8.5rem]", derecha: true },
 ];
-const LETRAS = "ABCDEFG";
+const LETRAS = "ABCDEFGH";
 
 const TIPO = {
   ingreso: { texto: "Ingreso", clase: "bg-menta/15 text-menta" },
@@ -46,11 +53,11 @@ const FILTROS: { valor: Filtro; texto: string }[] = [
 const pesos = (n: number) => new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 const fechaCorta = (f: string) => `${f.slice(8, 10)}/${f.slice(5, 7)}`;
 
-function descargarCSV(filas: FilaMov[], nombre: string) {
+function descargarCSV(filas: FilaMov[], nombre: string, cuenta: (id: string | null) => string) {
   const esc = (v: string | number | null) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const cuerpo = [
-    ["Fecha", "Tipo", "Concepto", "Categoría", "Subcategoría", "Comentario", "Monto"].map(esc).join(";"),
-    ...filas.map((f) => [f.fecha, f.tipo, f.concepto, f.categoria, f.subcategoria, f.comentario, String(f.monto).replace(".", ",")].map(esc).join(";")),
+    ["Fecha", "Tipo", "Concepto", "Categoría", "Subcategoría", "Comentario", "Cuenta", "Monto"].map(esc).join(";"),
+    ...filas.map((f) => [f.fecha, f.tipo, f.concepto, f.categoria, f.subcategoria, f.comentario, cuenta(f.cuenta_id), String(f.monto).replace(".", ",")].map(esc).join(";")),
   ].join("\r\n");
   // BOM + punto y coma: Excel en español lo abre con tildes y columnas bien.
   const url = URL.createObjectURL(new Blob(["﻿" + cuerpo], { type: "text/csv;charset=utf-8" }));
@@ -59,7 +66,8 @@ function descargarCSV(filas: FilaMov[], nombre: string) {
   URL.revokeObjectURL(url);
 }
 
-export function TablaMovimientos({ filas: iniciales, mes }: { filas: FilaMov[]; mes: string }) {
+export function TablaMovimientos({ filas: iniciales, mes, cuentas = [] }: { filas: FilaMov[]; mes: string; cuentas?: CuentaTabla[] }) {
+  const nombreCuenta = (id: string | null) => cuentas.find((c) => c.id === id)?.nombre ?? "";
   const [filas, setFilas] = useState(iniciales);
   const [filtro, setFiltro] = useState<Filtro>("todo");
   const [buscar, setBuscar] = useState("");
@@ -79,14 +87,15 @@ export function TablaMovimientos({ filas: iniciales, mes }: { filas: FilaMov[]; 
     const q = buscar.trim().toLowerCase();
     return filas
       .filter((f) => filtro === "todo" || (filtro === "otros" ? f.tipo === "transferencia" || f.tipo === "reverso" : f.tipo === filtro))
-      .filter((f) => !q || [f.concepto, f.categoria, f.subcategoria, f.comentario].some((x) => x?.toLowerCase().includes(q)))
+      .filter((f) => !q || [f.concepto, f.categoria, f.subcategoria, f.comentario, nombreCuenta(f.cuenta_id)].some((x) => x?.toLowerCase().includes(q)))
       .sort((a, b) => {
-        const x = a[orden.campo] ?? "";
-        const y = b[orden.campo] ?? "";
+        const x = orden.campo === "cuenta_id" ? nombreCuenta(a.cuenta_id) : (a[orden.campo] ?? "");
+        const y = orden.campo === "cuenta_id" ? nombreCuenta(b.cuenta_id) : (b[orden.campo] ?? "");
         const r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "es");
         return orden.asc ? r : -r;
       });
-  }, [filas, filtro, buscar, orden]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filas, filtro, buscar, orden, cuentas]);
 
   const suma = (t: string) => visibles.filter((f) => f.tipo === t).reduce((s, f) => s + f.monto, 0);
   const ingresos = suma("ingreso");
@@ -130,6 +139,13 @@ export function TablaMovimientos({ filas: iniciales, mes }: { filas: FilaMov[]; 
     };
     if (campo === "tipo")
       return <select {...comun}>{Object.entries(TIPO).map(([v, t]) => <option key={v} value={v}>{t.texto}</option>)}</select>;
+    if (campo === "cuenta_id")
+      return (
+        <select {...comun}>
+          <option value="">Sin cuenta</option>
+          {cuentas.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+        </select>
+      );
     if (campo === "categoria")
       return (
         <select {...comun}>
@@ -149,7 +165,17 @@ export function TablaMovimientos({ filas: iniciales, mes }: { filas: FilaMov[]; 
     }
     if (campo === "monto") {
       const color = fila.tipo === "ingreso" ? "text-menta" : fila.tipo === "gasto" ? "text-texto" : "text-suave";
-      return <span className={`cifra ${color}`}>{fila.tipo === "ingreso" ? "+" : fila.tipo === "gasto" ? "−" : ""}{pesos(fila.monto)}</span>;
+      return (
+        <span className={`cifra ${color}`}>
+          {fila.tipo === "ingreso" ? "+" : fila.tipo === "gasto" ? "−" : ""}{pesos(fila.monto)}
+          {fila.monto_original != null && <span className="ml-1 text-[10px] text-tenue">US${fila.monto_original}</span>}
+        </span>
+      );
+    }
+    if (campo === "cuenta_id") {
+      const de = nombreCuenta(fila.cuenta_id), a = nombreCuenta(fila.destino_id);
+      if (!de) return <span className="text-tenue/50">—</span>;
+      return <span className="text-suave">{de}{a && <span className="text-cielo"> → {a}</span>}</span>;
     }
     const v = fila[campo];
     return v ? <span className={campo === "concepto" ? "text-texto" : "text-suave"}>{v}</span> : <span className="text-tenue/50">—</span>;
@@ -169,7 +195,7 @@ export function TablaMovimientos({ filas: iniciales, mes }: { filas: FilaMov[]; 
         </div>
         <input value={buscar} onChange={(e) => setBuscar(e.target.value)} placeholder="Buscar…" aria-label="Buscar movimientos"
           className="campo h-9 w-auto min-w-0 flex-1 py-1.5" />
-        <button onClick={() => descargarCSV(visibles, `movimientos-${mes}`)} className="boton-fantasma h-9 py-0 text-xs" title="Descargar para Excel">
+        <button onClick={() => descargarCSV(visibles, `movimientos-${mes}`, nombreCuenta)} className="boton-fantasma h-9 py-0 text-xs" title="Descargar para Excel">
           ⬇ Excel
         </button>
       </div>
@@ -202,7 +228,7 @@ export function TablaMovimientos({ filas: iniciales, mes }: { filas: FilaMov[]; 
             </thead>
             <tbody>
               {visibles.length === 0 ? (
-                <tr><td colSpan={9} className="px-4 py-10 text-center text-sm text-tenue">No hay movimientos con ese filtro.</td></tr>
+                <tr><td colSpan={10} className="px-4 py-10 text-center text-sm text-tenue">No hay movimientos con ese filtro.</td></tr>
               ) : (
                 visibles.map((f, i) => (
                   <tr key={f.id} className="group odd:bg-panel-2/50 hover:bg-oro/[0.05]">
@@ -227,7 +253,7 @@ export function TablaMovimientos({ filas: iniciales, mes }: { filas: FilaMov[]; 
             <tfoot className="sticky bottom-0 z-[3]">
               <tr className="bg-panel-3 text-xs">
                 <td className="sticky left-0 z-[4] border-t border-r border-linea-2 bg-panel-3 px-1.5 text-center text-[10px] text-oro">Σ</td>
-                <td colSpan={6} className="border-t border-linea-2 px-2.5 py-2.5">
+                <td colSpan={7} className="border-t border-linea-2 px-2.5 py-2.5">
                   <span className="text-tenue">{visibles.length} filas</span>
                   {ingresos > 0 && <span className="cifra ml-3 text-menta">+{pesos(ingresos)}</span>}
                   {gastos > 0 && <span className="cifra ml-3 text-coral">−{pesos(gastos)}</span>}

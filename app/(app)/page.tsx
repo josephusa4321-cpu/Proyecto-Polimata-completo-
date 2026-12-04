@@ -6,6 +6,7 @@ import { siguienteEnRuta } from "@/lib/universo";
 import { Anillo } from "@/components/ui";
 import { FormMovimiento } from "@/components/formularios";
 import { alternarHabito } from "@/app/acciones";
+import { aCuenta, enPesos, trmHoy } from "@/lib/cuentas";
 
 type PasoRuta = { id: string; padre_id: string | null; tipo: string; titulo: string; orden: number; estado: string; ficha_en: string | null };
 
@@ -19,7 +20,7 @@ export default async function Hoy() {
   const dia = hoy();
   const { desde, hasta } = rangoMes(dia.slice(0, 7));
 
-  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs, repasoQ, recienteQ] = await Promise.all([
+  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs, repasoQ, recienteQ, cuentasQ, ultimaQ, trm] = await Promise.all([
     supabase.from("nodos").select("id, titulo, arbol_id, ficha_en, repaso_proximo").eq("estado", "aprendiendo").eq("archivado", false).in("tipo", ["tema", "reto"]).order("actualizado", { ascending: false }).limit(7),
     supabase.from("nodos").select("id, titulo, icono").eq("tipo", "arbol"),
     supabase.from("avance_arboles").select("hechos, aprendiendo"),
@@ -29,7 +30,12 @@ export default async function Hoy() {
     supabase.from("nodos").select("id", { count: "exact", head: true }).not("ficha", "is", null).eq("archivado", false).lte("repaso_proximo", dia),
     supabase.from("nodos").select("arbol_id").in("tipo", ["tema", "reto"]).in("estado", ["aprendiendo", "hecho"]).eq("archivado", false)
       .not("arbol_id", "is", null).order("actualizado", { ascending: false }).limit(1),
+    supabase.from("saldos_cuentas").select("*").order("orden"),
+    supabase.from("movimientos").select("cuenta_id").not("cuenta_id", "is", null).order("created_at", { ascending: false }).limit(1),
+    trmHoy(),
   ]);
+  const cuentas = (cuentasQ.data ?? []).map(aCuenta);
+  const plata = cuentas.reduce((s, c) => s + enPesos(c, trm?.valor ?? null), 0);
 
   const porRepasar = repasoQ.count ?? 0;
   // «Sigue con»: el tema que dejaste a medias (sin ficha) o, si no hay, el siguiente del árbol en el que andabas.
@@ -52,7 +58,6 @@ export default async function Hoy() {
   const suma = (t: string) => (movs.data ?? []).filter((m) => m.tipo === t).reduce((s, m) => s + Number(m.monto), 0);
   const gastoMes = suma("gasto") - suma("reverso");
   const ingresoMes = suma("ingreso");
-  const balance = ingresoMes - gastoMes;
 
   return (
     <main className="entrada mx-auto max-w-3xl space-y-8">
@@ -73,9 +78,9 @@ export default async function Hoy() {
             <p className="text-[11px] text-tenue">{dominados} dominados</p>
           </div>
           <Link href="/finanzas" className="p-3.5">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-tenue">Balance mes</p>
-            <p className={`cifra truncate text-lg ${balance < 0 ? "text-coral" : "text-menta"}`}>{pesos(balance)}</p>
-            <p className="cifra truncate text-[11px] text-tenue">−{pesos(gastoMes)}</p>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-tenue">{cuentas.length ? "Tu plata" : "Ingresos mes"}</p>
+            <p className={`cifra truncate text-lg ${plata < 0 ? "text-coral" : "text-menta"}`}>{pesos(cuentas.length ? plata : ingresoMes)}</p>
+            <p className="cifra truncate text-[11px] text-tenue">−{pesos(gastoMes)} este mes</p>
           </Link>
         </div>
       </section>
@@ -178,7 +183,7 @@ export default async function Hoy() {
           <h2 className="display text-2xl text-texto">Anotar plata</h2>
           <Link href="/finanzas#pantallazos" className="text-xs text-tenue hover:text-oro">¿Tienes pantallazos? →</Link>
         </div>
-        <div className="tarjeta"><FormMovimiento /></div>
+        <div className="tarjeta"><FormMovimiento cuentas={cuentas} cuentaInicial={ultimaQ.data?.[0]?.cuenta_id ?? null} hoy={dia} /></div>
       </section>
     </main>
   );

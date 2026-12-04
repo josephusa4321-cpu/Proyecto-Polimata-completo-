@@ -7,6 +7,7 @@
 //   node polimata.mjs revisar movimientos.json      muestra qué se guardaría, sin guardar
 //   node polimata.mjs resumen [AAAA-MM]             totales del mes (por defecto, el actual)
 //   node polimata.mjs ultimos [N]                   últimos N movimientos (por defecto 15)
+//   node polimata.mjs saldos                        cuánta plata hay hoy en cada cuenta
 //
 // Credenciales: POLIMATA_EMAIL y POLIMATA_PASSWORD, en variables de entorno o en el archivo
 // ~/.polimata (líneas CLAVE=valor). Ese archivo es tuyo y nunca se sube a ningún lado.
@@ -96,9 +97,60 @@ function validar(lista) {
       categoria: String(m.categoria ?? "").trim() || "Otros",
       subcategoria: String(m.subcategoria ?? "").trim() || null,
       comentario: String(m.comentario ?? "").trim() || null,
+      // Se resuelven con las cuentas de la app al guardar (ver ponerCuentas).
+      _cuenta: String(m.cuenta ?? "").trim() || null,
+      _destino: tipo === "transferencia" ? String(m.destino ?? "").trim() || null : null,
+      _usd: String(m.moneda ?? "").trim().toUpperCase() === "USD",
+      _recibido: m.recibido != null && m.recibido !== "" ? leerMonto(m.recibido) : null,
     });
   });
   return { ok, errores };
+}
+
+/** TRM de hoy: la oficial (datos.gov.co) y, si falla, una tasa de mercado. */
+async function trmHoy() {
+  try {
+    const r = await fetch("https://www.datos.gov.co/resource/32sa-8pi3.json?$select=valor&$order=vigenciadesde%20DESC&$limit=1");
+    const v = Number((await r.json())[0]?.valor);
+    if (v > 1000) return v;
+  } catch {}
+  try {
+    const v = Number((await (await fetch("https://open.er-api.com/v6/latest/USD")).json()).rates?.COP);
+    if (v > 1000) return v;
+  } catch {}
+  return null;
+}
+
+/**
+ * Cambia los nombres de cuenta por sus id y deja `monto` en pesos y `monto_original` en dólares
+ * cuando el movimiento toca una cuenta en USD. Devuelve un error o null.
+ */
+function ponerCuentas(m, cuentas, trm) {
+  const buscar = (n) => cuentas.find((c) => c.nombre.toLowerCase() === n.toLowerCase());
+  const { _cuenta: a, _destino: b, _usd: enDolares, _recibido: recibido } = m;
+  for (const k of ["_cuenta", "_destino", "_usd", "_recibido"]) delete m[k];
+  const origen = a ? buscar(a) : null;
+  if (a && !origen) return `la cuenta «${a}» no existe (hay: ${cuentas.map((c) => c.nombre).join(", ")})`;
+  const destino = b ? buscar(b) : null;
+  if (b && !destino) return `la cuenta «${b}» no existe`;
+  if (destino && destino.id === origen?.id) return "origen y destino son la misma cuenta";
+  if (destino && !origen) return "una transferencia entre cuentas necesita la cuenta de origen";
+  m.cuenta_id = origen?.id ?? null;
+  m.destino_id = destino?.id ?? null;
+  m.monto_original = null;
+  const usdOrigen = origen?.moneda === "USD", usdDestino = destino?.moneda === "USD";
+  if (!enDolares && !usdOrigen && !usdDestino) return null;
+  // Lo que llegó a la otra cuenta, si las monedas son distintas (ej. 100 USD → 350.000 COP).
+  const cambio = destino && usdOrigen !== usdDestino && recibido > 0 ? recibido : null;
+  const enUsd = enDolares || usdOrigen; // `monto` vino en dólares
+  if (!cambio && !trm) return "no pude consultar el dólar de hoy: agrega «recibido»";
+  if (enUsd) {
+    m.monto_original = m.monto;
+    m.monto = cambio && !usdDestino ? cambio : Math.round(m.monto * trm);
+  } else {
+    m.monto_original = cambio ?? Math.round((m.monto / trm) * 100) / 100;
+  }
+  return null;
 }
 
 const llave = (m) => `${m.fecha}|${m.tipo}|${Number(m.monto).toFixed(2)}|${m.concepto.trim().toLowerCase()}`;
@@ -127,6 +179,15 @@ async function agregar(arg, soloRevisar) {
   if (!ok.length) fallar("No hay movimientos válidos.");
 
   const token = await entrar();
+  if (ok.some((m) => m._cuenta || m._usd)) {
+    const cuentas = await pedir("/rest/v1/cuentas?select=id,nombre,moneda&archivada=eq.false", { token });
+    const trm = ok.some((m) => m._usd || m._cuenta || m._destino) ? await trmHoy() : null;
+    for (let i = ok.length - 1; i >= 0; i--) {
+      const e = ponerCuentas(ok[i], cuentas, trm);
+      if (e) { console.log(`⚠ ${ok[i].concepto}: ${e}`); ok.splice(i, 1); }
+    }
+    if (!ok.length) fallar("No hay movimientos válidos.");
+  } else ok.forEach((m) => ponerCuentas(m, [], null));
   const fechas = ok.map((m) => m.fecha).sort();
   const existentes = await pedir(
     `/rest/v1/movimientos?select=fecha,tipo,monto,concepto&fecha=gte.${fechas[0]}&fecha=lte.${fechas.at(-1)}`,
@@ -151,6 +212,24 @@ async function agregar(arg, soloRevisar) {
   const i = nuevos.filter((m) => m.tipo === "ingreso").reduce((s, m) => s + m.monto, 0);
   console.log(`✓ Guardados ${nuevos.length}.${i ? ` Ingresos +${pesos(i)}.` : ""}${g ? ` Gastos −${pesos(g)}.` : ""}`);
   await resumen(nuevos.at(-1).fecha.slice(0, 7), token);
+  await saldos(token);
+}
+
+async function saldos(tokenPrevio) {
+  const token = tokenPrevio ?? (await entrar());
+  const filas = await pedir("/rest/v1/saldos_cuentas?select=nombre,tipo,moneda,saldo&order=orden", { token });
+  if (!filas.length) return console.log("\nNo hay cuentas creadas en la app.");
+  const trm = filas.some((c) => c.moneda === "USD") ? await trmHoy() : null;
+  let total = 0;
+  console.log("\nTu plata hoy");
+  for (const c of filas) {
+    const s = Number(c.saldo);
+    const cop = c.moneda === "USD" ? (trm ? s * trm : 0) : s;
+    total += cop;
+    const texto = c.tipo === "tarjeta" ? (s < 0 ? `debes ${pesos(-s)}` : "sin deuda") : c.moneda === "USD" ? `US$${s}${trm ? ` ≈ ${pesos(cop)}` : ""}` : pesos(s);
+    console.log(`  ${c.nombre.padEnd(10)} ${texto}`);
+  }
+  console.log(`  Total      ${pesos(total)}${trm ? ` (dólar a ${pesos(trm)})` : ""}`);
 }
 
 async function resumen(mes, tokenPrevio) {
@@ -183,9 +262,10 @@ const acciones = {
   revisar: () => agregar(arg, true),
   resumen: () => resumen(arg),
   ultimos: () => ultimos(arg),
+  saldos: () => saldos(),
 };
 if (!acciones[cmd]) {
-  console.log("Uso: node polimata.mjs <agregar|revisar> archivo.json | resumen [AAAA-MM] | ultimos [N]");
+  console.log("Uso: node polimata.mjs <agregar|revisar> archivo.json | resumen [AAAA-MM] | ultimos [N] | saldos");
   process.exit(cmd ? 1 : 0);
 }
 await acciones[cmd]();
