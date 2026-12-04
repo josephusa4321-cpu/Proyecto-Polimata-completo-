@@ -5,6 +5,35 @@ export function hoy(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(new Date());
 }
 
+/** Día (aaaa-mm-dd, hora de Colombia) de una marca de tiempo ISO. */
+export function diaDe(iso: string): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(new Date(iso));
+}
+
+/** Suma (o resta) días a una fecha aaaa-mm-dd. */
+export function sumarDias(f: string, dias: number): string {
+  const [a, m, d] = f.split("-").map(Number);
+  return new Date(Date.UTC(a, m - 1, d + dias)).toISOString().slice(0, 10);
+}
+
+/** Días de `desde` a `hasta` (negativo si `hasta` ya pasó). */
+export function diasEntre(desde: string, hasta: string): number {
+  const ms = (f: string) => {
+    const [a, m, d] = f.split("-").map(Number);
+    return Date.UTC(a, m - 1, d);
+  };
+  return Math.round((ms(hasta) - ms(desde)) / 86400000);
+}
+
+/** «hoy», «mañana», «en 3 días», «ayer», «hace 5 días». */
+export function cuando(f: string, desde = hoy()): string {
+  const d = diasEntre(desde, f);
+  if (d === 0) return "hoy";
+  if (d === 1) return "mañana";
+  if (d === -1) return "ayer";
+  return d > 0 ? `en ${d} días` : `hace ${-d} días`;
+}
+
 /** Mes válido (aaaa-mm) a partir de un parámetro de URL, o el mes actual. */
 export function mesValido(param?: string | string[]): string {
   const v = Array.isArray(param) ? param[0] : param;

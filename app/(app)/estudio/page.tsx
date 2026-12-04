@@ -1,16 +1,21 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/supabase/server";
+import { hoy } from "@/lib/fechas";
 import { Titulo } from "@/components/ui";
 import { Universo, type Avance, type EnlaceArboles, type NodoUniverso } from "@/components/Universo";
 import { crearUniverso } from "@/app/acciones";
 
 export default async function Estudio() {
   const { supabase } = await requireUser();
-  const [esqueletoQ, avanceQ, enlacesQ] = await Promise.all([
+  const [esqueletoQ, avanceQ, enlacesQ, repasoQ, fichasQ] = await Promise.all([
     supabase.from("nodos").select("id, padre_id, tipo, titulo, icono, color, orden, descripcion").in("tipo", ["raiz", "rama", "area", "arbol"]).eq("archivado", false),
     supabase.from("avance_arboles").select("arbol_id, total, hechos, aprendiendo, saltados"),
     supabase.from("conexiones_arboles").select("a, b, n"),
+    supabase.from("nodos").select("id", { count: "exact", head: true }).not("ficha", "is", null).eq("archivado", false).lte("repaso_proximo", hoy()),
+    supabase.from("nodos").select("id", { count: "exact", head: true }).not("ficha", "is", null).eq("archivado", false),
   ]);
+  const porRepasar = repasoQ.count ?? 0;
+  const fichas = fichasQ.count ?? 0;
   const esqueleto = (esqueletoQ.data ?? []) as NodoUniverso[];
   const avance: Record<string, Avance> = Object.fromEntries((avanceQ.data ?? []).map((a) => [a.arbol_id, a]));
   const enlaces = (enlacesQ.data ?? []) as EnlaceArboles[];
@@ -18,7 +23,17 @@ export default async function Estudio() {
 
   return (
     <main className="entrada space-y-6">
-      <Titulo kicker="Estudio" accion={<Link href="/estudio/arbol/nuevo" className="boton-fantasma">＋ Nuevo árbol</Link>}>Mi universo</Titulo>
+      <Titulo kicker="Estudio" accion={
+        <div className="flex flex-wrap gap-2">
+          {hayUniverso && (
+            <>
+              <Link href="/estudio/repasar" className={porRepasar ? "boton latido" : "boton-fantasma"}>🧠 Repasar hoy · {porRepasar}</Link>
+              <Link href="/estudio/bitacora" className="boton-fantasma">📒 Mi bitácora · {fichas}</Link>
+            </>
+          )}
+          <Link href="/estudio/arbol/nuevo" className="boton-fantasma">＋ Nuevo árbol</Link>
+        </div>
+      }>Mi universo</Titulo>
       {hayUniverso ? (
         <Universo nodos={esqueleto} avance={avance} enlaces={enlaces} />
       ) : (

@@ -122,41 +122,6 @@ REGLAS
 - Mantén los nombres técnicos conocidos y tradúcelos entre paréntesis si ayuda.
 - No inventes temas que no estén en la hoja de ruta, salvo un prerrequisito obvio que falte.`;
 
-/** Prompts del panel «Aprende con IA»: funcionan en cualquier IA. */
-export function promptNodo(tipo: "explicar" | "ensenar" | "quiz", n: { titulo: string; descripcion: string | null }, ruta: string[]) {
-  const camino = ruta.filter(Boolean).join(" › ");
-  const donde = `Estoy estudiando «${n.titulo}»${camino ? ` (${camino})` : ""}.${n.descripcion ? ` Contexto: ${n.descripcion}` : ""}`;
-  const estilo = `Tengo TDAH: frases cortas, ejemplos concretos de la vida real y nada de párrafos largos. Escríbeme en español.`;
-  if (tipo === "explicar")
-    return `${donde}
-${estilo}
-
-Explícamelo en 2 minutos:
-1. Un «¿Sabías que…?» sorprendente para engancharme.
-2. Qué es, en 3 frases simples.
-3. Una analogía con algo cotidiano.
-4. Un ejemplo concreto (si es técnico, un mini ejemplo de código o de números).
-5. Para qué me sirve en la práctica y con qué otras áreas se conecta.`;
-  if (tipo === "ensenar")
-    return `${donde}
-${estilo}
-
-Sé mi tutor y enséñamelo paso a paso:
-- Divídelo en 3 o 4 bocados. Después de cada bocado, hazme UNA pregunta para ver si entendí y espera mi respuesta antes de seguir.
-- Usa una analogía maestra que conecte todo.
-- Si me equivoco, no me des la respuesta: dame una pista.
-- Al final, resume en 5 viñetas lo que debe quedarme claro y dime cuál es el siguiente tema natural.`;
-  return `${donde}
-${estilo}
-
-Ponme a prueba con 6 preguntas, UNA a la vez (espera mi respuesta antes de la siguiente):
-1. Explícalo con tus palabras (recuerdo libre).
-2–4. Tres de selección múltiple DIFÍCILES, con distractores creíbles. Antes de responder, pregúntame qué tan seguro estoy: seguro / dudo / adivino.
-5. Un caso práctico donde tenga que aplicarlo.
-6. «¿Cuál de estas afirmaciones es FALSA?»
-Al final dame: Puntaje X/6, qué domino, dónde tengo «falsa seguridad» (acerté adivinando o fallé estando seguro) y qué repasar.`;
-}
-
 /** Avance de un conjunto de nodos: cuentan temas y retos (secciones y raíces son solo organización). */
 export function progreso(nodos: Pick<Nodo, "tipo" | "estado">[]) {
   const contables = nodos.filter((n) => n.tipo === "tema" || n.tipo === "reto");
@@ -165,6 +130,26 @@ export function progreso(nodos: Pick<Nodo, "tipo" | "estado">[]) {
   const aprendiendo = contables.filter((n) => n.estado === "aprendiendo").length;
   const base = contables.length - saltados;
   return { total: contables.length, hechos, saltados, aprendiendo, pct: base > 0 ? Math.round((hechos / base) * 100) : 0 };
+}
+
+type PasoRuta = { id: string; padre_id: string | null; tipo: string; orden: number; estado: string; ficha_en?: string | null };
+
+/**
+ * El primer tema sin terminar del árbol, en el orden de la hoja de ruta
+ * (cada rama completa antes de la siguiente, hermanos por `orden`).
+ * Sin terminar: por estudiar, o empezado y sin ficha guardada.
+ */
+export function siguienteEnRuta<T extends PasoRuta>(nodos: T[], arbolId: string): T | null {
+  const hijos = new Map<string, T[]>();
+  for (const n of nodos) if (n.padre_id && n.id !== arbolId) hijos.set(n.padre_id, [...(hijos.get(n.padre_id) ?? []), n]);
+  for (const lista of hijos.values()) lista.sort((a, b) => a.orden - b.orden);
+  const pila = [...(hijos.get(arbolId) ?? [])].reverse();
+  for (let n = pila.pop(); n; n = pila.pop()) {
+    const estudiable = n.tipo === "tema" || n.tipo === "reto";
+    if (estudiable && (n.estado === "pendiente" || (n.estado === "aprendiendo" && !n.ficha_en))) return n;
+    pila.push(...[...(hijos.get(n.id) ?? [])].reverse());
+  }
+  return null;
 }
 
 /* ------------------------------------------------------------------ */

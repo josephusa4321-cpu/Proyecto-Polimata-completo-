@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/supabase/server";
-import { fechaCorta, hoy, pesos, rangoMes } from "@/lib/fechas";
+import { cuando, fechaCorta, hoy, pesos, rangoMes } from "@/lib/fechas";
+import { traerTodo } from "@/lib/paginar";
+import { siguienteEnRuta } from "@/lib/universo";
 import { Anillo } from "@/components/ui";
 import { FormMovimiento } from "@/components/formularios";
 import { alternarHabito } from "@/app/acciones";
+
+type PasoRuta = { id: string; padre_id: string | null; tipo: string; titulo: string; orden: number; estado: string; ficha_en: string | null };
 
 function saludo() {
   const h = Number(new Intl.DateTimeFormat("es-CO", { hour: "numeric", hour12: false, timeZone: "America/Bogota" }).format(new Date()));
@@ -15,16 +19,29 @@ export default async function Hoy() {
   const dia = hoy();
   const { desde, hasta } = rangoMes(dia.slice(0, 7));
 
-  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs] = await Promise.all([
-    supabase.from("nodos").select("id, titulo, arbol_id").eq("estado", "aprendiendo").eq("archivado", false).in("tipo", ["tema", "reto"]).order("actualizado", { ascending: false }).limit(6),
+  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs, repasoQ, recienteQ] = await Promise.all([
+    supabase.from("nodos").select("id, titulo, arbol_id, ficha_en, repaso_proximo").eq("estado", "aprendiendo").eq("archivado", false).in("tipo", ["tema", "reto"]).order("actualizado", { ascending: false }).limit(7),
     supabase.from("nodos").select("id, titulo, icono").eq("tipo", "arbol"),
     supabase.from("avance_arboles").select("hechos, aprendiendo"),
     supabase.from("habitos").select("id, nombre, categoria").eq("activo", true).order("orden"),
     supabase.from("registros_habito").select("habito_id").eq("fecha", dia),
     supabase.from("movimientos").select("tipo, monto").gte("fecha", desde).lt("fecha", hasta),
+    supabase.from("nodos").select("id", { count: "exact", head: true }).not("ficha", "is", null).eq("archivado", false).lte("repaso_proximo", dia),
+    supabase.from("nodos").select("arbol_id").in("tipo", ["tema", "reto"]).in("estado", ["aprendiendo", "hecho"]).eq("archivado", false)
+      .not("arbol_id", "is", null).order("actualizado", { ascending: false }).limit(1),
   ]);
 
-  const aprendiendo = aprendiendoQ.data ?? [];
+  const porRepasar = repasoQ.count ?? 0;
+  // «Sigue con»: el tema que dejaste a medias (sin ficha) o, si no hay, el siguiente del árbol en el que andabas.
+  let sigue: { id: string; titulo: string; arbol_id: string } | null = (aprendiendoQ.data ?? []).find((t) => !t.ficha_en) ?? null;
+  const arbolReciente = recienteQ.data?.[0]?.arbol_id as string | undefined;
+  if (!sigue && arbolReciente) {
+    const ruta = await traerTodo<PasoRuta>((a, b) =>
+      supabase.from("nodos").select("id, padre_id, tipo, titulo, orden, estado, ficha_en").eq("arbol_id", arbolReciente).eq("archivado", false).order("orden").order("id").range(a, b));
+    const n = siguienteEnRuta(ruta, arbolReciente);
+    if (n) sigue = { id: n.id, titulo: n.titulo, arbol_id: arbolReciente };
+  }
+  const aprendiendo = (aprendiendoQ.data ?? []).filter((t) => t.id !== sigue?.id).slice(0, 6);
   const arboles = new Map((arbolesQ.data ?? []).map((x) => [x.id, x]));
   const dominados = (avanceQ.data ?? []).reduce((t, x) => t + x.hechos, 0);
   const enCurso = (avanceQ.data ?? []).reduce((t, x) => t + x.aprendiendo, 0);
@@ -66,31 +83,61 @@ export default async function Hoy() {
       {/* 1. Estudio */}
       <section className="space-y-4">
         <div className="flex items-end justify-between">
-          <h2 className="display text-2xl text-texto">Lo que estás aprendiendo</h2>
+          <h2 className="display text-2xl text-texto">Estudio de hoy</h2>
           <Link href="/estudio" className="text-xs text-tenue hover:text-oro">🌌 Mi universo →</Link>
         </div>
-        {aprendiendo.length === 0 ? (
-          <div className="tarjeta text-sm text-suave">
-            Todavía no tienes temas en curso. Abre <Link href="/estudio" className="font-semibold text-oro underline-offset-4 hover:underline">tu universo</Link>, elige un tema y toca «Aprendiendo» (o copia su prompt).
+        {porRepasar > 0 && (
+          <Link href="/estudio/repasar" className="tarjeta latido group flex items-center gap-4 transition hover:-translate-y-0.5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-oro text-2xl" aria-hidden>🧠</span>
+            <span className="min-w-0 flex-1">
+              <span className="kicker block">Repasar hoy</span>
+              <span className="block text-base font-semibold text-texto">{porRepasar} {porRepasar === 1 ? "tema te espera" : "temas te esperan"}</span>
+              <span className="block text-xs text-tenue">Unos minutos, sin mirar la ficha.</span>
+            </span>
+            <span className="text-sm font-semibold text-oro group-hover:translate-x-0.5">Empezar →</span>
+          </Link>
+        )}
+        {sigue && (
+          <Link href={`/estudio/arbol/${sigue.arbol_id}?n=${sigue.id}`} className="tarjeta group flex items-center gap-4 transition hover:-translate-y-0.5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#ffc8a8] text-2xl" aria-hidden>{arboles.get(sigue.arbol_id)?.icono ?? "🌱"}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-tenue">Sigue con</span>
+              <span className="line-clamp-2 text-base font-semibold leading-snug text-texto">{sigue.titulo}</span>
+              <span className="block truncate text-xs text-tenue">{arboles.get(sigue.arbol_id)?.titulo}</span>
+            </span>
+            <span className="text-sm font-semibold text-oro group-hover:translate-x-0.5">Estudiar →</span>
+          </Link>
+        )}
+        {aprendiendo.length > 0 && (
+          <div>
+            <p className="etiqueta">Lo que estás aprendiendo</p>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {aprendiendo.map((t) => {
+                const a = t.arbol_id ? arboles.get(t.arbol_id) : null;
+                const estado = !t.ficha_en
+                  ? "Falta pegar la ficha"
+                  : t.repaso_proximo && t.repaso_proximo <= dia ? "Toca repasar" : t.repaso_proximo ? `Repaso ${cuando(t.repaso_proximo, dia)}` : "Ficha guardada";
+                return (
+                  <li key={t.id}>
+                    <Link href={`/estudio/arbol/${t.arbol_id}?n=${t.id}`} className="tarjeta group flex items-center gap-3 transition hover:-translate-y-0.5">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ffc8a8] text-lg" aria-hidden>{a?.icono ?? "🌱"}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[11px] text-tenue">{a?.titulo}</span>
+                        <span className="line-clamp-2 text-sm font-semibold leading-snug text-texto">{t.titulo}</span>
+                        <span className="block text-[11px] text-tenue">{estado}</span>
+                      </span>
+                      <span className="text-xs font-semibold text-oro group-hover:translate-x-0.5">Seguir →</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        ) : (
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {aprendiendo.map((t) => {
-              const a = t.arbol_id ? arboles.get(t.arbol_id) : null;
-              return (
-                <li key={t.id}>
-                  <Link href={`/estudio/arbol/${t.arbol_id}?n=${t.id}`} className="tarjeta group flex items-center gap-3 p-4 transition hover:-translate-y-0.5">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ffc8a8] text-lg">{a?.icono ?? "🌱"}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[11px] text-tenue">{a?.titulo}</span>
-                      <span className="line-clamp-2 text-sm font-semibold leading-snug text-texto">{t.titulo}</span>
-                    </span>
-                    <span className="text-xs font-semibold text-oro group-hover:translate-x-0.5">Seguir →</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        )}
+        {!porRepasar && !sigue && aprendiendo.length === 0 && (
+          <div className="tarjeta text-sm text-suave">
+            Todavía no tienes temas en curso. Abre <Link href="/estudio" className="font-semibold text-oro underline-offset-4 hover:underline">tu universo</Link>, elige un tema y copia su prompt.
+          </div>
         )}
       </section>
 
