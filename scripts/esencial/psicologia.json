@@ -1,0 +1,502 @@
+{
+  "arbol": "Psicología",
+  "descripcion": "Psicología esencial (Pareto): cómo funcionan la mente y la conducta, y cómo usarlo en tu vida.",
+  "ramas": [
+    {
+      "titulo": "Qué es la psicología",
+      "descripcion": "La ciencia de la mente y la conducta, sus grandes enfoques y cómo investiga.",
+      "temas": [
+        {
+          "t": "La psicología como ciencia",
+          "a": [
+            "Psicología",
+            "Psicología científica"
+          ]
+        },
+        {
+          "t": "Grandes enfoques de la psicología",
+          "a": [],
+          "nuevo": true,
+          "d": "Conductismo, cognitivismo, psicoanálisis, humanismo y neurociencia: cinco formas de explicar la mente."
+        },
+        {
+          "t": "Métodos de investigación en psicología",
+          "a": [
+            "Método experimental",
+            "Métodos de investigación"
+          ],
+          "o": 18
+        },
+        {
+          "t": "Naturaleza y crianza",
+          "a": [
+            "Naturaleza vs crianza",
+            "Herencia y ambiente",
+            "Heredabilidad"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Cerebro y biología",
+      "descripcion": "El hardware de la mente: neuronas, química y cerebro que cambia.",
+      "temas": [
+        {
+          "t": "Neuronas y sinapsis",
+          "a": [
+            "Neurona",
+            "Sinapsis"
+          ]
+        },
+        {
+          "t": "Neurotransmisores",
+          "a": [
+            "Neurotransmisor",
+            "Dopamina",
+            "Serotonina"
+          ]
+        },
+        {
+          "t": "Estructura del cerebro",
+          "a": [
+            "Corteza prefrontal",
+            "Sistema límbico",
+            "Amígdala"
+          ]
+        },
+        {
+          "t": "Neuroplasticidad",
+          "a": [
+            "Neuroplasticidad",
+            "Plasticidad neuronal"
+          ]
+        },
+        {
+          "t": "Estrés y sistema nervioso autónomo",
+          "a": [
+            "Estrés",
+            "Respuesta de estrés",
+            "Cortisol"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Percepción y conciencia",
+      "descripcion": "Cómo el cerebro construye la realidad que vives.",
+      "temas": [
+        {
+          "t": "Sensación y percepción",
+          "a": [
+            "Percepción",
+            "Sensación"
+          ]
+        },
+        {
+          "t": "Atención",
+          "a": [
+            "Atención",
+            "Atención selectiva"
+          ]
+        },
+        {
+          "t": "Conciencia",
+          "a": [
+            "Conciencia"
+          ]
+        },
+        {
+          "t": "Sueño y ritmos circadianos",
+          "a": [
+            "Sueño",
+            "Ritmo circadiano"
+          ],
+          "o": 661
+        }
+      ]
+    },
+    {
+      "titulo": "Aprendizaje",
+      "descripcion": "Cómo cambiamos la conducta con la experiencia.",
+      "temas": [
+        {
+          "t": "Condicionamiento clásico (Pavlov)",
+          "a": [
+            "Condicionamiento clásico"
+          ]
+        },
+        {
+          "t": "Condicionamiento operante (Skinner)",
+          "a": [
+            "Condicionamiento operante"
+          ]
+        },
+        {
+          "t": "Refuerzo y castigo",
+          "a": [
+            "Refuerzo",
+            "Reforzamiento",
+            "Castigo"
+          ]
+        },
+        {
+          "t": "Aprendizaje observacional (Bandura)",
+          "a": [
+            "Aprendizaje observacional",
+            "Aprendizaje vicario",
+            "Aprendizaje social"
+          ]
+        },
+        {
+          "t": "Formación de hábitos",
+          "a": [],
+          "nuevo": true,
+          "d": "Cómo una conducta repetida se vuelve automática: señal, rutina y recompensa."
+        }
+      ]
+    },
+    {
+      "titulo": "Memoria",
+      "descripcion": "Cómo guardamos, recuperamos… y deformamos lo vivido.",
+      "temas": [
+        {
+          "t": "Memoria de trabajo",
+          "a": [
+            "Memoria de trabajo"
+          ]
+        },
+        {
+          "t": "Memoria a largo plazo",
+          "a": [
+            "Memoria a largo plazo",
+            "Memoria episódica",
+            "Memoria semántica"
+          ]
+        },
+        {
+          "t": "Olvido y curva del olvido",
+          "a": [],
+          "nuevo": true,
+          "d": "Olvidamos rápido y de forma predecible (Ebbinghaus); repasar a tiempo cambia la curva."
+        },
+        {
+          "t": "Memoria reconstructiva y falsos recuerdos",
+          "a": [
+            "Falsos recuerdos",
+            "Memoria reconstructiva"
+          ]
+        },
+        {
+          "t": "Práctica espaciada y recuperación",
+          "a": [
+            "Repetición espaciada",
+            "Efecto de espaciamiento",
+            "Práctica de recuperación"
+          ],
+          "o": 245
+        }
+      ]
+    },
+    {
+      "titulo": "Pensamiento e inteligencia",
+      "descripcion": "Cómo razonamos, decidimos y resolvemos problemas.",
+      "temas": [
+        {
+          "t": "Sistema 1 y Sistema 2",
+          "a": [
+            "Sistema 1 y Sistema 2",
+            "Procesamiento dual",
+            "Teoría del proceso dual"
+          ],
+          "o": 308
+        },
+        {
+          "t": "Resolución de problemas",
+          "a": [
+            "Resolución de problemas"
+          ],
+          "o": 323
+        },
+        {
+          "t": "Toma de decisiones",
+          "a": [
+            "Toma de decisiones"
+          ],
+          "o": 313
+        },
+        {
+          "t": "Lenguaje y pensamiento",
+          "a": [
+            "Lenguaje",
+            "Relatividad lingüística"
+          ]
+        },
+        {
+          "t": "Inteligencia",
+          "a": [],
+          "nuevo": true,
+          "d": "Qué mide el CI, el factor g y las críticas a una sola medida de inteligencia."
+        },
+        {
+          "t": "Metacognición",
+          "a": [
+            "Metacognición"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Motivación y emoción",
+      "descripcion": "Qué nos mueve y cómo manejar lo que sentimos.",
+      "temas": [
+        {
+          "t": "Motivación intrínseca y extrínseca",
+          "a": [
+            "Motivación intrínseca",
+            "Teoría de la autodeterminación",
+            "Motivación"
+          ]
+        },
+        {
+          "t": "Jerarquía de necesidades (Maslow)",
+          "a": [],
+          "nuevo": true,
+          "d": "De las necesidades básicas a la autorrealización: útil como mapa, discutida como teoría."
+        },
+        {
+          "t": "Teorías de la emoción",
+          "a": [
+            "Emoción",
+            "Teorías de la emoción",
+            "Emociones básicas"
+          ]
+        },
+        {
+          "t": "Regulación emocional",
+          "a": [
+            "Regulación emocional"
+          ]
+        },
+        {
+          "t": "Afrontamiento del estrés",
+          "a": [
+            "Afrontamiento",
+            "Estrategias de afrontamiento"
+          ],
+          "o": 647
+        },
+        {
+          "t": "Inteligencia emocional",
+          "a": [],
+          "nuevo": true,
+          "d": "Reconocer y manejar emociones propias y ajenas; qué dice la evidencia y qué es moda."
+        }
+      ]
+    },
+    {
+      "titulo": "Desarrollo humano",
+      "descripcion": "Cómo cambiamos de la infancia a la vejez.",
+      "temas": [
+        {
+          "t": "Desarrollo cognitivo (Piaget)",
+          "a": [
+            "Etapas de Piaget",
+            "Desarrollo cognitivo",
+            "Piaget"
+          ]
+        },
+        {
+          "t": "Desarrollo sociocultural (Vygotsky)",
+          "a": [
+            "Zona de desarrollo próximo",
+            "Vygotsky"
+          ]
+        },
+        {
+          "t": "Teoría del apego (Bowlby)",
+          "a": [
+            "Teoría del apego",
+            "Apego"
+          ]
+        },
+        {
+          "t": "Adolescencia",
+          "a": [
+            "Adolescencia"
+          ]
+        },
+        {
+          "t": "Envejecimiento y ciclo vital",
+          "a": [],
+          "nuevo": true,
+          "d": "Cómo cambian la mente y la personalidad a lo largo de la vida adulta."
+        }
+      ]
+    },
+    {
+      "titulo": "Personalidad",
+      "descripcion": "Qué te hace ser tú, de forma estable.",
+      "temas": [
+        {
+          "t": "Los cinco grandes rasgos (Big Five)",
+          "a": [
+            "Big Five",
+            "Cinco grandes",
+            "Modelo de los cinco factores"
+          ]
+        },
+        {
+          "t": "Teorías de la personalidad",
+          "a": [
+            "Personalidad",
+            "Teorías de la personalidad"
+          ],
+          "o": 401
+        },
+        {
+          "t": "Autoestima y autoconcepto",
+          "a": [
+            "Autoestima",
+            "Autoconcepto"
+          ],
+          "o": 418
+        },
+        {
+          "t": "Autoeficacia",
+          "a": [
+            "Autoeficacia"
+          ],
+          "o": 419
+        }
+      ]
+    },
+    {
+      "titulo": "Psicología social",
+      "descripcion": "Cómo los demás moldean lo que pensamos y hacemos.",
+      "temas": [
+        {
+          "t": "Conformidad (Asch)",
+          "a": [
+            "Conformidad",
+            "Experimento de Asch"
+          ]
+        },
+        {
+          "t": "Obediencia a la autoridad (Milgram)",
+          "a": [
+            "Experimento de Milgram",
+            "Obediencia"
+          ]
+        },
+        {
+          "t": "Disonancia cognitiva",
+          "a": [],
+          "nuevo": true,
+          "d": "La incomodidad de sostener dos ideas en conflicto y los trucos que usamos para reducirla."
+        },
+        {
+          "t": "Atribución y error fundamental",
+          "a": [
+            "Error fundamental de atribución",
+            "Atribución"
+          ]
+        },
+        {
+          "t": "Prejuicio y estereotipos",
+          "a": [
+            "Prejuicio",
+            "Estereotipo",
+            "Estereotipos"
+          ]
+        },
+        {
+          "t": "Influencia del grupo",
+          "a": [],
+          "nuevo": true,
+          "d": "Pensamiento grupal, difusión de la responsabilidad y polarización: cómo el grupo cambia lo que hacemos."
+        }
+      ]
+    },
+    {
+      "titulo": "Salud mental",
+      "descripcion": "Qué pasa cuando la mente sufre y cómo se trata.",
+      "temas": [
+        {
+          "t": "Ansiedad",
+          "a": [
+            "Trastorno de ansiedad",
+            "Ansiedad"
+          ]
+        },
+        {
+          "t": "Depresión",
+          "a": [
+            "Depresión",
+            "Trastorno depresivo mayor"
+          ]
+        },
+        {
+          "t": "TDAH",
+          "a": [
+            "TDAH",
+            "Trastorno por déficit de atención"
+          ],
+          "o": 744
+        },
+        {
+          "t": "Cómo se diagnostica (DSM)",
+          "a": [
+            "DSM-5",
+            "DSM",
+            "Diagnóstico psicológico"
+          ],
+          "o": 702
+        },
+        {
+          "t": "Terapia cognitivo-conductual",
+          "a": [],
+          "nuevo": true,
+          "d": "La terapia con más evidencia: cambiar pensamientos y conductas para cambiar cómo te sientes."
+        },
+        {
+          "t": "Resiliencia",
+          "a": [
+            "Resiliencia"
+          ],
+          "o": 592
+        }
+      ]
+    },
+    {
+      "titulo": "Psicología para vivir mejor",
+      "descripcion": "Lo que la investigación dice sobre bienestar y crecimiento.",
+      "temas": [
+        {
+          "t": "Psicología positiva y bienestar",
+          "a": [],
+          "nuevo": true,
+          "d": "Qué dice la ciencia sobre la felicidad, el sentido y las fortalezas."
+        },
+        {
+          "t": "Mentalidad de crecimiento",
+          "a": [],
+          "nuevo": true,
+          "d": "Creer que las habilidades se desarrollan cambia cómo enfrentas el error (y sus límites según la evidencia)."
+        },
+        {
+          "t": "Estado de flujo",
+          "a": [
+            "Flow",
+            "Estado de flujo"
+          ]
+        },
+        {
+          "t": "Autocontrol y fuerza de voluntad",
+          "a": [],
+          "nuevo": true,
+          "d": "Resistir impulsos por metas a largo plazo; del test del malvavisco a los entornos que ayudan."
+        }
+      ]
+    }
+  ]
+}

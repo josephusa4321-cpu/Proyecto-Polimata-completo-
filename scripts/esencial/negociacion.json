@@ -1,0 +1,83 @@
+{
+  "arbol": "Negociación y arquitectura del acuerdo",
+  "descripcion": "Negociación y arquitectura del acuerdo esencial (Pareto): alternativas, intereses, crear y reclamar valor, y acuerdos que se cumplen.",
+  "ramas": [
+    {
+      "titulo": "Alternativas y límites",
+      "descripcion": "Los números que deciden si hay trato y cuándo levantarse de la mesa.",
+      "temas": [
+        {"t": "BATNA: tu mejor alternativa sin acuerdo", "a": ["BATNA — Mejor alternativa al acuerdo"], "o": 1, "d": "Lo que harás si no hay trato; define tu poder real en la mesa y desde qué punto conviene decir que no (Fisher y Ury)."},
+        {"t": "Punto de reserva", "a": ["Punto de reserva (walk-away point)"], "o": 2, "d": "El peor acuerdo que aceptarías, derivado de tu BATNA; fijarlo antes evita ceder por presión o cansancio en la mesa."},
+        {"t": "ZOPA: zona de posible acuerdo", "a": ["ZOPA — Zona de posible acuerdo"], "o": 3, "d": "El rango entre los puntos de reserva de ambas partes; si no existe, no hay trato posible sin cambiar algo del juego."},
+        {"t": "Meta y nivel de aspiración", "a": ["Meta objetivo"], "o": 40, "d": "Metas altas y concretas logran mejores acuerdos que 'lo que se pueda', aunque suelen dejar menos satisfecho a quien las fija."}
+      ]
+    },
+    {
+      "titulo": "Intereses y preparación",
+      "descripcion": "Qué hay detrás de cada exigencia y cómo llegar preparado.",
+      "temas": [
+        {"t": "Posiciones versus intereses", "a": ["Posiciones versus intereses"], "o": 4, "d": "Lo que alguien pide frente a por qué lo pide; negociar sobre intereses abre soluciones que las posiciones bloquean (Fisher y Ury)."},
+        {"t": "Criterios objetivos", "a": ["Criterios objetivos"], "o": 11, "d": "Apoyar la discusión en estándares independientes (precios de mercado, ley, precedentes) legitima el acuerdo y lo despersonaliza."},
+        {"t": "Preparación de negociación", "a": ["Preparación de negociación"], "o": 13, "d": "Antes de sentarse: alternativas, intereses propios y ajenos, prioridades e información faltante; ahí se juega buena parte del resultado."}
+      ]
+    },
+    {
+      "titulo": "Reclamar valor",
+      "descripcion": "Ofertas, anclas, concesiones y plazos cuando toca repartir.",
+      "temas": [
+        {"t": "Negociación distributiva", "a": ["Negociación distributiva"], "o": 6, "d": "Repartir un valor fijo, donde lo que uno gana el otro lo pierde; dominar sus reglas protege incluso a quien prefiere cooperar."},
+        {"t": "Primera oferta y anclaje", "a": ["Primera oferta"], "o": 36, "d": "La primera cifra tiende a anclar el resultado; abrir conviene si conoces bien el valor, pero un ancla extrema resta credibilidad."},
+        {"t": "Responder a un ancla (contraanclaje)", "a": ["Contraanclaje"], "o": 38, "d": "No tomar la cifra del otro como punto de partida: reencuadrar con criterios propios o contraofertar desde tu propio análisis."},
+        {"t": "Patrón de concesiones", "a": ["Patrón de concesiones"], "o": 43, "d": "Concesiones cada vez menores señalan que te acercas a tu límite; ceder rápido o en saltos grandes invita a pedir más."},
+        {"t": "Concesión condicionada", "a": ["Concesión condicionada"], "o": 45, "d": "Ceder solo a cambio de algo ('si tú…, entonces yo…') mantiene la reciprocidad y evita regalar valor sin contrapartida."},
+        {"t": "Puntos focales (Schelling)", "a": ["Puntos focales de Schelling"], "o": 67, "d": "Soluciones que destacan sin necesidad de pactarlas, como partir la diferencia, cifras redondas o precedentes; atraen muchos acuerdos."},
+        {"t": "Plazos y efecto de último minuto", "a": ["Deadlines en negociación"], "o": 56, "d": "Muchos acuerdos y concesiones llegan justo antes del plazo, y un plazo presiona a ambas partes, no solo a quien lo tiene (Moore)."}
+      ]
+    },
+    {
+      "titulo": "Crear valor",
+      "descripcion": "Cómo agrandar el pastel antes de repartirlo.",
+      "temas": [
+        {"t": "Negociación integrativa", "a": ["Negociación integrativa"], "o": 7, "d": "Buscar acuerdos que agranden el pastel aprovechando diferencias de prioridades; exige vencer el sesgo del pastel fijo."},
+        {"t": "Negociar varios asuntos a la vez", "a": ["Negociación multi-asunto"], "o": 26, "d": "Un solo asunto casi siempre es un tira y afloje; sumar asuntos (plazos, garantías, alcance) crea margen para intercambiar."},
+        {"t": "Logrolling: intercambiar prioridades", "a": ["Logrolling"], "o": 18, "d": "Ceder en lo que a ti te importa poco y al otro mucho, y viceversa; requiere saber cuánto valora cada parte cada asunto."},
+        {"t": "MESO: ofertas múltiples equivalentes", "a": ["MESO — Multiple Equivalent Simultaneous Offers"], "o": 21, "d": "Presentar varias ofertas de igual valor para ti revela las prioridades del otro y se percibe más flexible (Medvec y Galinsky)."},
+        {"t": "Acuerdos contingentes", "a": ["Acuerdos contingentes"], "o": 22, "d": "Cuando las partes prevén futuros distintos, atar pagos a resultados verificables convierte el desacuerdo en una apuesta pactada."}
+      ]
+    },
+    {
+      "titulo": "Información, relación y ética",
+      "descripcion": "Qué preguntar, en quién confiar y hasta dónde callar.",
+      "temas": [
+        {"t": "Preguntas diagnósticas", "a": ["Preguntas diagnósticas"], "o": 50, "d": "Preguntar por intereses, prioridades y restricciones del otro descubre valor que nadie revela si no se le pregunta."},
+        {"t": "Empatía táctica (Voss)", "a": ["Empatía táctica"], "o": 52, "d": "Nombrar y validar la emoción del otro sin ceder baja la tensión; útil, aunque el método Voss se apoya más en casos que en estudios."},
+        {"t": "Maldición del ganador", "a": ["Maldición del ganador"], "o": 70, "d": "Ganar una subasta o cerrar muy rápido puede significar que pagaste de más porque el otro sabía más que tú (Bazerman y Samuelson)."},
+        {"t": "Confianza en negociación", "a": ["Confianza en negociación"], "o": 59, "d": "Compartir información exige confianza, que se construye por pasos y cumplimiento y pesa más cuando la relación se repite."},
+        {"t": "Percepción de justicia (fairness)", "a": ["Fairness en negociación"], "o": 60, "d": "La gente rechaza tratos que percibe injustos aunque le convengan (juego del ultimátum); un reparto equitativo sostiene lo pactado."},
+        {"t": "Omisión versus mentira", "a": ["Omisión versus mentira"], "o": 63, "d": "Callar tu punto de reserva es legítimo; mentir sobre hechos materiales es antiético y puede ser fraude: dónde está la línea."}
+      ]
+    },
+    {
+      "titulo": "Partes, agentes y culturas",
+      "descripcion": "Negociar con muchos, a través de otros, entre culturas y a distancia.",
+      "temas": [
+        {"t": "Negociación multipartes", "a": ["Negociación multipartes"], "o": 27, "d": "Con más de dos partes aparecen coaliciones, reglas de decisión y problemas de proceso que no existen en la negociación bilateral."},
+        {"t": "Negociar a través de agentes", "a": ["Negociación con agentes"], "o": 29, "d": "Abogados, corredores o representantes aportan pericia y distancia, pero sus incentivos no siempre coinciden con los tuyos."},
+        {"t": "Mandato y autoridad para cerrar", "a": ["Mandato del negociador"], "o": 31, "d": "Qué puede decidir quien negocia y quién debe aprobar; aclararlo evita acuerdos que luego se caen en la aprobación interna."},
+        {"t": "Negociación intercultural: contexto alto y bajo", "a": ["Contexto alto versus bajo en comunicación"], "o": 72, "d": "Culturas que lo dicen todo explícitamente frente a las que confían en el contexto y la relación (Hall); útil como mapa, no como estereotipo."},
+        {"t": "Negociar por correo y chat", "a": ["Negociación por correo electrónico"], "o": 73, "d": "Sin voz ni rostro crecen malentendidos, desconfianza e impasses; un breve contacto personal previo los reduce (Morris y colegas)."}
+      ]
+    },
+    {
+      "titulo": "Situaciones difíciles y cierre",
+      "descripcion": "Tácticas duras, callejones sin salida y acuerdos que se cumplen.",
+      "temas": [
+        {"t": "Negociación difícil: tácticas duras", "a": ["Negociación difícil"], "o": 78, "d": "Reconocer tácticas como el poli bueno y el malo o pedir algo más al final, y responder nombrándolas y volviendo a intereses y criterios."},
+        {"t": "Cuando no hay ZOPA aparente", "a": ["Negociación cuando no hay ZOPA aparente"], "o": 79, "d": "Antes de rendirse, cambiar el juego: sumar asuntos, contingencias o plazos; si nada crea una zona de acuerdo, no hay trato que valga."},
+        {"t": "Cuándo abandonar una negociación", "a": ["Cuándo abandonar una negociación"], "o": 80, "d": "Retirarse es legítimo si el acuerdo es peor que tu BATNA o hay mala fe; decidirlo antes evita seguir por orgullo o costos hundidos."},
+        {"t": "Implementación del acuerdo", "a": ["Implementación post-acuerdo"], "o": 75, "d": "Un acuerdo vale lo que se cumple: responsables, plazos, indicadores y revisiones pactados en la mesa, y reglas para renegociar."},
+        {"t": "Mecanismos de resolución de disputas", "a": ["Mecanismos de resolución de disputas"], "o": 76, "d": "Pactar desde el inicio cómo se resolverán los desacuerdos futuros, con escalones de negociación, mediación y arbitraje."}
+      ]
+    }
+  ]
+}

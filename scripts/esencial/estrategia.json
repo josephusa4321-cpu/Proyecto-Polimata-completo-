@@ -1,0 +1,75 @@
+{
+  "arbol": "Estrategia, maniobra y ejecución",
+  "descripcion": "Estrategia, maniobra y ejecución esencial (Pareto): diagnosticar, concentrarse, maniobrar contra rivales, construir ventaja y llevar el plan a la práctica.",
+  "ramas": [
+    {
+      "titulo": "Qué es la estrategia",
+      "descripcion": "El núcleo: diagnóstico, foco y coherencia entre fines y medios.",
+      "temas": [
+        {"t": "Buena y mala estrategia (Rumelt)", "a": ["Estrategia"], "o": 1, "d": "La buena estrategia enfrenta un desafío concreto con un plan coherente; la mala confunde metas, visiones o retórica con estrategia."},
+        {"t": "Diagnóstico, política guía y acciones coherentes", "a": ["Diagnóstico estratégico"], "o": 7, "d": "El núcleo de toda estrategia: entender cuál es el desafío crítico, elegir un enfoque para enfrentarlo y coordinar acciones."},
+        {"t": "Objetivos próximos y alcanzables", "a": ["Objetivo estratégico"], "o": 5, "d": "Metas intermedias concretas y realizables con lo que tienes, que convierten un desafío difuso en un problema resoluble."},
+        {"t": "Fines, formas y medios", "a": ["Fin, formas y medios"], "o": 6, "d": "Qué quieres lograr, cómo y con qué recursos; cuando los fines superan a los medios, el plan es un riesgo o un deseo."},
+        {"t": "Concentración y economía de fuerzas", "a": ["Concentración de esfuerzo"], "o": 21, "d": "Poner el grueso del esfuerzo en el punto decisivo y lo mínimo indispensable en el resto; dispersarse en todo es un error clásico."},
+        {"t": "Centro de gravedad", "a": ["Centro de gravedad"], "o": 10, "d": "La fuente de fuerza de la que depende todo lo demás (Clausewitz); útil para enfocar el esfuerzo, aunque su definición se discute."}
+      ]
+    },
+    {
+      "titulo": "Interacción y maniobra",
+      "descripcion": "Competir contra alguien que también piensa: anticipar, cooperar y maniobrar.",
+      "temas": [
+        {"t": "Inducción hacia atrás: anticipar la reacción", "a": ["Anticipación de reacción"], "o": 48, "d": "Prever cómo responderá el otro a cada jugada y razonar desde el final hacia hoy para elegir el primer movimiento (Dixit y Nalebuff)."},
+        {"t": "Cooperación condicional: toma y daca (Axelrod)", "a": ["Cooperación condicional"], "o": 55, "d": "En juegos repetidos rinde cooperar primero y luego imitar al otro: amable, recíproco, capaz de perdonar y fácil de leer (Axelrod)."},
+        {"t": "Enfoque indirecto (Liddell Hart)", "a": ["Enfoque indirecto"], "o": 14, "d": "Evitar el choque frontal contra la fuerza del rival y actuar por donde menos lo espera, para desequilibrarlo antes de enfrentarlo."},
+        {"t": "Maniobra versus desgaste", "a": ["Maniobra"], "o": 25, "d": "Ganar desorganizando al rival con velocidad y posición, o agotándolo con más recursos; cada vía sirve en contextos distintos."},
+        {"t": "Sorpresa estratégica", "a": ["Sorpresa estratégica"], "o": 29, "d": "Actuar donde y cuando el otro no lo espera multiplica el efecto; también explica por qué tantos son sorprendidos pese a las señales."},
+        {"t": "Tempo y ciclo OODA (Boyd)", "a": ["Ritmo de avance"], "o": 36, "d": "Observar, orientarse, decidir y actuar más rápido que el rival para desorientarlo; modelo muy influyente, con poca prueba empírica."},
+        {"t": "Ventaja del pionero: mito y realidad", "a": ["Ventaja del timing"], "o": 30, "d": "Llegar primero ayuda solo con aprendizaje, activos escasos o costos de cambio; muchos pioneros fracasan y gana un seguidor rápido."}
+      ]
+    },
+    {
+      "titulo": "Ventaja competitiva",
+      "descripcion": "Por qué unas empresas ganan más que otras de forma sostenida.",
+      "temas": [
+        {"t": "Propuesta de valor", "a": ["Propuesta de valor"], "o": 75, "d": "Para quién creas valor, qué problema le resuelves y por qué te elegiría frente a las alternativas: el punto de partida de un negocio."},
+        {"t": "Ventaja competitiva", "a": ["Ventaja competitiva"], "o": 74, "d": "Crear más valor o hacerlo a menor costo que los rivales de forma sostenible; sin ella, la competencia se lleva las ganancias."},
+        {"t": "Las cinco fuerzas de Porter", "a": ["Cinco fuerzas de Porter"], "o": 76, "d": "Rivalidad, nuevos entrantes, sustitutos y poder de proveedores y clientes explican cuánto margen deja una industria."},
+        {"t": "Costo, diferenciación o foco", "a": ["Diferenciación"], "o": 81, "d": "Las estrategias genéricas de Porter; su advertencia de que mezclarlas te deja «atascado en el medio» tiene evidencia mixta."},
+        {"t": "Cadena de valor", "a": ["Cadena de valor"], "o": 80, "d": "Desglosar las actividades de la empresa para ver dónde se crea valor, dónde se gasta y de dónde sale la ventaja (Porter)."},
+        {"t": "Recursos y VRIO", "a": ["VRIO"], "o": 78, "d": "Un recurso da ventaja duradera si es valioso, raro, difícil de imitar y la organización sabe explotarlo (Barney)."}
+      ]
+    },
+    {
+      "titulo": "Crecimiento y nuevos juegos",
+      "descripcion": "Crecer, crear mercados y competir en plataformas, ecosistemas e IA.",
+      "temas": [
+        {"t": "Cambiar las reglas del juego", "a": ["Cambiar las reglas del juego"], "o": 18, "d": "En vez de jugar mejor el juego actual, cambiar sus jugadores, el valor que aporta cada uno, sus reglas o su alcance."},
+        {"t": "Crecer y diversificar (Ansoff)", "a": ["Matriz de Ansoff"], "o": 82, "d": "Crecer con productos o mercados actuales o nuevos; la diversificación relacionada suele rendir más que la no relacionada."},
+        {"t": "Océano azul: lectura crítica", "a": ["Estrategia de océano azul"], "o": 84, "d": "Crear un mercado sin competidores en vez de pelear en uno saturado; idea atractiva, pero apoyada en casos escogidos a posteriori."},
+        {"t": "Plataformas y el problema del huevo y la gallina", "a": ["Problema del huevo y la gallina"], "o": 86, "d": "En mercados de dos lados nadie llega sin el otro; las plataformas subsidian un lado o aportan valor propio para arrancar."},
+        {"t": "Ecosistemas: crear valor con socios", "a": ["Ecosistemas de negocio"], "o": 87, "d": "Muchas ofertas solo funcionan si socios y complementos también cumplen; ignorar ese riesgo de ecosistema hunde productos (Adner)."},
+        {"t": "IA como fuente de ventaja", "a": ["IA como habilitador estratégico"], "o": 89, "d": "La IA da ventaja cuando se combina con datos, procesos o distribución difíciles de copiar; como insumo genérico, todos la compran igual."}
+      ]
+    },
+    {
+      "titulo": "Adaptación y aprendizaje",
+      "descripcion": "Ajustar el rumbo cuando la realidad cambia o el plan falla.",
+      "temas": [
+        {"t": "Estrategia deliberada y emergente (Mintzberg)", "a": ["Adaptación estratégica"], "o": 71, "d": "La estrategia real mezcla lo planeado con patrones que emergen de la acción; adaptarse bien no es improvisar sin rumbo."},
+        {"t": "Capacidades dinámicas", "a": ["Capacidades dinámicas"], "o": 72, "d": "La habilidad de detectar cambios, aprovecharlos y reconfigurar recursos (Teece); concepto muy citado pero difícil de medir."},
+        {"t": "Red team", "a": ["Red team"], "o": 68, "d": "Un equipo que ataca tu propio plan como lo haría un adversario, para hallar fallas y supuestos débiles antes que él."},
+        {"t": "Revisión después de la acción", "a": ["Aprendizaje de pérdida"], "o": 66, "d": "Comparar lo esperado con lo ocurrido y entender por qué; un metaanálisis halló que los debriefs mejoran el desempeño cerca de un 25 %."}
+      ]
+    },
+    {
+      "titulo": "Ejecución",
+      "descripcion": "Llevar la estrategia a la práctica a pesar de la fricción.",
+      "temas": [
+        {"t": "Fricción y niebla de guerra (Clausewitz)", "a": ["Fricción"], "o": 11, "d": "Mil pequeños imprevistos frenan cualquier plan (fricción) y la información siempre llega incompleta o errónea (niebla)."},
+        {"t": "La brecha de ejecución", "a": ["Ejecución estratégica"], "o": 94, "d": "Por qué las estrategias fallan al bajar a prioridades, recursos y seguimiento; la cifra popular de «70 % de fracasos» carece de respaldo."},
+        {"t": "Intención del mando", "a": ["Comunicación de estrategia"], "o": 93, "d": "Comunicar el propósito y el resultado buscado, no órdenes detalladas, para que otros se adapten ante la fricción (Bungay)."},
+        {"t": "OKR: objetivos y resultados clave", "a": ["OKRs"], "o": 92, "d": "Pocos objetivos con resultados medibles para enfocar y alinear; se basan en la teoría de metas (Locke y Latham) y fallan si se burocratizan."}
+      ]
+    }
+  ]
+}

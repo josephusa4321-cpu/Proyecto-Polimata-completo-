@@ -1,0 +1,73 @@
+{
+  "arbol": "Persuasión e influencia",
+  "descripcion": "Persuasión e influencia esencial (Pareto): cómo influye un mensaje según la evidencia, cómo usarlo con ética y cómo resistir la presión.",
+  "ramas": [
+    {
+      "titulo": "Fundamentos y ética",
+      "descripcion": "Qué es persuadir, cómo se estudia y dónde está el límite.",
+      "temas": [
+        {"t": "Qué es la persuasión", "a": ["Persuasión"], "o": 1, "d": "Cambiar creencias, actitudes o conductas mediante mensajes que el otro es libre de aceptar o rechazar."},
+        {"t": "Persuasión versus manipulación", "a": ["Persuasión versus manipulación"], "o": 3, "d": "Persuadir ofrece razones que el otro puede evaluar; manipular explota debilidades sin que lo note, y coaccionar le quita la opción."},
+        {"t": "Autonomía y consentimiento del receptor", "a": ["Autonomía del receptor"], "o": 5, "d": "Influir con ética deja al otro decidir con información veraz, sin presión indebida y con la posibilidad real de decir que no."},
+        {"t": "Ethos, pathos y logos", "a": ["Logos"], "o": 74, "d": "La retórica de Aristóteles: credibilidad, emoción y argumento siguen siendo la base para analizar cualquier mensaje persuasivo."},
+        {"t": "Modelo de probabilidad de elaboración (ELM)", "a": ["Modelo de probabilidad de elaboración (ELM)"], "o": 75, "d": "Con motivación y capacidad evaluamos argumentos (ruta central); sin ellas pesan atajos como el atractivo o la fama (ruta periférica)."},
+        {"t": "Credibilidad de la fuente", "a": ["Credibilidad de la fuente"], "o": 14, "d": "Pericia y confiabilidad percibidas de quien habla; pesan más cuando el público no puede o no quiere evaluar el contenido."}
+      ]
+    },
+    {
+      "titulo": "Principios de influencia",
+      "descripcion": "Los atajos sociales que estudió Cialdini y cuándo su uso es legítimo.",
+      "temas": [
+        {"t": "Reciprocidad", "a": ["Reciprocidad"], "o": 7, "d": "Tendemos a devolver lo recibido; un favor genuino abre puertas, pero uno calculado para obligar cruza hacia la manipulación."},
+        {"t": "Compromiso y consistencia", "a": ["Compromiso y consistencia"], "o": 8, "d": "Queremos ser coherentes con lo que ya dijimos o hicimos; los compromisos voluntarios, activos y públicos son los que más atan."},
+        {"t": "Prueba social", "a": ["Prueba social"], "o": 9, "d": "Hacemos lo que vemos hacer a otros como nosotros; comparar el consumo con el de los vecinos redujo el gasto de energía en ensayos masivos."},
+        {"t": "Autoridad como principio de influencia", "a": ["Autoridad"], "o": 10, "d": "Seguimos a expertos y a sus símbolos (títulos, uniformes); es razonable si la pericia es real y relevante, riesgoso si solo es apariencia."},
+        {"t": "Agrado y similitud", "a": ["Agrado o liking"], "o": 11, "d": "Decimos sí más fácil a quien nos cae bien o se nos parece; conviene apoyarse en semejanzas reales, no en halagos fingidos."},
+        {"t": "Escasez", "a": ["Escasez"], "o": 12, "d": "Lo escaso o lo que podemos perder parece más valioso; informar una escasez real es legítimo, fabricarla es engaño."},
+        {"t": "Unidad: identidad compartida", "a": ["Compromiso identitario"], "o": 69, "d": "Influye más quien sentimos 'de los nuestros' (familia, región, causa); es el séptimo principio, que Cialdini añadió en 2016."}
+      ]
+    },
+    {
+      "titulo": "Diseño del mensaje",
+      "descripcion": "Qué decir, en qué orden y con qué evidencia.",
+      "temas": [
+        {"t": "Pre-suasión", "a": ["Pre-suasión"], "o": 20, "d": "Lo que ocupa la atención justo antes del mensaje cambia su recepción (Cialdini); útil, aunque varios efectos de priming no replicaron."},
+        {"t": "Mensajes de ganancia o de pérdida", "a": ["Framing de ganancias"], "o": 24, "d": "Decir lo que ganas al actuar o lo que pierdes al no hacerlo; los metaanálisis hallan diferencias pequeñas que dependen del tema."},
+        {"t": "Mensajes de miedo y eficacia", "a": ["Visualización de consecuencias"], "o": 62, "d": "Mostrar las consecuencias de un riesgo persuade más si se ofrece una acción concreta y eficaz para evitarlo (metaanálisis de Tannenbaum)."},
+        {"t": "Historias y transporte narrativo", "a": ["Storytelling"], "o": 60, "d": "Una historia absorbente reduce la contraargumentación y puede cambiar creencias; el efecto depende de cuánto atrape al público."},
+        {"t": "Datos versus historias como evidencia", "a": ["Persuasión basada en evidencia"], "o": 73, "d": "Las estadísticas tienden a mover más las creencias y los relatos más las intenciones; combinarlos suele funcionar mejor que elegir."}
+      ]
+    },
+    {
+      "titulo": "Pedir sin presionar",
+      "descripcion": "Técnicas de petición, rechazo a la presión y respeto por la libertad.",
+      "temas": [
+        {"t": "Pie en la puerta y puerta en la cara", "a": ["Pie en la puerta (foot-in-the-door)"], "o": 43, "d": "Pedir poco antes de mucho, o mucho antes de poco: efectos reales pero modestos según los metaanálisis, y muy dependientes del contexto."},
+        {"t": "Lenguaje imperativo y reactancia", "a": ["Reactancia psicológica"], "o": 35, "d": "Exigir ('debes', 'tienes que') amenaza la libertad y provoca rechazo o el efecto contrario; un tono que deja elegir suele persuadir mejor."},
+        {"t": "«Pero eres libre»: recordar la elección", "a": ["Elección percibida"], "o": 36, "d": "Decir explícitamente que el otro puede negarse aumenta la aceptación de una petición (metaanálisis de Carpenter, 2013)."},
+        {"t": "Rapport y mimetismo", "a": ["Mirroring y rapport"], "o": 65, "d": "La sintonía en una conversación facilita la influencia; imitar gestos a propósito tiene efectos pequeños e inconsistentes."}
+      ]
+    },
+    {
+      "titulo": "Creencias arraigadas",
+      "descripcion": "Por qué cuesta cambiar de opinión, cómo resistir y qué funciona sin imponer.",
+      "temas": [
+        {"t": "Razonamiento motivado ante mensajes", "a": ["Motivated reasoning en recepción de mensajes"], "o": 78, "d": "Escrutamos más la evidencia que contradice lo que queremos creer; por eso los datos solos rara vez mueven opiniones ligadas a la identidad."},
+        {"t": "Inoculación y prebunking", "a": ["Inoculación contra persuasión"], "o": 71, "d": "Exponer a una versión débil de un argumento engañoso y refutarla genera resistencia; el prebunking tiene buen respaldo experimental."},
+        {"t": "Autopersuasión: que el otro genere sus razones", "a": ["Generación propia de argumentos"], "o": 70, "d": "Las razones que uno mismo produce convencen más y duran más que las recibidas; es un principio clave de la entrevista motivacional."},
+        {"t": "Reencuadre moral", "a": ["Apelar a valores compartidos"], "o": 68, "d": "Argumentar desde los valores morales del otro, no desde los propios, persuade más entre grupos políticos opuestos (Feinberg y Willer)."},
+        {"t": "Conversación profunda (deep canvassing)", "a": ["Persuasión interpersonal"], "o": 80, "d": "Escuchar sin juzgar e intercambiar historias personales redujo prejuicios de forma duradera en ensayos de campo (Kalla y Broockman)."}
+      ]
+    },
+    {
+      "titulo": "Persuasión a escala e IA",
+      "descripcion": "Publicidad, segmentación y modelos de lenguaje: capacidades, límites y ética.",
+      "temas": [
+        {"t": "Persuasión comercial", "a": ["Persuasión comercial"], "o": 81, "d": "Publicidad y ventas aplican estos principios a escala, pero los estudios rigurosos suelen medir efectos menores de lo que se promete."},
+        {"t": "Microtargeting: capacidades y límites", "a": ["Microtargeting: capacidades y límites"], "o": 82, "d": "Ajustar mensajes al perfil psicológico produce efectos medibles pero pequeños; el poder atribuido a Cambridge Analytica se exageró."},
+        {"t": "Persuasión mediada por IA", "a": ["AI-mediated persuasion"], "o": 83, "d": "Los modelos de lenguaje ya persuaden como humanos en experimentos, a escala y bajo costo; un diálogo con IA redujo creencias conspirativas."},
+        {"t": "Ética de la persuasión personalizada", "a": ["Ética de la persuasión personalizada"], "o": 85, "d": "Personalizar mensajes exige transparencia, consentimiento y no explotar vulnerabilidades; la IA vuelve urgente trazar esa línea."}
+      ]
+    }
+  ]
+}

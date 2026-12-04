@@ -1,0 +1,151 @@
+{
+  "arbol": "Sociología",
+  "descripcion": "Sociología esencial (Pareto): cómo la sociedad moldea tu vida, de los clásicos a la era digital, con Colombia incluida.",
+  "ramas": [
+    {
+      "titulo": "Mirar sociológicamente",
+      "descripcion": "La mirada que distingue a la sociología y sus conceptos base.",
+      "temas": [
+        {"t": "Qué es la sociología", "a": ["Sociología"], "o": 1, "d": "El estudio de cómo la vida en sociedad moldea lo que hacemos, pensamos y somos."},
+        {"t": "La imaginación sociológica (Mills)", "a": ["Imaginación sociológica"], "o": 2, "d": "Conectar tus problemas personales con los procesos históricos y sociales que los producen."},
+        {"t": "Estructura y agencia", "a": ["Estructura social"], "o": 5, "d": "Cuánto decides tú y cuánto te condicionan las estructuras: el gran debate de la sociología."},
+        {"t": "Normas, valores, roles y estatus", "a": ["Norma social"], "o": 12, "d": "Las reglas no escritas y las posiciones sociales que hacen predecible la vida en común."},
+        {"t": "Socialización", "a": ["Socialización"], "o": 25, "d": "Cómo aprendemos a ser parte de una sociedad: familia, escuela, pares y medios."}
+      ]
+    },
+    {
+      "titulo": "Los clásicos",
+      "descripcion": "Durkheim, Marx y Weber: las ideas fundadoras que siguen vivas.",
+      "temas": [
+        {"t": "Solidaridad mecánica y orgánica (Durkheim)", "a": ["Solidaridad mecánica"], "o": 164, "d": "Qué mantiene unida a una sociedad: la semejanza en las tradicionales, la interdependencia en las modernas."},
+        {"t": "Anomia", "a": ["Anomia"], "o": 37, "d": "Cuando las normas se debilitan o chocan con las metas: desorientación, desvío y hasta suicidio (Durkheim, Merton)."},
+        {"t": "Clases y lucha de clases (Marx)", "a": ["Lucha de clases"], "o": 140, "d": "La historia como conflicto entre quienes poseen los medios de producción y quienes venden su trabajo."},
+        {"t": "Alienación", "a": ["Alienación"], "o": 38, "d": "Sentirse ajeno a tu propio trabajo, a lo que produces y a los demás (Marx)."},
+        {"t": "Racionalización y jaula de hierro (Weber)", "a": ["Racionalización"], "o": 55, "d": "La modernidad como cálculo, eficiencia y burocracia, y el precio de un mundo desencantado."},
+        {"t": "La ética protestante y el espíritu del capitalismo", "a": ["Ética protestante"], "o": 192, "d": "La tesis de Weber: ciertas ideas religiosas favorecieron la disciplina de trabajo del capitalismo."}
+      ]
+    },
+    {
+      "titulo": "Teorías contemporáneas",
+      "descripcion": "Las grandes lentes para mirar la sociedad.",
+      "temas": [
+        {"t": "Funcionalismo estructural", "a": ["Funcionalismo estructural"], "o": 255, "d": "La sociedad como un sistema de partes que cumplen funciones, manifiestas y latentes (Parsons, Merton)."},
+        {"t": "Teoría del conflicto", "a": ["Conflicto social"], "o": 32, "d": "La sociedad como arena de grupos que compiten por poder y recursos."},
+        {"t": "Interaccionismo simbólico", "a": ["Interaccionismo simbólico"], "o": 304, "d": "La sociedad se construye en las interacciones cotidianas y en los significados que compartimos (Mead, Blumer)."},
+        {"t": "Dramaturgia social (Goffman)", "a": ["Dramaturgia social"], "o": 282, "d": "La vida social como teatro: escenarios, máscaras y manejo de la impresión que damos."},
+        {"t": "La construcción social de la realidad", "a": ["Construcción social de la realidad"], "o": 276, "d": "Lo que damos por natural fue creado por personas y se sostiene porque lo creemos (Berger y Luckmann)."},
+        {"t": "Habitus y campo (Bourdieu)", "a": ["Habitus"], "o": 48, "d": "Las disposiciones que tu origen social te dejó incorporadas y cómo juegas con ellas en cada campo."},
+        {"t": "Poder disciplinario y panóptico (Foucault)", "a": ["Panoptismo"], "o": 337, "d": "El poder moderno vigila, normaliza y nos enseña a vigilarnos a nosotros mismos."}
+      ]
+    },
+    {
+      "titulo": "Métodos",
+      "descripcion": "Cómo investiga la sociología y cómo leer sus datos.",
+      "temas": [
+        {"t": "El método sociológico", "a": ["Método sociológico"], "o": 481, "d": "Del problema a la evidencia: preguntas, hipótesis, conceptos medibles y datos."},
+        {"t": "Encuestas y muestreo", "a": ["Encuesta"], "o": 516, "d": "Cómo preguntarle a pocos para saber de muchos, y los sesgos que lo arruinan."},
+        {"t": "Etnografía y entrevistas", "a": ["Etnografía"], "o": 567, "d": "Investigar desde adentro: observación participante y entrevistas en profundidad."},
+        {"t": "Correlación, causalidad e inferencia causal", "a": ["Causal inference sociológica"], "o": 551, "d": "Que dos cosas vayan juntas no prueba que una cause la otra; cómo acercarse a la causa real."}
+      ]
+    },
+    {
+      "titulo": "Cultura e identidad",
+      "descripcion": "Los significados compartidos y cómo nos definen.",
+      "temas": [
+        {"t": "Cultura", "a": ["Cultura"], "o": 22, "d": "Creencias, valores, símbolos y prácticas que un grupo comparte y transmite."},
+        {"t": "Subculturas y contraculturas", "a": ["Subcultura"], "o": 23, "d": "Grupos con códigos propios dentro de la sociedad, y los que se oponen a la cultura dominante."},
+        {"t": "Industria cultural", "a": ["Industria cultural"], "o": 759, "d": "La cultura producida en serie como mercancía y su efecto sobre gustos y conciencia (Escuela de Frankfurt)."},
+        {"t": "Identidad social", "a": ["Identidad social"], "o": 799, "d": "Quién eres a partir de los grupos a los que perteneces y de los que te distingues."}
+      ]
+    },
+    {
+      "titulo": "Desigualdad",
+      "descripcion": "Quién tiene qué, por qué, y cómo se hereda.",
+      "temas": [
+        {"t": "Estratificación social", "a": ["Estratificación social"], "o": 39, "d": "Cómo las sociedades ordenan a las personas en capas desiguales de riqueza, poder y prestigio."},
+        {"t": "Clase social", "a": ["Clase social"], "o": 41, "d": "Grupos definidos por su posición económica, y cómo esa posición marca oportunidades y estilos de vida."},
+        {"t": "Movilidad social", "a": ["Movilidad social"], "o": 43, "d": "Qué tanto puedes subir o bajar respecto a tus padres, y qué lo facilita o lo bloquea."},
+        {"t": "Capital cultural", "a": ["Capital cultural"], "o": 45, "d": "Saberes, gustos y títulos que dan ventaja y se heredan casi sin notarlo (Bourdieu)."},
+        {"t": "El mito de la meritocracia", "a": ["Myth of meritocracy"], "o": 1022, "d": "El mérito importa, pero el punto de partida pesa más de lo que creemos."},
+        {"t": "Pobreza", "a": ["Pobreza"], "o": 941, "d": "Pobreza absoluta, relativa y multidimensional: cómo se mide y qué la reproduce."}
+      ]
+    },
+    {
+      "titulo": "Raza, etnia y género",
+      "descripcion": "Diferencias que la sociedad convierte en desigualdades.",
+      "temas": [
+        {"t": "Raza y etnicidad como construcciones sociales", "a": ["Raza como construcción social"], "o": 1057, "d": "Las categorías raciales no son biológicas sino históricas, y aun así tienen efectos muy reales."},
+        {"t": "Racismo estructural", "a": ["Racismo estructural"], "o": 1062, "d": "Desigualdades raciales que se mantienen por cómo funcionan las instituciones, aunque nadie se declare racista."},
+        {"t": "Género y socialización de género", "a": ["Socialización de género"], "o": 781, "d": "Cómo se aprende a ser «hombre» o «mujer» y cómo el patriarcado ordena esas diferencias."},
+        {"t": "División sexual del trabajo", "a": ["División sexual del trabajo"], "o": 1273, "d": "Quién hace el trabajo pagado y quién el de cuidado, y por qué esa división genera desigualdad."},
+        {"t": "Interseccionalidad", "a": ["Interseccionalidad"], "o": 428, "d": "Clase, raza y género se cruzan y producen desventajas que no se explican por separado."}
+      ]
+    },
+    {
+      "titulo": "Instituciones",
+      "descripcion": "Las estructuras que organizan la vida: familia, escuela, religión y salud.",
+      "temas": [
+        {"t": "Familia", "a": ["Familia"], "o": 1304, "d": "Cómo cambian las formas de familia y qué funciones cumple: crianza, cuidado, herencia y apoyo."},
+        {"t": "Educación y desigualdad educativa", "a": ["Desigualdad educativa"], "o": 1433, "d": "La escuela puede igualar oportunidades o reproducir desigualdades; el peso de los títulos (credencialismo)."},
+        {"t": "Religión: lo sagrado y lo profano", "a": ["Sagrado y profano"], "o": 174, "d": "La religión como sistema que separa lo sagrado y une a la comunidad (Durkheim)."},
+        {"t": "Secularización", "a": ["Secularización"], "o": 57, "d": "¿Pierde peso la religión en la vida moderna? El debate y sus excepciones."},
+        {"t": "Determinantes sociales de la salud", "a": ["Determinantes sociales de la salud"], "o": 2403, "d": "Por qué tu barrio, tu ingreso y tu educación pesan en tu salud tanto o más que la atención médica."}
+      ]
+    },
+    {
+      "titulo": "Grupos, redes y organizaciones",
+      "descripcion": "Cómo los vínculos y las organizaciones moldean lo que hacemos.",
+      "temas": [
+        {"t": "Grupos sociales", "a": ["Grupo social"], "o": 17, "d": "Grupos primarios y secundarios, grupos de referencia y la presión del propio grupo."},
+        {"t": "Redes sociales", "a": ["Red social"], "o": 19, "d": "La estructura de tus vínculos explica a qué información, empleos y apoyos llegas."},
+        {"t": "La fuerza de los lazos débiles (Granovetter)", "a": ["Strength of weak ties"], "o": 3133, "d": "Los conocidos lejanos traen más novedades y oportunidades que los amigos cercanos."},
+        {"t": "Capital social", "a": ["Capital social"], "o": 44, "d": "Los recursos que te dan tus relaciones y la confianza de una comunidad (Bourdieu, Coleman, Putnam)."},
+        {"t": "Burocracia (Weber)", "a": ["Burocracia weberiana"], "o": 188, "d": "La organización por reglas, jerarquía y expertos: eficiente, impersonal y a veces asfixiante."}
+      ]
+    },
+    {
+      "titulo": "Desviación y control social",
+      "descripcion": "Quién define lo «normal» y qué le pasa a quien se sale de ahí.",
+      "temas": [
+        {"t": "Desviación", "a": ["Desviación"], "o": 27, "d": "Romper normas sociales: por qué lo que se considera desviado cambia según la época y el grupo."},
+        {"t": "Control social", "a": ["Control social"], "o": 26, "d": "Los mecanismos formales e informales que hacen que cumplamos las normas."},
+        {"t": "Teoría del etiquetamiento", "a": ["Etiquetamiento"], "o": 92, "d": "Ser etiquetado como desviado puede empujarte a serlo (Becker)."},
+        {"t": "Estigma (Goffman)", "a": ["Estigma"], "o": 288, "d": "Atributos que desacreditan a una persona ante los demás y cómo se vive con una identidad deteriorada."}
+      ]
+    },
+    {
+      "titulo": "Cambio social y modernidad",
+      "descripcion": "Cómo y por qué cambian las sociedades.",
+      "temas": [
+        {"t": "Cambio social", "a": ["Cambio social"], "o": 9, "d": "Las fuerzas que transforman una sociedad: tecnología, economía, conflicto, ideas y demografía."},
+        {"t": "Urbanización", "a": ["Urbanización"], "o": 58, "d": "El paso a una vida mayoritariamente urbana y lo que cambia en vínculos, trabajo y anonimato."},
+        {"t": "Globalización", "a": ["Globalización"], "o": 60, "d": "La interconexión mundial de economías, culturas y personas, con sus ganadores y perdedores."},
+        {"t": "Sociedad del riesgo (Beck)", "a": ["Sociedad del riesgo"], "o": 354, "d": "La modernidad produce riesgos globales, climáticos y tecnológicos, que ella misma tiene que gestionar."},
+        {"t": "Movimientos sociales", "a": ["Social movements"], "o": 1952, "d": "Cómo la gente organizada desafía el orden establecido: recursos, oportunidades y marcos."}
+      ]
+    },
+    {
+      "titulo": "Trabajo y sociedad digital",
+      "descripcion": "Cómo la tecnología cambia el trabajo y la vida en común.",
+      "temas": [
+        {"t": "Trabajo informal", "a": ["Trabajo informal"], "o": 1573, "d": "El trabajo sin contrato ni protección social, cerca de la mitad del empleo en América Latina."},
+        {"t": "Economía de plataformas y precariedad", "a": ["Gig economy"], "o": 1576, "d": "Apps que intermedian el trabajo: flexibilidad para unos, inestabilidad para muchos."},
+        {"t": "IA y trabajo", "a": ["AI and work"], "o": 1600, "d": "Qué tareas automatiza la IA, cuáles potencia y cómo redistribuye el empleo y el poder."},
+        {"t": "Sociedad red (Castells)", "a": ["Sociedad red"], "o": 376, "d": "Una sociedad organizada en redes digitales de información, poder y riqueza."},
+        {"t": "Cámaras de eco y burbujas de filtro", "a": ["Echo chambers"], "o": 2954, "d": "Algoritmos y afinidades que nos encierran con quienes piensan igual."},
+        {"t": "Capitalismo de vigilancia", "a": ["Surveillance capitalism"], "o": 1808, "d": "Negocios que convierten tu comportamiento en datos para predecirlo y venderlo (Zuboff)."}
+      ]
+    },
+    {
+      "titulo": "Sociología de Colombia",
+      "descripcion": "Las claves sociales para entender el país.",
+      "temas": [
+        {"t": "Fals Borda y la investigación-acción participativa", "a": ["Investigación Acción Participativa"], "o": 3856, "d": "Uno de los grandes aportes colombianos a la sociología: investigar con las comunidades para transformar su realidad."},
+        {"t": "La Violencia y la violencia política", "a": ["La Violencia sociológica"], "o": 3867, "d": "El estudio clásico de Guzmán, Fals Borda y Umaña (1962) y lo que explica de la violencia política posterior."},
+        {"t": "Tierra y campesinado", "a": ["Concentración de tierra en Colombia"], "o": 3863, "d": "La concentración de la tierra y la vida campesina como raíces del conflicto colombiano."},
+        {"t": "Desplazamiento forzado", "a": ["Desplazamiento forzado"], "o": 3880, "d": "Millones de personas expulsadas de sus territorios por el conflicto: causas y consecuencias."},
+        {"t": "Segregación urbana y estratos", "a": ["Segregación urbana Colombia"], "o": 3906, "d": "Cómo los estratos y la segregación dividen las ciudades colombianas y marcan oportunidades."}
+      ]
+    }
+  ]
+}

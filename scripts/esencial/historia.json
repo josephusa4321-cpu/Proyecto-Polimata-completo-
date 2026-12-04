@@ -1,0 +1,535 @@
+{
+  "arbol": "Historia",
+  "descripcion": "Historia esencial (Pareto): los grandes procesos que explican el mundo de hoy, con Colombia incluida.",
+  "ramas": [
+    {
+      "titulo": "Pensar históricamente",
+      "descripcion": "Cómo se sabe lo que pasó y cómo se explica.",
+      "temas": [
+        {
+          "t": "Fuentes primarias y secundarias",
+          "a": [
+            "Fuente primaria",
+            "Fuentes históricas",
+            "Crítica de fuentes"
+          ]
+        },
+        {
+          "t": "Causalidad histórica",
+          "a": [
+            "Causalidad histórica",
+            "Causas y consecuencias"
+          ]
+        },
+        {
+          "t": "Periodización",
+          "a": [
+            "Periodización"
+          ]
+        },
+        {
+          "t": "Historiografía",
+          "a": [
+            "Historiografía"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Prehistoria y primeras sociedades",
+      "descripcion": "De cazadores-recolectores a las primeras ciudades.",
+      "temas": [
+        {
+          "t": "Expansión de Homo sapiens",
+          "a": [
+            "Homo sapiens",
+            "Salida de África",
+            "Paleolítico"
+          ]
+        },
+        {
+          "t": "Revolución neolítica",
+          "a": [
+            "Revolución neolítica",
+            "Neolítico",
+            "Agricultura"
+          ]
+        },
+        {
+          "t": "Primeras ciudades y escritura",
+          "a": [
+            "Escritura cuneiforme",
+            "Invención de la escritura",
+            "Urbanización temprana"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Primeras civilizaciones",
+      "descripcion": "Los primeros Estados, imperios y religiones.",
+      "temas": [
+        {
+          "t": "Mesopotamia",
+          "a": [
+            "Mesopotamia",
+            "Sumeria"
+          ]
+        },
+        {
+          "t": "Antiguo Egipto",
+          "a": [
+            "Antiguo Egipto",
+            "Egipto faraónico"
+          ]
+        },
+        {
+          "t": "India antigua",
+          "a": [
+            "Civilización del valle del Indo",
+            "India antigua"
+          ]
+        },
+        {
+          "t": "China antigua",
+          "a": [
+            "China antigua",
+            "Dinastía Qin",
+            "Dinastía Han"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Mundo clásico",
+      "descripcion": "Grecia y Roma: democracia, filosofía, derecho e imperio.",
+      "temas": [
+        {
+          "t": "Democracia ateniense",
+          "a": [
+            "Democracia ateniense",
+            "Atenas"
+          ]
+        },
+        {
+          "t": "Alejandro Magno y el helenismo",
+          "a": [
+            "Alejandro Magno",
+            "Helenismo"
+          ]
+        },
+        {
+          "t": "República romana",
+          "a": [
+            "República romana"
+          ]
+        },
+        {
+          "t": "Imperio romano",
+          "a": [
+            "Imperio romano",
+            "Pax romana"
+          ]
+        },
+        {
+          "t": "Caída del Imperio romano de Occidente",
+          "a": [
+            "Caída de Roma",
+            "Caída del Imperio romano"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Edad Media",
+      "descripcion": "Mil años entre Roma y el Renacimiento, en Europa y más allá.",
+      "temas": [
+        {
+          "t": "Feudalismo",
+          "a": [
+            "Feudalismo"
+          ]
+        },
+        {
+          "t": "Imperio bizantino",
+          "a": [
+            "Imperio bizantino",
+            "Bizancio"
+          ]
+        },
+        {
+          "t": "Expansión del islam",
+          "a": [
+            "Expansión del islam",
+            "Califato",
+            "Islam"
+          ]
+        },
+        {
+          "t": "Cruzadas",
+          "a": [
+            "Cruzadas"
+          ]
+        },
+        {
+          "t": "Imperio mongol",
+          "a": [
+            "Imperio mongol",
+            "Gengis Kan"
+          ]
+        },
+        {
+          "t": "Peste negra",
+          "a": [
+            "Peste negra"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "América antes de 1492",
+      "descripcion": "Las grandes civilizaciones americanas.",
+      "temas": [
+        {
+          "t": "Mayas",
+          "a": [
+            "Mayas",
+            "Civilización maya"
+          ]
+        },
+        {
+          "t": "Aztecas (mexicas)",
+          "a": [
+            "Aztecas",
+            "Mexicas",
+            "Tenochtitlan"
+          ]
+        },
+        {
+          "t": "Incas",
+          "a": [
+            "Incas",
+            "Imperio inca",
+            "Tahuantinsuyo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Mundo moderno",
+      "descripcion": "Renacimiento, reforma, ciencia e ilustración: nace la modernidad.",
+      "temas": [
+        {
+          "t": "Renacimiento",
+          "a": [
+            "Renacimiento"
+          ]
+        },
+        {
+          "t": "Imprenta",
+          "a": [
+            "Imprenta",
+            "Gutenberg"
+          ]
+        },
+        {
+          "t": "Reforma protestante",
+          "a": [
+            "Reforma protestante",
+            "Lutero"
+          ]
+        },
+        {
+          "t": "Revolución científica",
+          "a": [
+            "Revolución científica"
+          ]
+        },
+        {
+          "t": "Ilustración",
+          "a": [
+            "Ilustración"
+          ]
+        },
+        {
+          "t": "Absolutismo",
+          "a": [
+            "Absolutismo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Expansión europea",
+      "descripcion": "Exploración, conquista y comercio que conectaron el mundo.",
+      "temas": [
+        {
+          "t": "Era de los descubrimientos",
+          "a": [
+            "Era de los descubrimientos",
+            "Viajes de Colón"
+          ],
+          "o": 612
+        },
+        {
+          "t": "Conquista de América",
+          "a": [
+            "Conquista de América",
+            "Conquista española"
+          ],
+          "o": 622
+        },
+        {
+          "t": "Comercio atlántico de esclavos",
+          "a": [
+            "Trata transatlántica",
+            "Esclavitud atlántica",
+            "Comercio de esclavos"
+          ],
+          "o": 647
+        },
+        {
+          "t": "Imperios coloniales",
+          "a": [
+            "Colonialismo",
+            "Imperios coloniales"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Era de las revoluciones",
+      "descripcion": "Revoluciones políticas e industriales que crearon el mundo actual.",
+      "temas": [
+        {
+          "t": "Independencia de Estados Unidos",
+          "a": [
+            "Revolución americana",
+            "Independencia de Estados Unidos"
+          ],
+          "o": 712
+        },
+        {
+          "t": "Revolución francesa",
+          "a": [
+            "Revolución francesa"
+          ]
+        },
+        {
+          "t": "Revolución industrial",
+          "a": [
+            "Revolución industrial"
+          ]
+        },
+        {
+          "t": "Independencias latinoamericanas",
+          "a": [
+            "Independencias hispanoamericanas",
+            "Independencia de América Latina",
+            "Simón Bolívar"
+          ]
+        },
+        {
+          "t": "Nacionalismo",
+          "a": [
+            "Nacionalismo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Siglo XIX",
+      "descripcion": "Industria, imperios y nuevas ideologías.",
+      "temas": [
+        {
+          "t": "Imperialismo y reparto de África",
+          "a": [
+            "Imperialismo",
+            "Reparto de África",
+            "Conferencia de Berlín"
+          ]
+        },
+        {
+          "t": "Movimiento obrero y socialismo",
+          "a": [
+            "Movimiento obrero",
+            "Socialismo"
+          ]
+        },
+        {
+          "t": "Unificaciones de Italia y Alemania",
+          "a": [
+            "Unificación alemana",
+            "Unificación italiana"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Siglo XX",
+      "descripcion": "Guerras mundiales, totalitarismos y Guerra Fría.",
+      "temas": [
+        {
+          "t": "Primera Guerra Mundial",
+          "a": [
+            "Primera Guerra Mundial"
+          ]
+        },
+        {
+          "t": "Revolución rusa",
+          "a": [
+            "Revolución rusa"
+          ]
+        },
+        {
+          "t": "Gran Depresión",
+          "a": [
+            "Gran Depresión",
+            "Crisis de 1929"
+          ]
+        },
+        {
+          "t": "Fascismo y nazismo",
+          "a": [
+            "Fascismo",
+            "Nazismo"
+          ]
+        },
+        {
+          "t": "Segunda Guerra Mundial",
+          "a": [
+            "Segunda Guerra Mundial"
+          ]
+        },
+        {
+          "t": "Holocausto",
+          "a": [
+            "Holocausto"
+          ]
+        },
+        {
+          "t": "Guerra Fría",
+          "a": [
+            "Guerra Fría"
+          ]
+        },
+        {
+          "t": "Descolonización",
+          "a": [
+            "Descolonización"
+          ]
+        },
+        {
+          "t": "Caída del Muro de Berlín y fin de la URSS",
+          "a": [
+            "Caída del Muro de Berlín",
+            "Disolución de la Unión Soviética"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Mundo contemporáneo",
+      "descripcion": "Las fuerzas que mueven el presente.",
+      "temas": [
+        {
+          "t": "Globalización",
+          "a": [
+            "Globalización"
+          ]
+        },
+        {
+          "t": "Revolución digital",
+          "a": [
+            "Revolución digital",
+            "Internet"
+          ]
+        },
+        {
+          "t": "Ascenso de China",
+          "a": [
+            "Ascenso de China",
+            "Reforma y apertura china"
+          ]
+        },
+        {
+          "t": "Terrorismo global y 11-S",
+          "a": [
+            "11 de septiembre",
+            "Atentados del 11 de septiembre"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Historia de Colombia",
+      "descripcion": "De los muiscas al Acuerdo de paz: cómo llegó Colombia a ser lo que es.",
+      "temas": [
+        {
+          "t": "Pueblos indígenas antes de la conquista",
+          "a": [
+            "Muiscas",
+            "Taironas",
+            "Cultura muisca"
+          ]
+        },
+        {
+          "t": "Conquista y Nueva Granada colonial",
+          "a": [],
+          "nuevo": true,
+          "d": "De la conquista de los muiscas al Virreinato de la Nueva Granada: encomienda, mestizaje y economía colonial."
+        },
+        {
+          "t": "Independencia de Colombia",
+          "a": [
+            "Independencia de Colombia",
+            "Batalla de Boyacá"
+          ]
+        },
+        {
+          "t": "Siglo XIX: guerras civiles y Constitución de 1886",
+          "a": [
+            "Constitución de 1886",
+            "Guerra de los Mil Días",
+            "Regeneración"
+          ]
+        },
+        {
+          "t": "La Violencia y el Bogotazo",
+          "a": [
+            "La Violencia",
+            "Bogotazo"
+          ]
+        },
+        {
+          "t": "Frente Nacional",
+          "a": [
+            "Frente Nacional"
+          ]
+        },
+        {
+          "t": "Conflicto armado y narcotráfico",
+          "a": [
+            "Conflicto armado colombiano",
+            "Narcotráfico en Colombia",
+            "FARC"
+          ]
+        },
+        {
+          "t": "Constitución de 1991",
+          "a": [
+            "Constitución de 1991"
+          ]
+        },
+        {
+          "t": "Acuerdo de paz de 2016",
+          "a": [
+            "Acuerdo de paz",
+            "Acuerdo de paz de 2016",
+            "Proceso de paz"
+          ]
+        }
+      ]
+    }
+  ]
+}

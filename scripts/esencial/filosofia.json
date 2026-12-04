@@ -1,0 +1,425 @@
+{
+  "arbol": "Filosofía",
+  "descripcion": "Filosofía esencial (Pareto): las grandes preguntas, los grandes pensadores y las ideas que siguen vivas.",
+  "ramas": [
+    {
+      "titulo": "Qué es la filosofía",
+      "descripcion": "Las preguntas de fondo y cómo se razona sobre ellas.",
+      "temas": [
+        {
+          "t": "Qué es la filosofía",
+          "a": [
+            "Filosofía"
+          ]
+        },
+        {
+          "t": "Ramas de la filosofía",
+          "a": [],
+          "nuevo": true,
+          "d": "Metafísica, epistemología, ética, lógica, estética y política: el mapa de las grandes preguntas."
+        },
+        {
+          "t": "Argumento filosófico y experimento mental",
+          "a": [
+            "Experimento mental",
+            "Argumentación filosófica"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Filosofía antigua",
+      "descripcion": "Grecia y Roma: donde empezó la conversación.",
+      "temas": [
+        {
+          "t": "Presocráticos",
+          "a": [
+            "Presocráticos",
+            "Filósofos presocráticos"
+          ]
+        },
+        {
+          "t": "Sócrates y el método socrático",
+          "a": [
+            "Sócrates",
+            "Método socrático",
+            "Mayéutica"
+          ]
+        },
+        {
+          "t": "Platón y la teoría de las ideas",
+          "a": [
+            "Teoría de las ideas",
+            "Platón",
+            "Mito de la caverna"
+          ]
+        },
+        {
+          "t": "Aristóteles",
+          "a": [
+            "Aristóteles"
+          ]
+        },
+        {
+          "t": "Estoicismo",
+          "a": [
+            "Estoicismo"
+          ]
+        },
+        {
+          "t": "Epicureísmo",
+          "a": [
+            "Epicureísmo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Filosofía medieval",
+      "descripcion": "Fe y razón: cómo se pensó con Dios en el centro.",
+      "temas": [
+        {
+          "t": "Agustín de Hipona",
+          "a": [
+            "Agustín de Hipona",
+            "San Agustín"
+          ]
+        },
+        {
+          "t": "Tomás de Aquino",
+          "a": [
+            "Tomás de Aquino",
+            "Escolástica"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Filosofía moderna",
+      "descripcion": "Razón, experiencia y los límites del conocimiento.",
+      "temas": [
+        {
+          "t": "Descartes: pienso, luego existo",
+          "a": [
+            "Cogito",
+            "Descartes",
+            "Duda metódica"
+          ]
+        },
+        {
+          "t": "Racionalismo y empirismo",
+          "a": [
+            "Racionalismo",
+            "Empirismo"
+          ]
+        },
+        {
+          "t": "Locke",
+          "a": [
+            "John Locke",
+            "Locke"
+          ]
+        },
+        {
+          "t": "Hume y el problema de la inducción",
+          "a": [
+            "Problema de la inducción",
+            "Hume"
+          ]
+        },
+        {
+          "t": "Kant",
+          "a": [
+            "Kant",
+            "Idealismo trascendental",
+            "Imperativo categórico"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Conocimiento (epistemología)",
+      "descripcion": "Qué es saber algo y cómo distinguirlo de creer.",
+      "temas": [
+        {
+          "t": "Conocimiento como creencia verdadera justificada",
+          "a": [
+            "Creencia verdadera justificada",
+            "Conocimiento"
+          ]
+        },
+        {
+          "t": "Escepticismo",
+          "a": [
+            "Escepticismo"
+          ]
+        },
+        {
+          "t": "Problema de Gettier",
+          "a": [
+            "Problema de Gettier",
+            "Gettier"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Realidad y mente (metafísica)",
+      "descripcion": "Qué existe, quién soy y si soy libre.",
+      "temas": [
+        {
+          "t": "Problema mente-cuerpo",
+          "a": [
+            "Problema mente-cuerpo",
+            "Dualismo"
+          ]
+        },
+        {
+          "t": "Libre albedrío y determinismo",
+          "a": [
+            "Libre albedrío",
+            "Determinismo"
+          ]
+        },
+        {
+          "t": "Identidad personal",
+          "a": [
+            "Identidad personal",
+            "Barco de Teseo"
+          ]
+        },
+        {
+          "t": "El problema difícil de la conciencia",
+          "a": [
+            "Problema difícil de la conciencia",
+            "Qualia"
+          ]
+        },
+        {
+          "t": "Funcionalismo y la habitación china",
+          "a": [
+            "Habitación china",
+            "Funcionalismo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Ética",
+      "descripcion": "Cómo decidir qué está bien y por qué.",
+      "temas": [
+        {
+          "t": "Ética de la virtud",
+          "a": [
+            "Ética de la virtud",
+            "Eudaimonía"
+          ]
+        },
+        {
+          "t": "Deontología (ética del deber)",
+          "a": [
+            "Deontología",
+            "Ética deontológica"
+          ]
+        },
+        {
+          "t": "Utilitarismo",
+          "a": [
+            "Utilitarismo"
+          ]
+        },
+        {
+          "t": "Contractualismo",
+          "a": [
+            "Contractualismo"
+          ]
+        },
+        {
+          "t": "Metaética: ¿hay verdades morales?",
+          "a": [
+            "Metaética",
+            "Relativismo moral",
+            "Realismo moral"
+          ]
+        },
+        {
+          "t": "Ética aplicada: bioética y ética de la IA",
+          "a": [
+            "Bioética",
+            "Ética de la inteligencia artificial",
+            "Ética aplicada"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Filosofía política",
+      "descripcion": "Por qué obedecer al Estado y qué es una sociedad justa.",
+      "temas": [
+        {
+          "t": "Contrato social (Hobbes, Locke, Rousseau)",
+          "a": [
+            "Contrato social",
+            "Hobbes",
+            "Leviatán"
+          ]
+        },
+        {
+          "t": "Liberalismo",
+          "a": [
+            "Liberalismo"
+          ]
+        },
+        {
+          "t": "Marxismo",
+          "a": [
+            "Marxismo",
+            "Materialismo histórico"
+          ]
+        },
+        {
+          "t": "Justicia como equidad (Rawls)",
+          "a": [
+            "Rawls",
+            "Velo de ignorancia",
+            "Teoría de la justicia"
+          ]
+        },
+        {
+          "t": "Libertad negativa y positiva",
+          "a": [
+            "Libertad negativa",
+            "Dos conceptos de libertad"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Filosofía contemporánea",
+      "descripcion": "De Nietzsche a hoy: crisis de certezas y nuevas preguntas.",
+      "temas": [
+        {
+          "t": "Nietzsche",
+          "a": [
+            "Nietzsche",
+            "Voluntad de poder",
+            "Muerte de Dios"
+          ]
+        },
+        {
+          "t": "Existencialismo",
+          "a": [
+            "Existencialismo",
+            "Sartre",
+            "Absurdo"
+          ]
+        },
+        {
+          "t": "Fenomenología",
+          "a": [
+            "Fenomenología",
+            "Husserl"
+          ]
+        },
+        {
+          "t": "Filosofía analítica y del lenguaje",
+          "a": [
+            "Filosofía analítica",
+            "Wittgenstein",
+            "Filosofía del lenguaje"
+          ]
+        },
+        {
+          "t": "Posmodernismo",
+          "a": [
+            "Posmodernismo",
+            "Posmodernidad"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Filosofía de la ciencia",
+      "descripcion": "Qué hace que algo sea ciencia y cómo progresa.",
+      "temas": [
+        {
+          "t": "Falsacionismo (Popper)",
+          "a": [
+            "Falsacionismo",
+            "Popper",
+            "Falsabilidad"
+          ]
+        },
+        {
+          "t": "Paradigmas y revoluciones científicas (Kuhn)",
+          "a": [
+            "Paradigma",
+            "Kuhn",
+            "Estructura de las revoluciones científicas"
+          ]
+        },
+        {
+          "t": "Realismo científico",
+          "a": [
+            "Realismo científico",
+            "Instrumentalismo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Filosofía oriental",
+      "descripcion": "Otras tradiciones para pensar la vida y el orden.",
+      "temas": [
+        {
+          "t": "Confucianismo",
+          "a": [
+            "Confucianismo",
+            "Confucio"
+          ]
+        },
+        {
+          "t": "Taoísmo",
+          "a": [
+            "Taoísmo",
+            "Tao"
+          ],
+          "o": 2102
+        },
+        {
+          "t": "Budismo",
+          "a": [
+            "Budismo",
+            "Filosofía budista"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "El sentido de la vida",
+      "descripcion": "Las preguntas que todos nos hacemos tarde o temprano.",
+      "temas": [
+        {
+          "t": "El sentido de la vida",
+          "a": [
+            "Sentido de la vida"
+          ]
+        },
+        {
+          "t": "La muerte",
+          "a": [
+            "Muerte",
+            "Filosofía de la muerte"
+          ]
+        },
+        {
+          "t": "La felicidad y la buena vida",
+          "a": [
+            "Felicidad",
+            "Buena vida"
+          ]
+        }
+      ]
+    }
+  ]
+}

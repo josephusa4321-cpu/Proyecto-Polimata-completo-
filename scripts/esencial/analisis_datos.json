@@ -1,0 +1,127 @@
+{
+  "arbol": "Análisis de Datos, Experimentación y Causalidad",
+  "descripcion": "Análisis de Datos, Experimentación y Causalidad esencial (Pareto): de la pregunta de negocio a la decisión, con métricas, A/B testing e inferencia causal.",
+  "ramas": [
+    {
+      "titulo": "Plantear el análisis",
+      "descripcion": "Convertir una decisión en una pregunta medible sobre la población correcta.",
+      "temas": [
+        {"t": "De la pregunta de negocio a la analítica", "a": ["De la pregunta de negocio a la pregunta analítica"], "o": 1, "d": "Traducir una decisión en una pregunta medible y saber si es descriptiva, predictiva, causal o de decisión."},
+        {"t": "Unidad de análisis y grano de los datos", "a": ["Unidad de análisis y grano de los datos"], "o": 2, "d": "Saber qué representa cada fila y qué entidad recibe la decisión evita duplicados, pseudorreplicación y métricas mal definidas."},
+        {"t": "Población objetivo vs. población observada", "a": ["Población objetivo y población observada"], "o": 3, "d": "A quién quieres describir o intervenir no siempre es quien aparece en los datos; esa brecha sesga todo lo que sigue."},
+        {"t": "Análisis de cohortes", "a": ["Cohortes como herramienta de comparación"], "o": 5, "d": "Agrupar por fecha de entrada o exposición para comparar retención y comportamiento sin mezclar usuarios de distinta madurez."}
+      ]
+    },
+    {
+      "titulo": "Métricas y KPIs",
+      "descripcion": "Definir, descomponer y proteger las métricas que guían el negocio.",
+      "temas": [
+        {"t": "Denominadores y tasas", "a": ["Denominadores y tasas"], "o": 6, "d": "Una tasa es tan buena como su denominador: conteos, tasas, ratios y proporciones se definen y se agregan distinto."},
+        {"t": "Descomposición de métricas y efecto mezcla", "a": ["Descomposición de una métrica"], "o": 12, "d": "Partir un KPI en volumen, conversión, precio y mezcla de segmentos para saber qué movió realmente el cambio."},
+        {"t": "North Star, métricas de entrada y guardrails", "a": ["North Star, input metrics y guardrails"], "o": 13, "d": "Separar el resultado final, las palancas que lo anticipan y las métricas que protegen el sistema de una optimización miope."},
+        {"t": "Métricas proxy y ley de Goodhart", "a": ["Métricas proxy y validez de constructo"], "o": 16, "d": "Una proxy debe medir lo que importa y deja de hacerlo cuando se vuelve objetivo (Goodhart): valídala antes de optimizarla."}
+      ]
+    },
+    {
+      "titulo": "Explorar los datos",
+      "descripcion": "Consultar, graficar y mirar los datos de verdad antes de resumirlos o modelarlos.",
+      "temas": [
+        {"t": "SQL analítico: agregaciones y funciones ventana", "a": [], "nuevo": true, "d": "GROUP BY, CTEs y funciones ventana (rankings, acumulados, LAG) para responder preguntas de negocio directo en la base de datos."},
+        {"t": "Visualización de datos", "a": [], "nuevo": true, "d": "Elegir el gráfico según la pregunta (distribución, comparación, tendencia o relación) y evitar escalas y ejes que engañan."},
+        {"t": "La distribución antes del promedio", "a": ["Análisis de distribución antes del promedio"], "o": 17, "d": "Mirar forma, colas y percentiles (p50, p95) antes de resumir con una media que puede ocultar asimetría o varios grupos."},
+        {"t": "Transformaciones logarítmicas", "a": ["Transformaciones logarítmicas en análisis"], "o": 19, "d": "En datos sesgados y efectos multiplicativos, el logaritmo estabiliza la varianza y vuelve legibles los cambios porcentuales."},
+        {"t": "Outliers: error, rareza o señal", "a": ["Outliers: error, rareza o señal"], "o": 20, "d": "Antes de borrar un valor extremo, averigua si es un error de datos, un caso raro legítimo o justo la señal que buscas."},
+        {"t": "Datos faltantes: patrones y mecanismos", "a": ["Mapas de missingness"], "o": 27, "d": "Explorar dónde y por qué faltan datos (MCAR, MAR o MNAR) antes de imputar, porque la ausencia rara vez es aleatoria."},
+        {"t": "Segmentación y estratificación", "a": ["Estratificación y segmentación"], "o": 22, "d": "Partir los datos por segmentos revela patrones que el agregado esconde, pero demasiados cortes producen hallazgos espurios."}
+      ]
+    },
+    {
+      "titulo": "Trampas analíticas",
+      "descripcion": "Errores clásicos que fabrican conclusiones falsas con datos reales.",
+      "temas": [
+        {"t": "Paradoja de Simpson", "a": ["Paradoja de Simpson en análisis de negocio"], "o": 10, "d": "Una tendencia que se cumple en cada segmento puede invertirse en el agregado cuando cambia la mezcla de segmentos."},
+        {"t": "Regresión a la media en KPIs", "a": ["Regresión a la media en KPIs"], "o": 11, "d": "Lo extremo tiende a volver a lo normal: sin grupo de control, intervenir a los peores parece funcionar siempre."},
+        {"t": "Sesgo de supervivencia", "a": ["Sesgo de supervivencia en datasets operativos"], "o": 28, "d": "Analizar solo lo que sobrevivió (clientes activos, productos vigentes) oculta lo que fracasó y distorsiona las conclusiones."},
+        {"t": "Sesgo de selección por filtros", "a": ["Sesgo de selección inducido por filtros"], "o": 29, "d": "Un WHERE o una regla de elegibilidad pueden crear asociaciones artificiales; audita cómo se construyó el dataset."},
+        {"t": "Joins en SQL que cambian tu población", "a": ["Joins como operaciones estadísticas"], "o": 30, "d": "Un inner join elimina entidades y un join mal hecho multiplica filas: verifica grano y conteos después de cada join."}
+      ]
+    },
+    {
+      "titulo": "Pensar causalmente",
+      "descripcion": "Contrafactuales y DAGs: qué significa «causa» y qué hay que controlar.",
+      "temas": [
+        {"t": "Asociación, intervención y contrafactual", "a": ["Asociación, intervención y contrafactual"], "o": 33, "d": "Los tres peldaños de Pearl: P(Y|X), P(Y|do(X)) y el «¿qué habría pasado?»; confundirlos es el error causal más común."},
+        {"t": "Resultados potenciales", "a": ["Potential outcomes"], "o": 35, "d": "Cada unidad tiene un resultado con tratamiento y otro sin él, pero solo vemos uno; SUTVA exige que no haya interferencia."},
+        {"t": "Estimandos causales: ATE, ATT y ATC", "a": ["ATE"], "o": 100, "d": "Definir qué efecto quieres (en todos, en los tratados o en los no tratados), en qué población y escala, antes de estimar."},
+        {"t": "DAGs causales", "a": ["DAGs causales"], "o": 84, "d": "Grafos dirigidos que dibujan tus supuestos causales y dicen qué variables controlar y cuáles no."},
+        {"t": "Confusores", "a": ["Confounders"], "o": 87, "d": "Una causa común del tratamiento y del resultado crea correlación sin causalidad: el sesgo central de los datos observacionales."},
+        {"t": "Collider bias", "a": ["Collider bias"], "o": 88, "d": "Condicionar en un efecto común (colisionador) crea asociaciones falsas, como en la paradoja de Berkson o al filtrar datos."},
+        {"t": "Mediadores", "a": ["Mediators"], "o": 89, "d": "Variables en el camino causal del tratamiento al resultado; controlar por ellas borra parte del efecto que quieres medir."},
+        {"t": "Criterio backdoor: qué controlar", "a": ["Backdoor criterion"], "o": 90, "d": "Ajustar por un conjunto que bloquee los caminos traseros sin abrir colisionadores identifica el efecto y evita los bad controls."}
+      ]
+    },
+    {
+      "titulo": "A/B testing: diseño",
+      "descripcion": "Diseñar y validar experimentos que miden efectos causales de verdad.",
+      "temas": [
+        {"t": "Randomización: por qué identifica el efecto", "a": ["Randomización como mecanismo de identificación"], "o": 37, "d": "Asignar al azar equilibra en promedio todo, lo medido y lo no medido; así la diferencia entre grupos estima el efecto causal."},
+        {"t": "Unidad de randomización vs. unidad de análisis", "a": ["Unidad de análisis versus unidad de randomización"], "o": 39, "d": "Si aleatorizas por usuario y analizas por sesión, las observaciones no son independientes y el error estándar sale subestimado."},
+        {"t": "Potencia y tamaño de muestra", "a": ["Power y tamaño de muestra"], "o": 47, "d": "Calcular cuántas unidades necesitas para detectar el efecto que te importa; un test con poca potencia desperdicia tráfico."},
+        {"t": "Efecto mínimo detectable (MDE)", "a": ["Minimum Detectable Effect"], "o": 48, "d": "El efecto más pequeño que tu experimento puede detectar; compáralo con el mínimo que vale la pena en la práctica."},
+        {"t": "A/A tests", "a": ["A/A tests"], "o": 45, "d": "Correr un experimento sin diferencias entre grupos para validar la plataforma: debe dar falsos positivos solo al ritmo de α."},
+        {"t": "Sample Ratio Mismatch (SRM)", "a": ["Sample Ratio Mismatch"], "o": 46, "d": "Si la proporción de usuarios por grupo no es la planeada, algo rompió la asignación y los resultados no son confiables."},
+        {"t": "Reducción de varianza con CUPED", "a": ["CUPED"], "o": 51, "d": "Usar el comportamiento previo al experimento como covariable para reducir la varianza y detectar efectos con menos tráfico."},
+        {"t": "Métricas ratio y método delta", "a": ["Métricas ratio en experimentos"], "o": 54, "d": "Métricas como clics por sesión tienen numerador y denominador aleatorios; su varianza se calcula con el método delta o bootstrap."}
+      ]
+    },
+    {
+      "titulo": "A/B testing: trampas y alternativas",
+      "descripcion": "Lo que rompe un experimento en la práctica y cuándo conviene otra cosa.",
+      "temas": [
+        {"t": "Peeking: mirar antes de tiempo", "a": ["Peeking en A/B testing"], "o": 58, "d": "Revisar el valor p a diario y parar al ver significancia infla mucho los falsos positivos de un test de muestra fija."},
+        {"t": "Tests secuenciales", "a": ["Group sequential testing"], "o": 59, "d": "Diseños que permiten mirar resultados durante el experimento sin inflar el error, con alpha spending o p-values siempre válidos."},
+        {"t": "Efectos de novedad y primacía", "a": ["Novelty y primacy effects"], "o": 67, "d": "Los usuarios reaccionan distinto a lo nuevo al principio; el efecto de la primera semana puede no durar."},
+        {"t": "Interferencia y efectos de red", "a": ["Interferencia entre unidades"], "o": 68, "d": "Cuando tratar a uno afecta a otros (redes, marketplaces) se viola SUTVA; se mitiga con clusters, switchbacks o geo-experimentos."},
+        {"t": "Noncompliance e intention-to-treat", "a": ["Intention-to-treat"], "o": 76, "d": "Si no todos los asignados reciben el tratamiento, comparar por asignación (ITT) conserva la randomización y mide el efecto de ofrecerlo."},
+        {"t": "Bandits vs. A/B tests", "a": ["Bandits versus A/B tests"], "o": 79, "d": "Los bandits, como Thompson Sampling, mueven tráfico hacia la mejor variante mientras aprenden: menos costo, inferencia más difícil."}
+      ]
+    },
+    {
+      "titulo": "Ajuste por confusores",
+      "descripcion": "Estimar efectos con datos observacionales cuando los confusores están medidos.",
+      "temas": [
+        {"t": "Ajuste por regresión", "a": ["Regression adjustment causal"], "o": 107, "d": "Controlar por covariables en una regresión estima el efecto si no hay confusores omitidos y el modelo está bien especificado."},
+        {"t": "Propensity score y matching", "a": ["Propensity score"], "o": 108, "d": "Resumir los confusores en la probabilidad de ser tratado para comparar unidades parecidas, revisando overlap y balance."},
+        {"t": "Ponderación por probabilidad inversa (IPW)", "a": ["Inverse Probability Weighting"], "o": 112, "d": "Pesar cada unidad por el inverso de su probabilidad de tratamiento crea una población balanceada; los pesos extremos inflan la varianza."},
+        {"t": "Estimación doblemente robusta", "a": ["Doubly robust estimation"], "o": 115, "d": "Combina un modelo del resultado y uno de propensión (AIPW): basta con que uno de los dos sea correcto para que sea consistente."},
+        {"t": "Double/Debiased Machine Learning", "a": ["Double / Debiased Machine Learning"], "o": 118, "d": "Usar modelos de ML flexibles para los confusores sin sesgar el efecto, gracias a la ortogonalización y al cross-fitting."},
+        {"t": "Sensibilidad a confusores no medidos", "a": ["Sensitivity analysis para confounding no medido"], "o": 140, "d": "Medir cuánta confusión no observada haría falta para anular tu resultado, por ejemplo con E-values."}
+      ]
+    },
+    {
+      "titulo": "Cuasi-experimentos",
+      "descripcion": "Aprovechar quiebres, umbrales y comparaciones naturales cuando no puedes aleatorizar.",
+      "temas": [
+        {"t": "Diferencias en diferencias (Diff-in-diff)", "a": ["Difference-in-Differences"], "o": 121, "d": "Comparar el cambio en los tratados con el cambio en los controles; es válido si sin tratamiento habrían seguido tendencias paralelas."},
+        {"t": "Event studies y adopción escalonada", "a": ["Event studies"], "o": 123, "d": "Ver el efecto período a período y revisar tendencias previas; con adopción escalonada el TWFE clásico puede sesgarse."},
+        {"t": "Control sintético", "a": ["Synthetic control"], "o": 125, "d": "Construir un «gemelo» de la unidad tratada combinando controles; útil con pocas unidades, como países o mercados."},
+        {"t": "Regresión discontinua (RDD)", "a": ["Regression Discontinuity Design"], "o": 128, "d": "Un umbral (puntaje, edad, fecha) crea un experimento local: se comparan unidades justo a cada lado del corte."},
+        {"t": "Variables instrumentales (IV)", "a": ["Instrumental Variables"], "o": 132, "d": "Una variable que mueve el tratamiento sin afectar el resultado por otra vía permite estimar un efecto local (LATE)."},
+        {"t": "Series de tiempo interrumpidas", "a": ["Interrupted Time Series"], "o": 137, "d": "Modelar la tendencia previa y medir el quiebre tras un lanzamiento: la versión rigurosa de un análisis de antes y después."},
+        {"t": "Placebo tests y controles negativos", "a": ["Placebo tests"], "o": 139, "d": "Aplicar el método donde no debería haber efecto (fechas falsas, resultados no afectados) para detectar sesgos ocultos."}
+      ]
+    },
+    {
+      "titulo": "De la evidencia a la decisión",
+      "descripcion": "Convertir efectos estimados en decisiones, políticas y comunicación clara.",
+      "temas": [
+        {"t": "Teoría de la decisión: costos y utilidad", "a": ["Teoría de decisión estadística"], "o": 161, "d": "Elegir la acción que minimiza la pérdida esperada con costos asimétricos explícitos, en vez de decidir solo por significancia."},
+        {"t": "Valor esperado de la información", "a": ["Expected Value of Information"], "o": 165, "d": "Cuánto vale reducir la incertidumbre antes de actuar: dice si conviene otro experimento, más datos o decidir ya."},
+        {"t": "Efectos heterogéneos (CATE)", "a": ["CATE"], "o": 103, "d": "El efecto promedio esconde a quién ayuda y a quién perjudica; el CATE estima el efecto según las características de cada unidad."},
+        {"t": "Uplift modeling", "a": ["Uplift modeling"], "o": 174, "d": "Predecir el efecto incremental por cliente para actuar donde cambia el resultado; usa meta-learners y se evalúa con curvas Qini."},
+        {"t": "Off-policy evaluation", "a": ["Off-policy evaluation"], "o": 170, "d": "Estimar cómo rendiría una política nueva, como un recomendador, con datos registrados por otra, reponderando por propensiones."},
+        {"t": "Comunicar resultados: storytelling", "a": ["Storytelling causal"], "o": 180, "d": "Contar el hallazgo con su comparación, supuestos, incertidumbre y acción recomendada, sin vender correlaciones como causas."}
+      ]
+    }
+  ]
+}

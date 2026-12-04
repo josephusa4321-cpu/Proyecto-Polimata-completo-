@@ -1,0 +1,714 @@
+{
+  "arbol": "Deep Learning y Modelos Fundacionales",
+  "descripcion": "Deep Learning y Modelos Fundacionales esencial (Pareto): de la neurona al LLM, cómo se construyen, entrenan, adaptan y hacen eficientes las redes modernas.",
+  "ramas": [
+    {
+      "titulo": "Fundamentos de redes neuronales",
+      "descripcion": "Qué calcula una red neuronal y cómo aprende de sus errores.",
+      "temas": [
+        {
+          "t": "Perceptrón",
+          "a": [
+            "Perceptrón y frontera lineal de decisión"
+          ],
+          "o": 1,
+          "d": "La neurona artificial más simple, un clasificador lineal; no puede resolver XOR y eso motiva apilar capas."
+        },
+        {
+          "t": "Redes multicapa (MLP)",
+          "a": [
+            "Redes feed-forward multicapa"
+          ],
+          "o": 3,
+          "d": "Capas de neuronas con no linealidades: pueden aproximar casi cualquier función, aunque eso no garantiza que aprendan bien."
+        },
+        {
+          "t": "Funciones de activación: ReLU, GELU y SiLU",
+          "a": [
+            "Funciones de activación"
+          ],
+          "o": 6,
+          "d": "La no linealidad que da poder a la red; ReLU y sus variantes suaves evitan la saturación que frenaba a sigmoid y tanh."
+        },
+        {
+          "t": "Logits, softmax y cross-entropy",
+          "a": [
+            "Softmax"
+          ],
+          "o": 9,
+          "d": "Softmax convierte logits en probabilidades; la cross-entropy, pérdida estándar de clasificadores y LLMs, castiga fallar con confianza."
+        },
+        {
+          "t": "Backpropagation y autodiff",
+          "a": [
+            "Backpropagation"
+          ],
+          "o": 12,
+          "d": "La regla de la cadena aplicada hacia atrás sobre el grafo de cómputo; PyTorch y JAX la calculan automáticamente."
+        }
+      ]
+    },
+    {
+      "titulo": "Entrenamiento de redes profundas",
+      "descripcion": "Optimización, estabilidad y regularización: lo que hace que una red entrene bien.",
+      "temas": [
+        {
+          "t": "Vanishing y exploding gradients",
+          "a": [
+            "Vanishing gradients"
+          ],
+          "o": 15,
+          "d": "En redes profundas los gradientes pueden apagarse o dispararse capa a capa; arquitectura, inicialización y clipping lo evitan."
+        },
+        {
+          "t": "Inicialización Xavier y He",
+          "a": [
+            "Inicialización Xavier/Glorot"
+          ],
+          "o": 18,
+          "d": "Escoger la escala inicial de los pesos para que la señal no se apague ni explote al atravesar muchas capas."
+        },
+        {
+          "t": "Adam y AdamW",
+          "a": [
+            "AdamW"
+          ],
+          "o": 46,
+          "d": "Optimizadores con momentum y paso adaptativo por parámetro; AdamW, con weight decay desacoplado, es el más usado hoy."
+        },
+        {
+          "t": "Learning rate: warmup y cosine decay",
+          "a": [
+            "Learning-rate schedules"
+          ],
+          "o": 42,
+          "d": "El hiperparámetro más importante: se sube gradualmente al inicio (warmup) y se reduce hacia el final (p. ej. cosine)."
+        },
+        {
+          "t": "Normalización: BatchNorm, LayerNorm y RMSNorm",
+          "a": [
+            "Normalization layers"
+          ],
+          "o": 22,
+          "d": "Reescalan activaciones para entrenar más estable y rápido; BatchNorm domina en CNN y LayerNorm o RMSNorm en Transformers."
+        },
+        {
+          "t": "Conexiones residuales",
+          "a": [
+            "Residual connections"
+          ],
+          "o": 27,
+          "d": "Sumar la entrada de un bloque a su salida da un atajo al gradiente; hicieron posibles las redes muy profundas y los Transformers."
+        },
+        {
+          "t": "Dropout",
+          "a": [
+            "Dropout"
+          ],
+          "o": 30,
+          "d": "Apagar neuronas al azar durante el entrenamiento para que la red no dependa de unas pocas; se desactiva en inferencia."
+        },
+        {
+          "t": "Weight decay",
+          "a": [
+            "Weight decay"
+          ],
+          "o": 32,
+          "d": "Penalizar pesos grandes para regularizar; con optimizadores adaptativos conviene aplicarlo desacoplado (AdamW) y no como L2."
+        },
+        {
+          "t": "Data augmentation",
+          "a": [],
+          "nuevo": true,
+          "d": "Crear variaciones realistas de los datos (recortes, giros, ruido) para que el modelo generalice mejor sin etiquetar más."
+        }
+      ]
+    },
+    {
+      "titulo": "CNN y redes recurrentes",
+      "descripcion": "Las arquitecturas que dominaron visión y secuencias antes del Transformer.",
+      "temas": [
+        {
+          "t": "Redes convolucionales (CNN)",
+          "a": [
+            "CNN y convolución discreta"
+          ],
+          "o": 74,
+          "d": "Filtros que recorren la imagen compartiendo pesos para captar patrones locales; siguen siendo clave en visión."
+        },
+        {
+          "t": "ResNet",
+          "a": [
+            "Residual CNNs"
+          ],
+          "o": 79,
+          "d": "CNN con bloques residuales que permitió entrenar redes de cientos de capas; sigue siendo backbone y baseline en visión."
+        },
+        {
+          "t": "Redes recurrentes (RNN)",
+          "a": [
+            "RNN"
+          ],
+          "o": 82,
+          "d": "Procesan secuencias paso a paso con un estado que resume lo visto; se entrenan con backpropagation through time."
+        },
+        {
+          "t": "LSTM y GRU",
+          "a": [
+            "LSTM"
+          ],
+          "o": 84,
+          "d": "RNN con compuertas que deciden qué recordar u olvidar, mitigando el vanishing gradient en secuencias largas."
+        },
+        {
+          "t": "Seq2seq y el origen de la atención",
+          "a": [
+            "Attention como solución al cuello de botella seq2seq"
+          ],
+          "o": 87,
+          "d": "Resumir toda una frase en un vector fijo era un cuello de botella; la atención dejó consultar cualquier parte de la entrada."
+        }
+      ]
+    },
+    {
+      "titulo": "Representaciones",
+      "descripcion": "La idea central del deep learning: que la red aprenda por sí misma cómo representar los datos.",
+      "temas": [
+        {
+          "t": "Aprendizaje de representaciones",
+          "a": [
+            "Representation learning"
+          ],
+          "o": 62,
+          "d": "Las redes aprenden sus propias features en capas sucesivas, en vez de que alguien las diseñe a mano."
+        },
+        {
+          "t": "Embeddings: representaciones aprendidas",
+          "a": [
+            "Embedding spaces"
+          ],
+          "o": 64,
+          "d": "Vectores densos que la red aprende para representar tokens, ítems o imágenes; su geometría captura similitudes útiles."
+        },
+        {
+          "t": "Aprendizaje contrastivo",
+          "a": [
+            "Contrastive loss"
+          ],
+          "o": 66,
+          "d": "Entrenar acercando pares similares y alejando los distintos (InfoNCE); así se aprenden representaciones de texto e imagen como CLIP."
+        },
+        {
+          "t": "Aprendizaje auto-supervisado",
+          "a": [
+            "Self-supervised learning"
+          ],
+          "o": 68,
+          "d": "Sacar la supervisión de los propios datos (predecir lo oculto o lo siguiente) para aprender sin etiquetas humanas."
+        }
+      ]
+    },
+    {
+      "titulo": "Atención y Transformers",
+      "descripcion": "La arquitectura detrás de los modelos fundacionales, pieza por pieza.",
+      "temas": [
+        {
+          "t": "Self-attention: query, key y value",
+          "a": [
+            "Self-attention"
+          ],
+          "o": 113,
+          "d": "Cada token compara su query con las keys de los demás y mezcla sus values según esa similitud; el corazón del Transformer."
+        },
+        {
+          "t": "Multi-head attention",
+          "a": [
+            "Multi-head attention"
+          ],
+          "o": 114,
+          "d": "Varias atenciones en paralelo, cada una en su propio subespacio, para captar distintos tipos de relación entre tokens."
+        },
+        {
+          "t": "Codificación posicional y RoPE",
+          "a": [
+            "Rotary Position Embeddings"
+          ],
+          "o": 124,
+          "d": "La atención por sí sola ignora el orden; RoPE codifica la posición rotando queries y keys y es el estándar en los LLMs actuales."
+        },
+        {
+          "t": "El bloque Transformer",
+          "a": [
+            "Feed-forward network del Transformer"
+          ],
+          "o": 129,
+          "d": "Atención que mezcla información entre tokens y una MLP por token, con residuales y normalización, apilados muchas veces."
+        },
+        {
+          "t": "Encoder, decoder y encoder-decoder",
+          "a": [
+            "Encoder-decoder Transformer"
+          ],
+          "o": 128,
+          "d": "BERT (encoder bidireccional, para entender), GPT (decoder con máscara causal, para generar) y T5 (ambos, para transformar)."
+        },
+        {
+          "t": "Costo cuadrático y FlashAttention",
+          "a": [
+            "FlashAttention"
+          ],
+          "o": 135,
+          "d": "La atención crece con el cuadrado del contexto; FlashAttention la calcula exacta con mucho menos tráfico de memoria."
+        },
+        {
+          "t": "KV cache",
+          "a": [
+            "KV cache"
+          ],
+          "o": 143,
+          "d": "Guardar keys y values ya calculados para no recomputarlos al generar; acelera la decodificación, pero ocupa mucha memoria."
+        },
+        {
+          "t": "Mixture of Experts (MoE)",
+          "a": [
+            "Mixture of Experts"
+          ],
+          "o": 256,
+          "d": "Un router activa solo algunos expertos por token: muchos parámetros con el costo de cómputo de un modelo menor."
+        },
+        {
+          "t": "Modelos de espacio de estados y Mamba",
+          "a": [
+            "Mamba"
+          ],
+          "o": 150,
+          "d": "Alternativa a la atención con costo lineal en la longitud de la secuencia; se usa sola o en híbridos con capas de atención."
+        }
+      ]
+    },
+    {
+      "titulo": "Tokenización y LLMs",
+      "descripcion": "Cómo un LLM lee texto, lo genera token a token y dónde falla.",
+      "temas": [
+        {
+          "t": "Tokenización y BPE",
+          "a": [
+            "Byte Pair Encoding"
+          ],
+          "o": 165,
+          "d": "El texto se parte en subpalabras con algoritmos como BPE; eso define costo, contexto y varios errores curiosos de los LLMs."
+        },
+        {
+          "t": "Tokens y eficiencia multilingüe",
+          "a": [
+            "Vocabulario y eficiencia multilingüe"
+          ],
+          "o": 171,
+          "d": "El mismo texto en español suele ocupar más tokens que en inglés: más costo, menos contexto útil y a veces peor desempeño."
+        },
+        {
+          "t": "Tokens especiales y chat templates",
+          "a": [
+            "Chat templates"
+          ],
+          "o": 173,
+          "d": "El formato exacto de roles y tokens especiales que el modelo vio al entrenar; usar otro distinto degrada sus respuestas."
+        },
+        {
+          "t": "Next-token prediction y perplejidad",
+          "a": [
+            "Next-token prediction"
+          ],
+          "o": 158,
+          "d": "Un LLM se preentrena prediciendo el siguiente token con cross-entropy; la perplejidad mide qué tan bien lo hace."
+        },
+        {
+          "t": "Decodificación: temperatura, top-k y top-p",
+          "a": [],
+          "nuevo": true,
+          "d": "Cómo se elige cada token: greedy, beam search o muestreo con temperatura, top-k y top-p, que balancean precisión y variedad."
+        },
+        {
+          "t": "Alucinaciones",
+          "a": [
+            "Hallucination como generación no sustentada"
+          ],
+          "o": 396,
+          "d": "Respuestas fluidas pero falsas o sin sustento; tienen varias causas, desde los datos hasta cómo se entrena y evalúa el modelo."
+        }
+      ]
+    },
+    {
+      "titulo": "Preentrenamiento y escala",
+      "descripcion": "Cómo nacen los modelos fundacionales: datos, cómputo y leyes de escalamiento.",
+      "temas": [
+        {
+          "t": "Modelos fundacionales",
+          "a": [
+            "Foundation model"
+          ],
+          "o": 184,
+          "d": "Modelos preentrenados a gran escala con auto-supervisión que sirven de base para muchas tareas una vez adaptados."
+        },
+        {
+          "t": "Leyes de escalamiento",
+          "a": [
+            "Scaling laws"
+          ],
+          "o": 186,
+          "d": "La pérdida baja de forma predecible al aumentar parámetros, datos y cómputo; permite planear entrenamientos antes de pagarlos."
+        },
+        {
+          "t": "Chinchilla: entrenamiento compute-óptimo",
+          "a": [
+            "Chinchilla-style scaling"
+          ],
+          "o": 188,
+          "d": "Con cómputo fijo conviene crecer modelo y datos a la par (~20 tokens por parámetro); hoy se usan más datos para abaratar la inferencia."
+        },
+        {
+          "t": "Calidad, filtrado y deduplicación de datos",
+          "a": [
+            "Data quality filtering"
+          ],
+          "o": 197,
+          "d": "Qué datos entran al preentrenamiento pesa tanto como la arquitectura: filtrar basura, deduplicar y balancear dominios."
+        },
+        {
+          "t": "Datos sintéticos y colapso del modelo",
+          "a": [
+            "Synthetic data for pretraining"
+          ],
+          "o": 202,
+          "d": "Datos generados por otros modelos amplían cobertura y dificultad, pero abusar de ellos degrada la diversidad (model collapse)."
+        },
+        {
+          "t": "Preentrenamiento continuo y de dominio",
+          "a": [
+            "Domain-adaptive pretraining"
+          ],
+          "o": 212,
+          "d": "Seguir preentrenando con texto de tu dominio o idioma antes de afinar; útil cuando ese dominio está poco representado en el modelo base."
+        }
+      ]
+    },
+    {
+      "titulo": "Eficiencia y entrenamiento a escala",
+      "descripcion": "Entrenar y ejecutar modelos grandes con menos memoria, tiempo y dinero.",
+      "temas": [
+        {
+          "t": "Mixed precision: BF16 y FP16",
+          "a": [
+            "Mixed precision training"
+          ],
+          "o": 51,
+          "d": "Entrenar con números de 16 bits y dejar en 32 solo lo crítico; acelera y ahorra memoria, y BF16 es más estable que FP16."
+        },
+        {
+          "t": "Acumulación de gradientes y checkpointing",
+          "a": [
+            "Gradient accumulation"
+          ],
+          "o": 50,
+          "d": "Simular lotes grandes sumando gradientes de varios pequeños, y recomputar activaciones para ahorrar memoria de GPU."
+        },
+        {
+          "t": "Paralelismo de datos, ZeRO y FSDP",
+          "a": [
+            "Data parallelism"
+          ],
+          "o": 55,
+          "d": "Cada GPU procesa datos distintos y se sincronizan gradientes; ZeRO y FSDP además reparten pesos y estados del optimizador."
+        },
+        {
+          "t": "Paralelismo de tensor y de pipeline",
+          "a": [
+            "Tensor parallelism"
+          ],
+          "o": 56,
+          "d": "Partir cada capa entre GPUs (tensor) o repartir las capas en etapas (pipeline) cuando el modelo no cabe en una sola."
+        },
+        {
+          "t": "Cuantización",
+          "a": [
+            "Quantization"
+          ],
+          "o": 235,
+          "d": "Representar pesos y activaciones con menos bits (INT8, INT4) para ahorrar memoria y acelerar, tras entrenar (PTQ) o durante (QAT)."
+        },
+        {
+          "t": "Cuantización de 4 bits: GPTQ y AWQ",
+          "a": [
+            "GPTQ y quantization por reconstrucción"
+          ],
+          "o": 244,
+          "d": "Métodos post-training que comprimen LLMs a 4 bits con poca pérdida de calidad; así corren modelos grandes en hardware modesto."
+        },
+        {
+          "t": "Destilación de conocimiento",
+          "a": [
+            "Knowledge distillation"
+          ],
+          "o": 230,
+          "d": "Entrenar un modelo pequeño para imitar a uno grande (sus logits o salidas); así nacen muchos modelos compactos y de razonamiento."
+        }
+      ]
+    },
+    {
+      "titulo": "Fine-tuning y alineación",
+      "descripcion": "Adaptar un modelo preentrenado a tu tarea y alinear su comportamiento con preferencias humanas.",
+      "temas": [
+        {
+          "t": "Transfer learning",
+          "a": [
+            "Transfer learning"
+          ],
+          "o": 185,
+          "d": "Reutilizar lo que un modelo aprendió con datos masivos para una tarea nueva con pocos datos; la base del trabajo práctico."
+        },
+        {
+          "t": "Fine-tuning completo y olvido catastrófico",
+          "a": [
+            "Fine-tuning completo"
+          ],
+          "o": 218,
+          "d": "Actualizar todos los pesos adapta más, pero exige mucha memoria y puede hacer olvidar capacidades previas."
+        },
+        {
+          "t": "LoRA y PEFT",
+          "a": [
+            "LoRA"
+          ],
+          "o": 220,
+          "d": "Entrenar solo pequeñas matrices de bajo rango sobre pesos congelados; el método PEFT más usado por su bajo costo."
+        },
+        {
+          "t": "QLoRA",
+          "a": [
+            "QLoRA"
+          ],
+          "o": 221,
+          "d": "LoRA sobre un modelo base cuantizado a 4 bits (NF4); permite ajustar modelos grandes en una sola GPU."
+        },
+        {
+          "t": "Instruction tuning y SFT",
+          "a": [
+            "Instruction tuning"
+          ],
+          "o": 270,
+          "d": "Fine-tuning supervisado con pares instrucción-respuesta: convierte un modelo que solo completa texto en un asistente."
+        },
+        {
+          "t": "Modelos de recompensa y datos de preferencia",
+          "a": [
+            "Reward modeling"
+          ],
+          "o": 275,
+          "d": "Un modelo aprende a puntuar respuestas a partir de comparaciones humanas o de IA; es un proxy imperfecto de lo que queremos."
+        },
+        {
+          "t": "RLHF",
+          "a": [
+            "RLHF"
+          ],
+          "o": 277,
+          "d": "Optimizar el modelo con RL (p. ej. PPO) para maximizar el reward, con una penalización KL que lo mantiene cerca del original."
+        },
+        {
+          "t": "DPO",
+          "a": [
+            "Direct Preference Optimization"
+          ],
+          "o": 282,
+          "d": "Aprende directamente de pares preferido/rechazado sin entrenar un reward model ni usar RL; más simple y estable que el RLHF clásico."
+        },
+        {
+          "t": "Reward hacking y sycophancy",
+          "a": [
+            "Reward hacking"
+          ],
+          "o": 280,
+          "d": "El modelo explota fallas del reward en vez de mejorar de verdad, p. ej. alargando respuestas o dándole la razón al usuario."
+        }
+      ]
+    },
+    {
+      "titulo": "Razonamiento y test-time compute",
+      "descripcion": "Modelos que piensan antes de responder y cómo se entrenan para hacerlo.",
+      "temas": [
+        {
+          "t": "Cadenas de razonamiento (chain-of-thought)",
+          "a": [
+            "Reasoning traces"
+          ],
+          "o": 309,
+          "d": "Pasos intermedios que el modelo genera antes de responder; mejoran tareas de varios pasos, aunque no siempre reflejan su cómputo real."
+        },
+        {
+          "t": "Test-time compute",
+          "a": [
+            "Test-time compute"
+          ],
+          "o": 314,
+          "d": "Gastar más cómputo al responder (pensar más, muestrear, verificar) mejora los resultados; es un nuevo eje de escalamiento."
+        },
+        {
+          "t": "RL con recompensas verificables (RLVR)",
+          "a": [
+            "Reinforcement learning with verifiable rewards"
+          ],
+          "o": 298,
+          "d": "RL donde la recompensa se comprueba automáticamente (tests, respuestas exactas); receta central de los modelos de razonamiento."
+        },
+        {
+          "t": "GRPO",
+          "a": [
+            "Group-relative policy optimization"
+          ],
+          "o": 299,
+          "d": "Variante de PPO sin modelo crítico que compara varias respuestas al mismo prompt entre sí; popularizada por DeepSeek-R1."
+        },
+        {
+          "t": "Self-consistency y best-of-N",
+          "a": [
+            "Self-consistency"
+          ],
+          "o": 311,
+          "d": "Generar varias respuestas y quedarse con la más votada o la mejor según un verificador; más precisión a cambio de cómputo."
+        },
+        {
+          "t": "Verificadores y process reward models",
+          "a": [
+            "Process Reward Models"
+          ],
+          "o": 320,
+          "d": "Modelos que puntúan los pasos intermedios o la respuesta final para guiar la búsqueda y el entrenamiento del razonamiento."
+        }
+      ]
+    },
+    {
+      "titulo": "Generación y multimodalidad",
+      "descripcion": "Generar imágenes y audio, y modelos que ven, oyen y leen a la vez.",
+      "temas": [
+        {
+          "t": "Autoencoders y VAE",
+          "a": [
+            "Variational Autoencoders"
+          ],
+          "o": 92,
+          "d": "Comprimir datos en un espacio latente y reconstruirlos; el VAE lo vuelve probabilístico para poder generar muestras nuevas."
+        },
+        {
+          "t": "Modelos de difusión",
+          "a": [
+            "Diffusion probabilistic models"
+          ],
+          "o": 101,
+          "d": "Aprenden a quitar ruido paso a paso, de ruido puro a una imagen; desplazaron a las GAN en la generación de imágenes."
+        },
+        {
+          "t": "Classifier-free guidance",
+          "a": [
+            "Classifier-free guidance"
+          ],
+          "o": 104,
+          "d": "Combina la predicción con y sin el prompt para seguirlo con más fuerza; es el «guidance scale» de los generadores de imágenes."
+        },
+        {
+          "t": "Latent diffusion",
+          "a": [
+            "Latent diffusion"
+          ],
+          "o": 105,
+          "d": "Hacer la difusión en un espacio latente comprimido en vez de en píxeles; abarató la generación (Stable Diffusion)."
+        },
+        {
+          "t": "Flow matching",
+          "a": [
+            "Flow matching"
+          ],
+          "o": 106,
+          "d": "Aprender un campo de velocidades que lleva ruido a datos por trayectorias simples; base de generadores recientes como SD3 y Flux."
+        },
+        {
+          "t": "Vision Transformer (ViT)",
+          "a": [
+            "Vision Transformer"
+          ],
+          "o": 80,
+          "d": "Partir la imagen en parches y tratarlos como tokens de un Transformer; base de los encoders visuales actuales."
+        },
+        {
+          "t": "CLIP: imagen y texto en un espacio común",
+          "a": [
+            "CLIP-style dual encoders"
+          ],
+          "o": 351,
+          "d": "Dos encoders entrenados por contraste para alinear imágenes y textos; permite clasificación zero-shot y búsqueda cruzada."
+        },
+        {
+          "t": "Modelos visión-lenguaje (VLM)",
+          "a": [
+            "Vision-language models"
+          ],
+          "o": 349,
+          "d": "Un encoder visual conectado a un LLM con un proyector: describen imágenes, leen documentos y responden sobre lo que ven."
+        },
+        {
+          "t": "Modelos fundacionales de voz",
+          "a": [
+            "Speech foundation models"
+          ],
+          "o": 365,
+          "d": "Modelos preentrenados con enormes volúmenes de audio para transcribir, traducir o generar voz (p. ej. Whisper)."
+        }
+      ]
+    },
+    {
+      "titulo": "Interpretabilidad y evaluación",
+      "descripcion": "Mirar dentro de los modelos y medir sus capacidades sin engañarse.",
+      "temas": [
+        {
+          "t": "Interpretabilidad mecanicista",
+          "a": [
+            "Mechanistic interpretability"
+          ],
+          "o": 401,
+          "d": "Ingeniería inversa de redes para hallar los circuitos que producen un comportamiento, como las induction heads."
+        },
+        {
+          "t": "Probes lineales",
+          "a": [
+            "Linear probes"
+          ],
+          "o": 404,
+          "d": "Entrenar un clasificador simple sobre activaciones para ver si una información está representada; no prueba que se use."
+        },
+        {
+          "t": "Superposición y sparse autoencoders",
+          "a": [
+            "Sparse autoencoders para features internas"
+          ],
+          "o": 406,
+          "d": "Las redes codifican más conceptos que neuronas mezclándolos (superposición); los SAE los separan en features interpretables."
+        },
+        {
+          "t": "Activation patching y steering",
+          "a": [
+            "Activation patching"
+          ],
+          "o": 402,
+          "d": "Intervenir activaciones para ver qué componentes causan un comportamiento, o sumar vectores para dirigirlo (steering)."
+        },
+        {
+          "t": "Benchmarks: validez, contaminación y saturación",
+          "a": [
+            "Benchmark validity for foundation models"
+          ],
+          "o": 419,
+          "d": "Un buen puntaje puede venir de haber visto las preguntas o de una prueba que no mide lo que dice; hay que leerlo con cuidado."
+        }
+      ]
+    }
+  ]
+}

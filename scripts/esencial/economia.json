@@ -1,0 +1,499 @@
+{
+  "arbol": "Economía",
+  "descripcion": "Economía esencial (Pareto): las ideas para entender mercados, dinero, países y tus propias finanzas.",
+  "ramas": [
+    {
+      "titulo": "Pensar como economista",
+      "descripcion": "Las herramientas mentales básicas: escasez, costos, incentivos y márgenes.",
+      "temas": [
+        {
+          "t": "Escasez y elección",
+          "a": [
+            "Escasez"
+          ]
+        },
+        {
+          "t": "Costo de oportunidad",
+          "a": [
+            "Costo de oportunidad"
+          ]
+        },
+        {
+          "t": "Incentivos",
+          "a": [
+            "Incentivos",
+            "Incentivo"
+          ]
+        },
+        {
+          "t": "Análisis marginal",
+          "a": [
+            "Análisis marginal",
+            "Pensamiento marginal",
+            "Utilidad marginal"
+          ]
+        },
+        {
+          "t": "Ventaja comparativa y comercio",
+          "a": [
+            "Ventaja comparativa"
+          ]
+        },
+        {
+          "t": "Costos hundidos",
+          "a": [
+            "Costo hundido",
+            "Costos hundidos"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Mercados",
+      "descripcion": "Cómo se forman los precios y quién gana en un intercambio.",
+      "temas": [
+        {
+          "t": "Oferta y demanda",
+          "a": [
+            "Oferta y demanda",
+            "Ley de la demanda",
+            "Curva de demanda"
+          ]
+        },
+        {
+          "t": "Equilibrio de mercado",
+          "a": [
+            "Equilibrio de mercado",
+            "Precio de equilibrio"
+          ]
+        },
+        {
+          "t": "Elasticidad",
+          "a": [
+            "Elasticidad precio de la demanda",
+            "Elasticidad"
+          ]
+        },
+        {
+          "t": "Excedente del consumidor y del productor",
+          "a": [
+            "Excedente del consumidor",
+            "Excedente del productor"
+          ]
+        },
+        {
+          "t": "Controles de precios",
+          "a": [
+            "Control de precios",
+            "Precio máximo",
+            "Salario mínimo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Fallas de mercado",
+      "descripcion": "Cuándo el mercado solo no da buenos resultados.",
+      "temas": [
+        {
+          "t": "Externalidades",
+          "a": [
+            "Externalidad",
+            "Externalidades"
+          ]
+        },
+        {
+          "t": "Bienes públicos",
+          "a": [
+            "Bien público",
+            "Bienes públicos",
+            "Problema del polizón"
+          ]
+        },
+        {
+          "t": "Tragedia de los comunes",
+          "a": [
+            "Tragedia de los comunes"
+          ]
+        },
+        {
+          "t": "Información asimétrica",
+          "a": [
+            "Información asimétrica",
+            "Selección adversa",
+            "Riesgo moral"
+          ]
+        },
+        {
+          "t": "Monopolio y poder de mercado",
+          "a": [
+            "Monopolio",
+            "Poder de mercado"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Empresas y competencia",
+      "descripcion": "Cómo deciden las empresas y cómo compiten.",
+      "temas": [
+        {
+          "t": "Costos de producción",
+          "a": [
+            "Costo marginal",
+            "Costos fijos y variables",
+            "Economías de escala"
+          ]
+        },
+        {
+          "t": "Competencia perfecta",
+          "a": [
+            "Competencia perfecta"
+          ]
+        },
+        {
+          "t": "Oligopolio y teoría de juegos",
+          "a": [
+            "Oligopolio",
+            "Teoría de juegos",
+            "Equilibrio de Nash"
+          ]
+        },
+        {
+          "t": "Innovación y destrucción creativa",
+          "a": [
+            "Destrucción creativa",
+            "Innovación"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Macroeconomía",
+      "descripcion": "La economía de un país completo: producción, precios y empleo.",
+      "temas": [
+        {
+          "t": "PIB: cómo se mide una economía",
+          "a": [
+            "Producto interno bruto",
+            "PIB"
+          ]
+        },
+        {
+          "t": "Inflación",
+          "a": [
+            "Inflación"
+          ]
+        },
+        {
+          "t": "Desempleo",
+          "a": [
+            "Desempleo",
+            "Tasa de desempleo"
+          ]
+        },
+        {
+          "t": "Ciclo económico y recesiones",
+          "a": [
+            "Ciclo económico",
+            "Recesión"
+          ]
+        },
+        {
+          "t": "Crecimiento económico",
+          "a": [
+            "Crecimiento económico",
+            "Productividad"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Dinero y bancos",
+      "descripcion": "Qué es el dinero, quién lo crea y cómo se controla.",
+      "temas": [
+        {
+          "t": "Qué es el dinero",
+          "a": [
+            "Dinero",
+            "Funciones del dinero"
+          ]
+        },
+        {
+          "t": "Bancos y creación de dinero",
+          "a": [
+            "Creación de dinero",
+            "Reserva fraccionaria",
+            "Multiplicador monetario"
+          ]
+        },
+        {
+          "t": "Banco central",
+          "a": [
+            "Banco central"
+          ]
+        },
+        {
+          "t": "Tasa de interés",
+          "a": [
+            "Tasa de interés"
+          ]
+        },
+        {
+          "t": "Política monetaria",
+          "a": [
+            "Política monetaria"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "El Estado en la economía",
+      "descripcion": "Impuestos, gasto público y deuda.",
+      "temas": [
+        {
+          "t": "Política fiscal",
+          "a": [
+            "Política fiscal",
+            "Gasto público"
+          ]
+        },
+        {
+          "t": "Impuestos",
+          "a": [
+            "Impuesto",
+            "Impuestos",
+            "Sistema tributario"
+          ]
+        },
+        {
+          "t": "Déficit y deuda pública",
+          "a": [],
+          "nuevo": true,
+          "d": "Cuando el Estado gasta más de lo que recauda: cómo se financia y cuándo la deuda se vuelve un problema."
+        },
+        {
+          "t": "Estado de bienestar",
+          "a": [],
+          "nuevo": true,
+          "d": "Salud, pensiones y subsidios: cómo los países reparten riesgos y oportunidades."
+        }
+      ]
+    },
+    {
+      "titulo": "Economía internacional",
+      "descripcion": "Comercio entre países, monedas y globalización.",
+      "temas": [
+        {
+          "t": "Comercio internacional",
+          "a": [
+            "Comercio internacional",
+            "Libre comercio",
+            "Aranceles"
+          ]
+        },
+        {
+          "t": "Tipo de cambio",
+          "a": [
+            "Tipo de cambio",
+            "Tasa de cambio"
+          ]
+        },
+        {
+          "t": "Balanza de pagos",
+          "a": [],
+          "nuevo": true,
+          "d": "El registro de todo lo que un país compra, vende, presta y recibe del resto del mundo."
+        },
+        {
+          "t": "Globalización económica",
+          "a": [],
+          "nuevo": true,
+          "d": "La integración de mercados, cadenas de producción y capitales entre países: ganadores y perdedores."
+        }
+      ]
+    },
+    {
+      "titulo": "Finanzas",
+      "descripcion": "Cómo funciona el dinero en el tiempo, el riesgo y los mercados.",
+      "temas": [
+        {
+          "t": "Interés compuesto",
+          "a": [],
+          "nuevo": true,
+          "d": "Ganar intereses sobre los intereses: la fuerza que hace crecer (o hundir) el dinero con el tiempo."
+        },
+        {
+          "t": "Valor del dinero en el tiempo",
+          "a": [
+            "Valor presente",
+            "Valor temporal del dinero",
+            "Descuento"
+          ]
+        },
+        {
+          "t": "Riesgo, rendimiento y diversificación",
+          "a": [
+            "Diversificación",
+            "Riesgo y rendimiento"
+          ]
+        },
+        {
+          "t": "Acciones, bonos y mercados financieros",
+          "a": [],
+          "nuevo": true,
+          "d": "Qué compras cuando compras una acción o un bono y cómo funcionan las bolsas."
+        },
+        {
+          "t": "Burbujas y crisis financieras",
+          "a": [
+            "Crisis financiera",
+            "Burbuja especulativa",
+            "Crisis de 2008"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Desarrollo y desigualdad",
+      "descripcion": "Por qué unos países son ricos y otros pobres.",
+      "temas": [
+        {
+          "t": "Desarrollo económico",
+          "a": [
+            "Desarrollo económico"
+          ]
+        },
+        {
+          "t": "Instituciones y desarrollo",
+          "a": [
+            "Instituciones",
+            "Instituciones extractivas",
+            "Instituciones inclusivas"
+          ]
+        },
+        {
+          "t": "Desigualdad y coeficiente de Gini",
+          "a": [],
+          "nuevo": true,
+          "d": "Cómo se mide la desigualdad de ingresos y por qué importa para el crecimiento y la política."
+        },
+        {
+          "t": "Pobreza",
+          "a": [
+            "Pobreza",
+            "Trampa de pobreza"
+          ]
+        },
+        {
+          "t": "Capital humano",
+          "a": [
+            "Capital humano"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Economía del comportamiento",
+      "descripcion": "Cómo decidimos de verdad, no como dicen los libros.",
+      "temas": [
+        {
+          "t": "Racionalidad limitada",
+          "a": [
+            "Racionalidad limitada"
+          ]
+        },
+        {
+          "t": "Aversión a la pérdida",
+          "a": [
+            "Aversión a la pérdida",
+            "Teoría prospectiva"
+          ]
+        },
+        {
+          "t": "Nudges y arquitectura de decisiones",
+          "a": [],
+          "nuevo": true,
+          "d": "Pequeños cambios en cómo se presentan las opciones que cambian mucho lo que elegimos."
+        },
+        {
+          "t": "Descuento hiperbólico",
+          "a": [
+            "Descuento hiperbólico",
+            "Sesgo del presente"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Escuelas de pensamiento",
+      "descripcion": "Las grandes ideas y sus autores.",
+      "temas": [
+        {
+          "t": "Adam Smith y la mano invisible",
+          "a": [
+            "Mano invisible",
+            "Adam Smith"
+          ]
+        },
+        {
+          "t": "Karl Marx y la crítica del capitalismo",
+          "a": [
+            "Marx",
+            "Plusvalía",
+            "Marxismo"
+          ]
+        },
+        {
+          "t": "Keynes y la demanda agregada",
+          "a": [
+            "Keynesianismo",
+            "Keynes",
+            "Demanda agregada"
+          ]
+        },
+        {
+          "t": "Hayek y la escuela austriaca",
+          "a": [
+            "Escuela austriaca",
+            "Hayek"
+          ]
+        },
+        {
+          "t": "Friedman y el monetarismo",
+          "a": [
+            "Monetarismo",
+            "Friedman"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Economía de Colombia",
+      "descripcion": "Cómo funciona la economía del país donde vives.",
+      "temas": [
+        {
+          "t": "Estructura de la economía colombiana",
+          "a": [],
+          "nuevo": true,
+          "d": "De qué vive Colombia: petróleo, café, servicios, remesas, y sus debilidades."
+        },
+        {
+          "t": "Banco de la República",
+          "a": [],
+          "nuevo": true,
+          "d": "El banco central de Colombia: controla la inflación con la tasa de interés y emite el peso."
+        },
+        {
+          "t": "Informalidad laboral",
+          "a": [
+            "Informalidad",
+            "Economía informal",
+            "Informalidad laboral"
+          ],
+          "o": 401
+        }
+      ]
+    }
+  ]
+}

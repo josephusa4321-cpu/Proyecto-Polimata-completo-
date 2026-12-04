@@ -1,0 +1,813 @@
+{
+  "arbol": "Física",
+  "descripcion": "Física esencial (Pareto): las ideas que explican la mayor parte del mundo físico, de Newton a la cosmología.",
+  "ramas": [
+    {
+      "titulo": "Herramientas del físico",
+      "descripcion": "Cómo piensa un físico: medir, estimar, modelar y usar las matemáticas como lenguaje.",
+      "temas": [
+        {
+          "t": "Magnitudes físicas y unidades (SI)",
+          "a": [
+            "Sistema Internacional de Unidades",
+            "Unidad de medida",
+            "Magnitud física"
+          ]
+        },
+        {
+          "t": "Análisis dimensional",
+          "a": [
+            "Análisis dimensional"
+          ]
+        },
+        {
+          "t": "Órdenes de magnitud y estimación de Fermi",
+          "a": [
+            "Estimación de Fermi",
+            "Orden de magnitud"
+          ]
+        },
+        {
+          "t": "Modelos e idealizaciones",
+          "a": [
+            "Modelo físico",
+            "Idealización",
+            "Modelo"
+          ]
+        },
+        {
+          "t": "Vectores y sistemas de referencia",
+          "a": [
+            "Vector",
+            "Sistema de referencia",
+            "Marco de referencia"
+          ]
+        },
+        {
+          "t": "Derivadas e integrales: tasas y acumulación",
+          "a": [
+            "Derivada",
+            "Integral",
+            "Cálculo diferencial"
+          ]
+        },
+        {
+          "t": "Ecuaciones diferenciales en física",
+          "a": [
+            "Ecuación diferencial",
+            "Ecuaciones diferenciales"
+          ]
+        },
+        {
+          "t": "Medición, incertidumbre y error",
+          "a": [
+            "Incertidumbre de medición",
+            "Error experimental",
+            "Incertidumbre experimental"
+          ],
+          "o": 46
+        }
+      ]
+    },
+    {
+      "titulo": "Mecánica clásica",
+      "descripcion": "Movimiento, fuerzas y energía: la base sobre la que se construye toda la física.",
+      "temas": [
+        {
+          "t": "Cinemática: posición, velocidad y aceleración",
+          "a": [
+            "Cinemática",
+            "Aceleración"
+          ]
+        },
+        {
+          "t": "Leyes de Newton",
+          "a": [
+            "Leyes de Newton",
+            "Segunda ley de Newton",
+            "Primera ley de Newton"
+          ]
+        },
+        {
+          "t": "Trabajo y energía",
+          "a": [
+            "Trabajo mecánico",
+            "Teorema trabajo-energía",
+            "Energía cinética"
+          ],
+          "o": 361
+        },
+        {
+          "t": "Conservación de la energía",
+          "a": [
+            "Conservación de la energía",
+            "Energía mecánica"
+          ]
+        },
+        {
+          "t": "Momento lineal y choques",
+          "a": [
+            "Momento lineal",
+            "Cantidad de movimiento",
+            "Colisiones"
+          ]
+        },
+        {
+          "t": "Rotación, torque y momento angular",
+          "a": [
+            "Momento angular",
+            "Torque",
+            "Momento de inercia"
+          ]
+        },
+        {
+          "t": "Gravitación universal y órbitas",
+          "a": [
+            "Ley de gravitación universal",
+            "Gravitación universal",
+            "Leyes de Kepler"
+          ]
+        },
+        {
+          "t": "Oscilador armónico",
+          "a": [
+            "Oscilador armónico",
+            "Movimiento armónico simple"
+          ]
+        },
+        {
+          "t": "Principio de mínima acción (Lagrange)",
+          "a": [
+            "Principio de mínima acción",
+            "Mecánica lagrangiana",
+            "Lagrangiano"
+          ]
+        },
+        {
+          "t": "Simetrías y leyes de conservación (Noether)",
+          "a": [
+            "Teorema de Noether",
+            "Simetría y conservación"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Ondas y sonido",
+      "descripcion": "Cómo viaja la energía sin que viaje la materia: del sonido a la luz.",
+      "temas": [
+        {
+          "t": "Ondas: amplitud, frecuencia y longitud de onda",
+          "a": [
+            "Onda",
+            "Longitud de onda",
+            "Frecuencia"
+          ]
+        },
+        {
+          "t": "Superposición e interferencia",
+          "a": [
+            "Principio de superposición",
+            "Interferencia"
+          ]
+        },
+        {
+          "t": "Ondas estacionarias y resonancia",
+          "a": [
+            "Resonancia",
+            "Onda estacionaria",
+            "Ondas estacionarias"
+          ]
+        },
+        {
+          "t": "Efecto Doppler",
+          "a": [
+            "Efecto Doppler"
+          ]
+        },
+        {
+          "t": "Sonido y acústica",
+          "a": [
+            "Sonido",
+            "Acústica"
+          ]
+        },
+        {
+          "t": "Análisis de Fourier",
+          "a": [
+            "Serie de Fourier",
+            "Transformada de Fourier",
+            "Análisis de Fourier"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Fluidos",
+      "descripcion": "Líquidos y gases en reposo y en movimiento: presión, flotación y flujo.",
+      "temas": [
+        {
+          "t": "Presión y principio de Pascal",
+          "a": [
+            "Presión",
+            "Principio de Pascal"
+          ]
+        },
+        {
+          "t": "Flotación: principio de Arquímedes",
+          "a": [
+            "Principio de Arquímedes",
+            "Empuje",
+            "Flotación"
+          ]
+        },
+        {
+          "t": "Ecuación de continuidad",
+          "a": [
+            "Ecuación de continuidad"
+          ]
+        },
+        {
+          "t": "Principio de Bernoulli",
+          "a": [
+            "Principio de Bernoulli",
+            "Ecuación de Bernoulli"
+          ]
+        },
+        {
+          "t": "Viscosidad y número de Reynolds",
+          "a": [
+            "Viscosidad",
+            "Número de Reynolds"
+          ]
+        },
+        {
+          "t": "Turbulencia",
+          "a": [
+            "Turbulencia",
+            "Flujo turbulento"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Termodinámica y física estadística",
+      "descripcion": "Calor, energía y desorden: por qué el tiempo tiene una dirección.",
+      "temas": [
+        {
+          "t": "Temperatura y equilibrio térmico",
+          "a": [
+            "Temperatura",
+            "Ley cero de la termodinámica",
+            "Equilibrio térmico"
+          ]
+        },
+        {
+          "t": "Primera ley: energía, calor y trabajo",
+          "a": [
+            "Primera ley de la termodinámica",
+            "Calor"
+          ],
+          "o": 774
+        },
+        {
+          "t": "Entropía y segunda ley",
+          "a": [
+            "Segunda ley de la termodinámica",
+            "Entropía"
+          ]
+        },
+        {
+          "t": "Máquinas térmicas y ciclo de Carnot",
+          "a": [
+            "Ciclo de Carnot",
+            "Máquina térmica",
+            "Motor térmico"
+          ]
+        },
+        {
+          "t": "Teoría cinética de los gases",
+          "a": [
+            "Teoría cinética de los gases",
+            "Teoría cinética",
+            "Gas ideal"
+          ],
+          "o": 932
+        },
+        {
+          "t": "Distribución de Boltzmann",
+          "a": [
+            "Distribución de Boltzmann",
+            "Distribución de Maxwell-Boltzmann",
+            "Factor de Boltzmann"
+          ]
+        },
+        {
+          "t": "Entropía estadística: S = k ln W",
+          "a": [
+            "Entropía de Boltzmann",
+            "Microestado",
+            "Entropía estadística"
+          ],
+          "o": 912
+        },
+        {
+          "t": "Energía libre",
+          "a": [
+            "Energía libre de Gibbs",
+            "Energía libre de Helmholtz",
+            "Energía libre"
+          ]
+        },
+        {
+          "t": "Transiciones de fase",
+          "a": [
+            "Transición de fase",
+            "Transiciones de fase",
+            "Cambio de fase"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Electromagnetismo",
+      "descripcion": "Electricidad, magnetismo y luz: una sola fuerza que mueve toda la tecnología moderna.",
+      "temas": [
+        {
+          "t": "Carga eléctrica y ley de Coulomb",
+          "a": [
+            "Ley de Coulomb",
+            "Carga eléctrica"
+          ]
+        },
+        {
+          "t": "Campo y potencial eléctrico",
+          "a": [
+            "Campo eléctrico",
+            "Potencial eléctrico"
+          ]
+        },
+        {
+          "t": "Corriente, resistencia y ley de Ohm",
+          "a": [
+            "Ley de Ohm",
+            "Corriente eléctrica",
+            "Resistencia eléctrica"
+          ]
+        },
+        {
+          "t": "Circuitos eléctricos",
+          "a": [
+            "Leyes de Kirchhoff",
+            "Circuito eléctrico",
+            "Circuito RC"
+          ]
+        },
+        {
+          "t": "Campo magnético y fuerza de Lorentz",
+          "a": [
+            "Fuerza de Lorentz",
+            "Campo magnético"
+          ]
+        },
+        {
+          "t": "Inducción electromagnética (Faraday)",
+          "a": [
+            "Ley de Faraday",
+            "Inducción electromagnética",
+            "Ley de Lenz"
+          ]
+        },
+        {
+          "t": "Ecuaciones de Maxwell",
+          "a": [
+            "Ecuaciones de Maxwell"
+          ]
+        },
+        {
+          "t": "Ondas electromagnéticas y espectro",
+          "a": [
+            "Onda electromagnética",
+            "Espectro electromagnético",
+            "Ondas electromagnéticas"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Óptica y luz",
+      "descripcion": "Cómo se comporta la luz: reflejarse, desviarse, interferir y concentrarse en un láser.",
+      "temas": [
+        {
+          "t": "Reflexión y refracción (ley de Snell)",
+          "a": [
+            "Ley de Snell",
+            "Refracción",
+            "Reflexión"
+          ]
+        },
+        {
+          "t": "Lentes, espejos e instrumentos ópticos",
+          "a": [
+            "Lente",
+            "Lentes delgadas",
+            "Óptica geométrica",
+            "Espejo"
+          ]
+        },
+        {
+          "t": "Interferencia y difracción de la luz",
+          "a": [
+            "Difracción",
+            "Experimento de la doble rendija",
+            "Interferencia de la luz"
+          ]
+        },
+        {
+          "t": "Polarización",
+          "a": [
+            "Polarización",
+            "Polarización de la luz"
+          ]
+        },
+        {
+          "t": "Láser",
+          "a": [
+            "Láser",
+            "Emisión estimulada"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Relatividad",
+      "descripcion": "Espacio y tiempo no son absolutos: de E = mc² a los agujeros negros.",
+      "temas": [
+        {
+          "t": "Postulados de la relatividad especial",
+          "a": [
+            "Relatividad especial",
+            "Postulados de Einstein"
+          ]
+        },
+        {
+          "t": "Relatividad de la simultaneidad",
+          "a": [
+            "Relatividad de la simultaneidad"
+          ]
+        },
+        {
+          "t": "Dilatación del tiempo y contracción de longitudes",
+          "a": [
+            "Dilatación temporal",
+            "Dilatación del tiempo",
+            "Contracción de longitudes"
+          ]
+        },
+        {
+          "t": "Equivalencia masa-energía (E = mc²)",
+          "a": [
+            "Equivalencia masa-energía",
+            "E = mc²",
+            "E=mc2"
+          ]
+        },
+        {
+          "t": "Espacio-tiempo de Minkowski",
+          "a": [
+            "Espacio de Minkowski",
+            "Espacio-tiempo de Minkowski",
+            "Diagrama de Minkowski"
+          ]
+        },
+        {
+          "t": "Principio de equivalencia",
+          "a": [
+            "Principio de equivalencia"
+          ]
+        },
+        {
+          "t": "Curvatura del espacio-tiempo",
+          "a": [
+            "Relatividad general",
+            "Curvatura del espacio-tiempo",
+            "Ecuaciones de campo de Einstein"
+          ]
+        },
+        {
+          "t": "Agujeros negros",
+          "a": [
+            "Agujero negro",
+            "Agujeros negros"
+          ]
+        },
+        {
+          "t": "Ondas gravitacionales",
+          "a": [
+            "Onda gravitacional",
+            "Ondas gravitacionales"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Mecánica cuántica",
+      "descripcion": "Las reglas del mundo diminuto: probabilidades, superposición y entrelazamiento.",
+      "temas": [
+        {
+          "t": "Cuantización: Planck y el efecto fotoeléctrico",
+          "a": [
+            "Efecto fotoeléctrico",
+            "Cuantización de la energía",
+            "Constante de Planck"
+          ]
+        },
+        {
+          "t": "Dualidad onda-partícula",
+          "a": [
+            "Dualidad onda-partícula",
+            "Dualidad onda-corpúsculo"
+          ],
+          "d": "La luz y los electrones se comportan como ondas y como partículas según cómo los midas."
+        },
+        {
+          "t": "Función de onda y ecuación de Schrödinger",
+          "a": [
+            "Ecuación de Schrödinger",
+            "Función de onda"
+          ]
+        },
+        {
+          "t": "Principio de incertidumbre",
+          "a": [
+            "Principio de incertidumbre",
+            "Principio de incertidumbre de Heisenberg"
+          ]
+        },
+        {
+          "t": "Superposición y medición",
+          "a": [
+            "Superposición cuántica",
+            "Problema de la medición",
+            "Colapso de la función de onda"
+          ]
+        },
+        {
+          "t": "Efecto túnel",
+          "a": [
+            "Efecto túnel",
+            "Efecto túnel cuántico"
+          ]
+        },
+        {
+          "t": "Espín",
+          "a": [
+            "Espín",
+            "Spin"
+          ]
+        },
+        {
+          "t": "Átomo de hidrógeno y orbitales",
+          "a": [
+            "Átomo de hidrógeno",
+            "Orbital atómico"
+          ]
+        },
+        {
+          "t": "Principio de exclusión de Pauli",
+          "a": [
+            "Principio de exclusión de Pauli"
+          ]
+        },
+        {
+          "t": "Entrelazamiento cuántico",
+          "a": [
+            "Entrelazamiento cuántico",
+            "Entrelazamiento"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Materia: átomos y sólidos",
+      "descripcion": "De qué están hechas las cosas y por qué un metal conduce y un vidrio no.",
+      "temas": [
+        {
+          "t": "Estructura atómica y espectros",
+          "a": [
+            "Espectro atómico",
+            "Modelo atómico de Bohr",
+            "Estructura atómica"
+          ]
+        },
+        {
+          "t": "Enlaces y moléculas",
+          "a": [
+            "Enlace químico",
+            "Molécula",
+            "Enlace covalente"
+          ]
+        },
+        {
+          "t": "Sólidos cristalinos",
+          "a": [
+            "Red cristalina",
+            "Cristal",
+            "Sólido cristalino"
+          ]
+        },
+        {
+          "t": "Bandas de energía: conductores, aislantes y semiconductores",
+          "a": [
+            "Teoría de bandas",
+            "Banda prohibida",
+            "Estructura de bandas"
+          ],
+          "o": 2014
+        },
+        {
+          "t": "Semiconductores y el transistor",
+          "a": [
+            "Semiconductor",
+            "Transistor",
+            "Unión p-n"
+          ]
+        },
+        {
+          "t": "Superconductividad",
+          "a": [
+            "Superconductividad"
+          ]
+        },
+        {
+          "t": "Magnetismo en materiales",
+          "a": [
+            "Ferromagnetismo",
+            "Magnetismo"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Núcleo y partículas",
+      "descripcion": "Lo más pequeño que conocemos: núcleos, quarks y las fuerzas que los unen.",
+      "temas": [
+        {
+          "t": "El núcleo atómico",
+          "a": [
+            "Núcleo atómico"
+          ]
+        },
+        {
+          "t": "Radiactividad y vida media",
+          "a": [
+            "Radiactividad",
+            "Vida media",
+            "Desintegración radiactiva"
+          ]
+        },
+        {
+          "t": "Fisión nuclear",
+          "a": [
+            "Fisión nuclear"
+          ]
+        },
+        {
+          "t": "Fusión nuclear",
+          "a": [
+            "Fusión nuclear"
+          ]
+        },
+        {
+          "t": "Las cuatro fuerzas fundamentales",
+          "a": [],
+          "nuevo": true,
+          "d": "Gravedad, electromagnetismo, fuerza nuclear fuerte y débil: todo lo que pasa en el universo es alguna de estas cuatro."
+        },
+        {
+          "t": "Modelo estándar: quarks y leptones",
+          "a": [
+            "Modelo estándar",
+            "Quark",
+            "Leptón"
+          ]
+        },
+        {
+          "t": "Bosón de Higgs",
+          "a": [
+            "Bosón de Higgs",
+            "Mecanismo de Higgs"
+          ]
+        },
+        {
+          "t": "Antimateria",
+          "a": [
+            "Antimateria",
+            "Antipartícula"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Astrofísica y cosmología",
+      "descripcion": "Estrellas, galaxias y la historia completa del universo.",
+      "temas": [
+        {
+          "t": "Vida y muerte de las estrellas",
+          "a": [
+            "Evolución estelar",
+            "Nucleosíntesis estelar"
+          ],
+          "o": 2728
+        },
+        {
+          "t": "Enanas blancas, estrellas de neutrones y supernovas",
+          "a": [
+            "Estrella de neutrones",
+            "Supernova",
+            "Enana blanca"
+          ]
+        },
+        {
+          "t": "Big Bang y expansión del universo",
+          "a": [
+            "Big Bang",
+            "Ley de Hubble",
+            "Expansión del universo"
+          ]
+        },
+        {
+          "t": "Radiación cósmica de fondo",
+          "a": [
+            "Fondo cósmico de microondas",
+            "Radiación de fondo de microondas"
+          ]
+        },
+        {
+          "t": "Materia oscura",
+          "a": [
+            "Materia oscura"
+          ]
+        },
+        {
+          "t": "Energía oscura",
+          "a": [
+            "Energía oscura"
+          ]
+        },
+        {
+          "t": "Exoplanetas",
+          "a": [
+            "Exoplaneta",
+            "Exoplanetas"
+          ],
+          "o": 3495
+        }
+      ]
+    },
+    {
+      "titulo": "Complejidad y fronteras",
+      "descripcion": "Lo que conecta la física con todo lo demás y lo que todavía no sabemos.",
+      "temas": [
+        {
+          "t": "Caos y sensibilidad a las condiciones iniciales",
+          "a": [
+            "Teoría del caos",
+            "Caos determinista",
+            "Efecto mariposa"
+          ]
+        },
+        {
+          "t": "Sistemas complejos y emergencia",
+          "a": [
+            "Emergencia",
+            "Sistema complejo",
+            "Sistemas complejos"
+          ]
+        },
+        {
+          "t": "Información y computación cuántica",
+          "a": [
+            "Computación cuántica",
+            "Qubit",
+            "Quantum computing"
+          ],
+          "o": 3280
+        },
+        {
+          "t": "La flecha del tiempo",
+          "a": [
+            "Flecha del tiempo"
+          ]
+        },
+        {
+          "t": "Gravedad cuántica: la gran pregunta abierta",
+          "a": [
+            "Gravedad cuántica",
+            "Quantum gravity"
+          ]
+        }
+      ]
+    }
+  ]
+}

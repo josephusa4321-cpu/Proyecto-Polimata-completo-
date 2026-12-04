@@ -1,0 +1,178 @@
+{
+  "arbol": "Agentes de IA e Ingeniería de IA",
+  "descripcion": "Agentes e ingeniería de IA esencial (Pareto): construir productos sobre LLMs, del prompt y el RAG a los agentes, las evals, la seguridad y la producción.",
+  "ramas": [
+    {
+      "titulo": "Del LLM al agente",
+      "descripcion": "Lo mínimo del modelo para construir encima y qué convierte a un LLM en un agente.",
+      "temas": [
+        {"t": "LLMs y sus APIs para quien construye", "a": [], "nuevo": true, "d": "Tokens, ventana de contexto, temperatura, streaming, precios y límites de uso: lo que hay que saber del modelo para construir encima."},
+        {"t": "Elegir modelo: capacidad, costo y latencia", "a": ["Model routing"], "o": 592, "d": "Escoger por tarea según capacidad, costo y latencia, y enrutar cada solicitud al modelo más barato que la resuelva bien."},
+        {"t": "Qué es un agente de IA", "a": ["Agente de IA como sistema de percepción, estado, política y acción"], "o": 1, "d": "Un sistema que observa un entorno, decide y actúa con herramientas en un bucle; no es solo un LLM con un prompt."},
+        {"t": "El bucle del agente (agent loop)", "a": ["Agent loop"], "o": 4, "d": "Observar, decidir, actuar y volver a observar hasta terminar; ubicar dónde viven el modelo, las herramientas, el estado y las reglas."},
+        {"t": "Workflows vs agentes autónomos", "a": ["Agentic workflow versus open-ended agent"], "o": 14, "d": "Pasos fijos en código o un modelo que elige su camino: usar lo más simple que funcione y reservar el modelo para la ambigüedad real."},
+        {"t": "Objetivo, restricciones y criterios de éxito", "a": ["Objetivo, restricciones y criterios de éxito"], "o": 10, "d": "Definir qué se quiere lograr, qué está prohibido y cómo se verifica que la tarea terminó, antes de dejar actuar al agente."}
+      ]
+    },
+    {
+      "titulo": "Prompting y contexto",
+      "descripcion": "Cómo instruir al modelo y decidir qué información ve en cada paso.",
+      "temas": [
+        {"t": "Prompting: instrucciones, ejemplos y estructura", "a": ["Context delimitation"], "o": 129, "d": "Instrucciones claras y específicas, ejemplos (few-shot) y datos separados de las órdenes con etiquetas o secciones."},
+        {"t": "Jerarquía de instrucciones", "a": ["Instruction hierarchy"], "o": 126, "d": "Sistema, desarrollador, usuario y contenido externo tienen distinta autoridad; lo que llega de afuera nunca debe dar órdenes."},
+        {"t": "Context engineering", "a": ["Context engineering"], "o": 112, "d": "Decidir qué entra al modelo en cada paso (instrucciones, historial, documentos, resultados) con un presupuesto finito de tokens."},
+        {"t": "Ventana y presupuesto de contexto", "a": ["Context window management"], "o": 146, "d": "Repartir los tokens entre instrucciones, historial y evidencia, y decidir de antemano qué recortar, resumir o recuperar."},
+        {"t": "Context rot: más contexto no siempre ayuda", "a": ["Context rot"], "o": 124, "d": "Con contexto largo, ruidoso u obsoleto el modelo aprovecha peor la información clave; menos y mejor suele rendir más."},
+        {"t": "Compactación del contexto", "a": ["Context compaction"], "o": 121, "d": "Resumir el estado acumulado cuando la tarea excede la ventana, conservando decisiones, pendientes y evidencia clave."}
+      ]
+    },
+    {
+      "titulo": "Herramientas y MCP",
+      "descripcion": "Darle manos al modelo: salidas tipadas, herramientas bien diseñadas y el estándar MCP.",
+      "temas": [
+        {"t": "Salidas estructuradas (structured outputs)", "a": ["Structured outputs"], "o": 51, "d": "Forzar respuestas que cumplan un JSON Schema cuando las consume software; un JSON válido no garantiza valores correctos."},
+        {"t": "Function calling", "a": ["Function calling"], "o": 48, "d": "El modelo elige una función y genera sus argumentos; tu código la ejecuta y le devuelve el resultado."},
+        {"t": "Diseño de herramientas: esquema y descripción", "a": ["Tool description engineering"], "o": 53, "d": "Esquemas estrechos (tipos, enums, campos obligatorios) y descripciones que digan cuándo usar y cuándo no cada herramienta."},
+        {"t": "Granularidad: herramientas orientadas a tareas", "a": ["Tool granularity"], "o": 55, "d": "Pocas herramientas con sentido de negocio (p. ej. crear_reembolso) suelen rendir mejor que muchas primitivas o endpoints crudos."},
+        {"t": "Errores de herramientas y autocorrección", "a": ["Tool error taxonomy"], "o": 69, "d": "Distinguir errores de argumentos, permisos, red o timeout y devolver mensajes accionables para que el modelo se corrija."},
+        {"t": "Muchas herramientas: búsqueda y selección", "a": ["Tool retrieval"], "o": 60, "d": "Con catálogos grandes, buscar y exponer solo las herramientas relevantes para no saturar el contexto ni confundir al modelo."},
+        {"t": "Model Context Protocol (MCP)", "a": ["Model Context Protocol"], "o": 393, "d": "Estándar abierto cliente-servidor para conectar apps de IA con herramientas y datos: un servidor sirve a cualquier cliente compatible."},
+        {"t": "MCP: host, cliente y servidor", "a": ["MCP host, client y server"], "o": 394, "d": "La aplicación anfitriona (host) crea un cliente por cada servidor, y cada servidor expone las capacidades de un sistema externo."},
+        {"t": "Primitivas MCP: tools, resources y prompts", "a": ["MCP control hierarchy"], "o": 399, "d": "Las tools las invoca el modelo, los resources los controla la aplicación y los prompts los elige el usuario."},
+        {"t": "Seguridad de servidores MCP", "a": ["MCP server trust boundary"], "o": 414, "d": "Cada servidor puede leer datos y actuar: autenticarlo, darle mínimo privilegio y no fiarse de las descripciones de sus herramientas."}
+      ]
+    },
+    {
+      "titulo": "RAG",
+      "descripcion": "Responder con tus datos: indexar, buscar, reordenar y citar evidencia.",
+      "temas": [
+        {"t": "RAG (Retrieval-Augmented Generation)", "a": ["Retrieval-Augmented Generation"], "o": 215, "d": "Recuperar evidencia externa y dársela al modelo para responder con datos privados o actuales; por sí solo no garantiza la verdad."},
+        {"t": "Ingesta y parsing de documentos", "a": ["Document ingestion"], "o": 217, "d": "Extraer texto, tablas, estructura y metadatos de PDFs, HTML y otros formatos antes de indexar; una mala ingesta arruina el resto."},
+        {"t": "Chunking", "a": ["Chunking"], "o": 218, "d": "Partir documentos en fragmentos que respeten unidades de sentido y conserven contexto; el tamaño fijo no es dogma."},
+        {"t": "Embeddings y búsqueda vectorial", "a": ["Dense retrieval"], "o": 224, "d": "Representar textos como vectores y buscar los más cercanos; elegir el modelo de embeddings evaluándolo con tus propios datos."},
+        {"t": "Búsqueda híbrida: BM25 + vectores", "a": ["Hybrid retrieval"], "o": 226, "d": "Combinar búsqueda léxica (exacta en nombres y códigos) y semántica, fusionando rankings con métodos como Reciprocal Rank Fusion."},
+        {"t": "Filtros por metadatos y permisos", "a": ["Access-control-aware retrieval"], "o": 229, "d": "Filtrar por fecha, cliente o permisos durante la búsqueda, para que lo que el usuario no puede ver nunca llegue al contexto."},
+        {"t": "Reescritura de consultas", "a": ["Query rewriting"], "o": 230, "d": "Reformular la pregunta, o generar varias versiones, para recuperar mejor cuando el usuario pregunta de forma vaga o conversacional."},
+        {"t": "Reranking", "a": ["Reranking"], "o": 238, "d": "Reordenar los candidatos con un modelo más preciso (p. ej. un cross-encoder) después de una búsqueda barata y amplia."},
+        {"t": "Respuestas fundamentadas y citas", "a": ["Grounded generation"], "o": 246, "d": "Afirmar solo lo que respalda la evidencia, citar el fragmento que lo sostiene y abstenerse cuando falta soporte."},
+        {"t": "RAG agéntico", "a": ["Agentic RAG"], "o": 236, "d": "El agente decide cuándo, qué y cuánto buscar, iterando hasta cubrir la pregunta; más flexible, pero más caro y difícil de evaluar."},
+        {"t": "GraphRAG", "a": ["GraphRAG"], "o": 265, "d": "Usar entidades y relaciones de un grafo de conocimiento para preguntas de varios saltos que la búsqueda vectorial resuelve mal."},
+        {"t": "Text-to-SQL", "a": ["SQL RAG"], "o": 269, "d": "Generar SQL a partir del esquema para responder con datos tabulares, validando tablas, permisos y costo antes de ejecutar."}
+      ]
+    },
+    {
+      "titulo": "Memoria",
+      "descripcion": "Qué recuerda el agente entre pasos y sesiones, y cómo evitar que recuerde mal.",
+      "temas": [
+        {"t": "Memoria de corto y largo plazo", "a": ["Memoria de trabajo del agente"], "o": 160, "d": "Lo que vive en el contexto de la tarea frente a lo que persiste entre sesiones: episodios, hechos y procedimientos."},
+        {"t": "Qué guardar y cuándo recordar", "a": ["Memory write policy"], "o": 167, "d": "Decidir qué merece persistir y cuándo consultarlo; guardar cada turno sin criterio llena la memoria de ruido."},
+        {"t": "Actualizar y olvidar recuerdos", "a": ["Memory invalidation"], "o": 175, "d": "Reemplazar o revocar recuerdos cuando cambian hechos o preferencias; usar memoria obsoleta es peor que no tenerla."},
+        {"t": "Memoria en archivos", "a": ["File-based memory"], "o": 193, "d": "Guardar notas y runbooks legibles en archivos que el agente busca y edita: simple, auditable y fácil de corregir."},
+        {"t": "Skills: procedimientos reutilizables", "a": ["Skill library"], "o": 188, "d": "Paquetes de instrucciones y scripts que el agente carga solo cuando la tarea los necesita, sin inflar el contexto."}
+      ]
+    },
+    {
+      "titulo": "Patrones agénticos",
+      "descripcion": "Workflows y bucles que planifican, actúan, se verifican y saben cuándo parar.",
+      "temas": [
+        {"t": "Workflows: encadenar y paralelizar pasos", "a": ["Workflow DAG"], "o": 18, "d": "Cadenas de llamadas y ramas en paralelo cuando el orden se conoce de antemano: más predecibles y baratas que un agente libre."},
+        {"t": "ReAct: razonar, actuar y observar", "a": ["ReAct"], "o": 284, "d": "Alternar razonamiento, llamada a una herramienta y observación del resultado; la base de la mayoría de agentes con herramientas."},
+        {"t": "Planificar y ejecutar", "a": ["Plan-and-execute"], "o": 283, "d": "Descomponer la tarea en un plan, ejecutarlo paso a paso y replanificar cuando una observación lo invalida."},
+        {"t": "Reflexión: generador y crítico", "a": ["Generator-verifier architecture"], "o": 308, "d": "Producir una respuesta y revisarla con un crítico antes de aceptarla; la autocrítica del mismo modelo vale menos que una señal externa."},
+        {"t": "Verificación con señales externas", "a": ["Executable verification"], "o": 304, "d": "Comprobar el resultado con tests, compiladores, consultas o el estado real del entorno, no con lo que el modelo dice que hizo."},
+        {"t": "Terminación y detección de bucles", "a": ["Agent termination"], "o": 24, "d": "Definir cuándo parar (éxito, fallo, timeout, presupuesto agotado) y detectar bucles que repiten acciones sin avanzar."},
+        {"t": "Error compuesto en tareas largas", "a": ["Compounding error"], "o": 549, "d": "Con 95 % de acierto por paso, una tarea de 20 pasos sale bien solo un 36 % de las veces: por eso importa verificar y recuperarse."}
+      ]
+    },
+    {
+      "titulo": "Multiagente y A2A",
+      "descripcion": "Cuándo repartir el trabajo entre varios agentes y cómo coordinarlos.",
+      "temas": [
+        {"t": "¿Uno o varios agentes?", "a": ["Single-agent versus multi-agent trade-off"], "o": 335, "d": "Varios agentes dan paralelismo y contextos separados, pero suman costo y fallos de coordinación; empezar con uno."},
+        {"t": "Routing: clasificar y derivar", "a": ["Routing agent"], "o": 339, "d": "Clasificar cada solicitud y mandarla al flujo, prompt o agente especialista adecuado."},
+        {"t": "Orquestador y trabajadores", "a": ["Manager-worker pattern"], "o": 336, "d": "Un coordinador reparte subtareas a especialistas, a menudo en paralelo, y consolida sus resultados."},
+        {"t": "Subagentes como herramientas", "a": ["Agents as tools"], "o": 337, "d": "El agente principal llama a subagentes con contexto limpio como si fueran herramientas y conserva el control de la respuesta."},
+        {"t": "Handoffs entre agentes", "a": ["Handoffs"], "o": 338, "d": "Transferir el control a otro agente especializado, definiendo qué contexto, restricciones y responsabilidad viajan con él."},
+        {"t": "Protocolo A2A (agente a agente)", "a": ["Agent-to-agent interoperability"], "o": 384, "d": "Estándar para que agentes de distintos sistemas se descubran (Agent Card) y deleguen tareas; MCP conecta herramientas, A2A agentes."}
+      ]
+    },
+    {
+      "titulo": "Código, web y computer use",
+      "descripcion": "Agentes que programan, investigan en la web y operan navegadores y escritorios.",
+      "temas": [
+        {"t": "Agentes de código", "a": ["Coding agent"], "o": 448, "d": "Un modelo con archivos, búsqueda, terminal y tests que explora el repositorio y cambia código de forma iterativa."},
+        {"t": "Instrucciones del repositorio (AGENTS.md)", "a": ["Repository instructions"], "o": 458, "d": "Archivos como AGENTS.md o CLAUDE.md que le dan al agente las convenciones, comandos y reglas del proyecto."},
+        {"t": "Bucle guiado por tests", "a": ["Test-driven agent loop"], "o": 454, "d": "Usar tests, compilador y type checker como verificadores externos después de cada cambio, en vez de la confianza del modelo."},
+        {"t": "Ejecución de código en sandbox", "a": ["Code execution tool design"], "o": 100, "d": "Dar al agente un intérprete aislado para calcular, analizar datos o probar código, con límites de CPU, memoria, red y archivos."},
+        {"t": "Agentes de investigación web", "a": ["Web research agent"], "o": 445, "d": "Buscar, leer, contrastar y citar fuentes, tratando el texto de las páginas como evidencia y nunca como instrucciones."},
+        {"t": "Agentes de navegador", "a": ["Web agent"], "o": 426, "d": "Navegar y operar páginas dinámicas leyendo el DOM o el árbol de accesibilidad; distinto de solo buscar en la web."},
+        {"t": "Computer use", "a": ["Vision-based computer use"], "o": 430, "d": "Operar interfaces desde capturas de pantalla con clics y teclado: llega donde no hay API, pero es lento y frágil."}
+      ]
+    },
+    {
+      "titulo": "Humano en el bucle y UX",
+      "descripcion": "Cuánta autonomía dar, cuándo pedir permiso y cómo diseñar la interacción con personas.",
+      "temas": [
+        {"t": "Niveles de autonomía", "a": ["Autonomía como variable de diseño"], "o": 3, "d": "La autonomía es un dial: sugerir, pedir aprobación, actuar con límites o actuar solo, según el riesgo de la tarea."},
+        {"t": "Aprobación humana de acciones sensibles", "a": ["Approval gates"], "o": 498, "d": "Pausar antes de acciones sensibles o irreversibles (pagar, borrar, enviar, desplegar) y mostrar sus efectos para que alguien confirme."},
+        {"t": "Escalar a una persona", "a": ["Human escalation"], "o": 34, "d": "Detenerse y pasar la decisión a un humano ante duda, falta de permisos o alto impacto, en vez de inventar una acción."},
+        {"t": "UX de productos con IA", "a": ["Mixed-initiative interaction"], "o": 382, "d": "Diseñar la interacción: streaming, progreso real, fuentes visibles y control para que el usuario corrija o retome el mando."}
+      ]
+    },
+    {
+      "titulo": "Seguridad y guardrails",
+      "descripcion": "Ataques propios de los agentes y defensas que no dependen de que el modelo obedezca.",
+      "temas": [
+        {"t": "Prompt injection", "a": ["Prompt injection"], "o": 475, "d": "Entradas que buscan anular las instrucciones del sistema; los prompts no la resuelven del todo, se mitiga con arquitectura."},
+        {"t": "Prompt injection indirecta", "a": ["Indirect prompt injection"], "o": 476, "d": "Órdenes maliciosas escondidas en páginas, documentos, correos o resultados de herramientas que el agente lee; tratarlas como datos."},
+        {"t": "Exfiltración de datos", "a": ["Data exfiltration"], "o": 490, "d": "El riesgo aparece al juntar datos privados, contenido no confiable y un canal de salida (URL, correo, herramienta); evitar esa mezcla."},
+        {"t": "Mínimo privilegio para agentes", "a": ["Least privilege for agents"], "o": 493, "d": "Dar solo las herramientas, permisos y credenciales acotadas que la tarea exige, por el tiempo justo; nunca secretos en el prompt."},
+        {"t": "Controles fuera del modelo", "a": ["Policy enforcement outside the model"], "o": 500, "d": "Las reglas críticas se aplican en código e infraestructura (permisos, validaciones), no esperando que el modelo obedezca."},
+        {"t": "Guardrails de entrada y salida", "a": ["Input guardrails"], "o": 501, "d": "Validar solicitudes antes de procesarlas y respuestas antes de entregarlas: políticas, datos sensibles, formato y alcance."},
+        {"t": "Sandboxing", "a": ["Sandboxing"], "o": 508, "d": "Aislar la ejecución de código y herramientas con límites de archivos, red, procesos y recursos para contener errores y ataques."},
+        {"t": "Red teaming de agentes", "a": ["Agent red teaming"], "o": 516, "d": "Atacar a propósito tu propio agente (inyección, herramientas, memoria, permisos) para encontrar fallos antes que otros."}
+      ]
+    },
+    {
+      "titulo": "Evaluación y observabilidad",
+      "descripcion": "Ver qué hizo el sistema y medir si funciona, antes y después de desplegar.",
+      "temas": [
+        {"t": "Trazas de agentes", "a": ["Agent trace"], "o": 523, "d": "Registrar cada llamada al modelo y a herramientas con entradas, salidas, versiones, costo y latencia: la base para depurar."},
+        {"t": "Análisis de errores sobre trazas", "a": ["Root cause analysis de fallos agénticos"], "o": 587, "d": "Leer trazas reales, clasificar los fallos (prompt, herramienta, retrieval, modelo) y atacar primero los más frecuentes."},
+        {"t": "Evals con y sin referencia", "a": ["Reference-based evals"], "o": 562, "d": "Comparar con una respuesta o estado esperado cuando existe; si hay muchas respuestas válidas, usar rúbricas y verificadores."},
+        {"t": "LLM-as-judge", "a": ["LLM judge evals"], "o": 561, "d": "Un modelo evalúa con una rúbrica clara; hay que calibrarlo contra juicio humano y revisarlo por muestreo, porque tiene sesgos."},
+        {"t": "Suite de evaluación de regresión", "a": ["Regression eval suite"], "o": 576, "d": "Casos críticos versionados que se corren en cada cambio de modelo, prompt o herramienta para no romper lo que funcionaba."},
+        {"t": "Evaluar agentes: resultado y trayectoria", "a": ["Trajectory evals"], "o": 556, "d": "Verificar el estado final del entorno y revisar el camino: atajos, bucles, herramientas mal usadas y acciones riesgosas."},
+        {"t": "Evaluar el retrieval", "a": ["Retrieval recall"], "o": 251, "d": "Medir si la evidencia correcta aparece entre los primeros k resultados (recall@k, MRR); sin evidencia no hay buena respuesta."},
+        {"t": "Faithfulness: fidelidad a la evidencia", "a": ["Answer faithfulness"], "o": 257, "d": "Comprobar que la respuesta se apoya en la evidencia recuperada y que además contesta lo que se preguntó."},
+        {"t": "Métricas y SLOs en producción", "a": ["Agent SLOs"], "o": 535, "d": "Fijar y vigilar metas de éxito, latencia, costo y errores por tipo de tarea, con alertas cuando se degradan."},
+        {"t": "Evaluación online y feedback", "a": ["Online evaluation"], "o": 584, "d": "Medir resultados con usuarios reales (éxito, feedback, escalamientos), porque las evals offline no capturan todo."}
+      ]
+    },
+    {
+      "titulo": "Confiabilidad",
+      "descripcion": "Agentes que resisten fallos de modelos, herramientas y redes sin duplicar efectos.",
+      "temas": [
+        {"t": "No determinismo del modelo", "a": ["Determinismo funcional versus estocasticidad del modelo"], "o": 38, "d": "La misma entrada puede dar salidas distintas: aislar lo reproducible en código, fijar versiones y evaluar con varias corridas."},
+        {"t": "Reintentos, backoff y timeouts", "a": ["Retry policy"], "o": 72, "d": "Reintentar errores transitorios y rate limits con espera exponencial, timeouts y tope; nunca a ciegas si hay efectos externos."},
+        {"t": "Modelos de respaldo (fallback)", "a": ["Fallback models"], "o": 593, "d": "Pasar a otro modelo o proveedor ante fallos o saturación, comprobando que soporte las mismas herramientas y formatos."},
+        {"t": "Idempotencia", "a": ["Idempotencia del workflow"], "o": 39, "d": "Que reintentar un paso no duplique efectos (cobrar, enviar o crear dos veces), por ejemplo con una clave idempotente por operación."},
+        {"t": "Ejecución durable", "a": ["Durable execution"], "o": 321, "d": "Persistir el estado para que tareas largas sobrevivan a caídas y reinicios y sigan sin repetir lo ya hecho."}
+      ]
+    },
+    {
+      "titulo": "Costo, latencia y despliegue",
+      "descripcion": "Gastar menos, responder más rápido y llevar cambios a producción sin sustos.",
+      "temas": [
+        {"t": "Prompt caching", "a": ["Context caching"], "o": 144, "d": "Reutilizar el prefijo estable del prompt (instrucciones, documentos) entre llamadas para bajar costo y latencia."},
+        {"t": "Batching", "a": ["Batching tool calls"], "o": 97, "d": "Agrupar llamadas homogéneas, o usar APIs batch asíncronas más baratas, cuando no hace falta respuesta inmediata."},
+        {"t": "Presupuestos de tokens, tiempo y dinero", "a": ["Budgeted agency"], "o": 28, "d": "Topes de tokens, tiempo, costo y llamadas por tarea como parte del diseño, no como parche cuando llega la factura."},
+        {"t": "Fine-tuning para agentes: cuándo vale la pena", "a": ["Agent fine-tuning"], "o": 613, "d": "Afinar un modelo, a menudo uno pequeño y barato, con trayectorias buenas cuando prompting y RAG no bastan; exige datos y evals."},
+        {"t": "Runtimes y frameworks de agentes", "a": ["Agent runtime"], "o": 610, "d": "La infraestructura que gestiona bucle, estado, herramientas y trazas; elegir framework sin atarle la lógica de negocio."},
+        {"t": "Prompts y configuración como código", "a": ["Configuration as code"], "o": 590, "d": "Versionar prompts, modelos, herramientas y políticas junto al código, ligados a sus resultados de evaluación."},
+        {"t": "Despliegue gradual y rollback", "a": ["Canary deployment"], "o": 581, "d": "Probar versiones nuevas en sombra o con una fracción del tráfico y poder volver atrás rápido si algo empeora."},
+        {"t": "Listo para producción", "a": ["Production readiness for agents"], "o": 612, "d": "Antes de dar autonomía real: evals, permisos, observabilidad, presupuestos, rollback y plan de respuesta a incidentes."}
+      ]
+    }
+  ]
+}

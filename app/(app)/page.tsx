@@ -1,13 +1,9 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/supabase/server";
 import { fechaCorta, hoy, pesos, rangoMes } from "@/lib/fechas";
-import { cargarEstudio } from "@/lib/estudio";
-import { promptRepaso } from "@/lib/prompt";
 import { Anillo } from "@/components/ui";
 import { FormMovimiento } from "@/components/formularios";
-import { LeccionCard } from "@/components/LeccionCard";
-import { CopiarPrompt } from "@/components/CopiarPrompt";
-import { alternarHabito, marcarRepaso } from "@/app/acciones";
+import { alternarHabito } from "@/app/acciones";
 
 function saludo() {
   const h = Number(new Intl.DateTimeFormat("es-CO", { hour: "numeric", hour12: false, timeZone: "America/Bogota" }).format(new Date()));
@@ -19,21 +15,19 @@ export default async function Hoy() {
   const dia = hoy();
   const { desde, hasta } = rangoMes(dia.slice(0, 7));
 
-  const [estudio, habitos, hechos, movs] = await Promise.all([
-    cargarEstudio(supabase),
+  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs] = await Promise.all([
+    supabase.from("nodos").select("id, titulo, arbol_id").eq("estado", "aprendiendo").eq("archivado", false).in("tipo", ["tema", "reto"]).order("actualizado", { ascending: false }).limit(6),
+    supabase.from("nodos").select("id, titulo, icono").eq("tipo", "arbol"),
+    supabase.from("avance_arboles").select("hechos, aprendiendo"),
     supabase.from("habitos").select("id, nombre, categoria").eq("activo", true).order("orden"),
     supabase.from("registros_habito").select("habito_id").eq("fecha", dia),
     supabase.from("movimientos").select("tipo, monto").gte("fecha", desde).lt("fecha", hasta),
   ]);
 
-  const deHoy = estudio.lecciones
-    .filter((l) => l.estado === "pendiente" && l.fecha_programada && l.fecha_programada <= dia)
-    .sort((a, b) => a.fecha_programada!.localeCompare(b.fecha_programada!) || a.numero - b.numero)
-    .slice(0, 2);
-  const siguiente = estudio.lecciones
-    .filter((l) => l.estado === "pendiente" && l.fecha_programada && l.fecha_programada > dia)
-    .sort((a, b) => a.fecha_programada!.localeCompare(b.fecha_programada!) || a.numero - b.numero)[0];
-  const repasos = estudio.lecciones.filter((l) => l.proximo && l.proximo <= dia);
+  const aprendiendo = aprendiendoQ.data ?? [];
+  const arboles = new Map((arbolesQ.data ?? []).map((x) => [x.id, x]));
+  const dominados = (avanceQ.data ?? []).reduce((t, x) => t + x.hechos, 0);
+  const enCurso = (avanceQ.data ?? []).reduce((t, x) => t + x.aprendiendo, 0);
 
   const listaHabitos = habitos.data ?? [];
   const hechosHoy = new Set((hechos.data ?? []).map((r) => r.habito_id));
@@ -58,8 +52,8 @@ export default async function Hoy() {
           </div>
           <div className="p-3.5">
             <p className="text-[10px] uppercase tracking-[0.14em] text-tenue">Estudio</p>
-            <p className="cifra text-lg text-texto">{deHoy.length} <span className="text-xs text-tenue">lección{deHoy.length === 1 ? "" : "es"}</span></p>
-            <p className="text-[11px] text-tenue">{repasos.length ? `${repasos.length} repasos` : "sin repasos"}</p>
+            <p className="cifra text-lg text-texto">{enCurso} <span className="text-xs text-tenue">aprendiendo</span></p>
+            <p className="text-[11px] text-tenue">{dominados} dominados</p>
           </div>
           <Link href="/finanzas" className="p-3.5">
             <p className="text-[10px] uppercase tracking-[0.14em] text-tenue">Balance mes</p>
@@ -71,37 +65,32 @@ export default async function Hoy() {
 
       {/* 1. Estudio */}
       <section className="space-y-4">
-        <h2 className="display text-2xl text-texto">La lección de hoy</h2>
-        {deHoy.length === 0 ? (
+        <div className="flex items-end justify-between">
+          <h2 className="display text-2xl text-texto">Lo que estás aprendiendo</h2>
+          <Link href="/estudio" className="text-xs text-tenue hover:text-oro">🌌 Mi universo →</Link>
+        </div>
+        {aprendiendo.length === 0 ? (
           <div className="tarjeta text-sm text-suave">
-            Hoy no tienes lección nueva. Respira.{" "}
-            {siguiente && <>La próxima es <b className="text-texto">{siguiente.titulo}</b> el {fechaCorta(siguiente.fecha_programada!)}. </>}
-            <Link href="/estudio" className="text-oro underline-offset-4 hover:underline">Ver el mapa →</Link>
+            Todavía no tienes temas en curso. Abre <Link href="/estudio" className="font-semibold text-oro underline-offset-4 hover:underline">tu universo</Link>, elige un tema y toca «Aprendiendo» (o copia su prompt).
           </div>
         ) : (
-          deHoy.map((l) => <LeccionCard key={l.id} l={l} />)
-        )}
-
-        {repasos.length > 0 && (
-          <div className="tarjeta space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="display text-xl text-texto">Repasos pendientes</h3>
-              <span className="cifra rounded-full bg-oro/15 px-2.5 py-0.5 text-xs text-oro">{repasos.length}</span>
-            </div>
-            <CopiarPrompt texto={promptRepaso(repasos.map((r) => ({ titulo: r.titulo, materia: r.materia.nombre })))} etiqueta="Copiar prompt de repaso" />
-            <ul className="divide-y divide-linea text-sm">
-              {repasos.map((r) => (
-                <li key={r.id} className="flex items-center gap-2 py-2.5">
-                  <span className="flex-1 text-texto">{r.materia.icono} {r.titulo}</span>
-                  <form action={marcarRepaso} className="flex gap-1.5">
-                    <input type="hidden" name="id" value={r.id} />
-                    <button name="resultado" value="bien" className="rounded-full bg-menta/15 px-3 py-1.5 text-xs font-semibold text-menta">Lo sé</button>
-                    <button name="resultado" value="mal" className="rounded-full bg-coral/15 px-3 py-1.5 text-xs font-semibold text-coral">Fallé</button>
-                  </form>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {aprendiendo.map((t) => {
+              const a = t.arbol_id ? arboles.get(t.arbol_id) : null;
+              return (
+                <li key={t.id}>
+                  <Link href={`/estudio/arbol/${t.arbol_id}?n=${t.id}`} className="tarjeta group flex items-center gap-3 p-4 transition hover:-translate-y-0.5">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ffc8a8] text-lg">{a?.icono ?? "🌱"}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[11px] text-tenue">{a?.titulo}</span>
+                      <span className="line-clamp-2 text-sm font-semibold leading-snug text-texto">{t.titulo}</span>
+                    </span>
+                    <span className="text-xs font-semibold text-oro group-hover:translate-x-0.5">Seguir →</span>
+                  </Link>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         )}
       </section>
 

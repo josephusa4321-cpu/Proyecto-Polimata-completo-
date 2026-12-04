@@ -1,0 +1,597 @@
+{
+  "arbol": "Química",
+  "descripcion": "Química esencial (Pareto): de qué está hecho todo y cómo se transforma.",
+  "ramas": [
+    {
+      "titulo": "Materia y medición",
+      "descripcion": "Qué es la materia, cómo se clasifica y cómo se cuenta a escala química.",
+      "temas": [
+        {
+          "t": "Sustancias puras y mezclas",
+          "a": [
+            "Sustancia pura",
+            "Mezcla",
+            "Mezclas homogéneas y heterogéneas"
+          ]
+        },
+        {
+          "t": "Estados de la materia",
+          "a": [
+            "Estados de agregación",
+            "Estados de la materia"
+          ],
+          "o": 17
+        },
+        {
+          "t": "Propiedades físicas y químicas",
+          "a": [
+            "Propiedades físicas",
+            "Propiedades químicas",
+            "Cambio químico"
+          ]
+        },
+        {
+          "t": "El mol y el número de Avogadro",
+          "a": [
+            "Mol",
+            "Número de Avogadro",
+            "Constante de Avogadro"
+          ]
+        },
+        {
+          "t": "Masa molar",
+          "a": [
+            "Masa molar",
+            "Masa molecular"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "El átomo",
+      "descripcion": "La pieza básica: núcleo, electrones y cómo se ordenan.",
+      "temas": [
+        {
+          "t": "Modelos atómicos: de Dalton a Bohr",
+          "a": [
+            "Modelo atómico",
+            "Modelo atómico de Bohr",
+            "Modelo de Dalton"
+          ],
+          "o": 50
+        },
+        {
+          "t": "Protones, neutrones y electrones",
+          "a": [
+            "Partículas subatómicas",
+            "Electrón",
+            "Protón"
+          ]
+        },
+        {
+          "t": "Número atómico, masa atómica e isótopos",
+          "a": [
+            "Isótopo",
+            "Número atómico",
+            "Isótopos"
+          ]
+        },
+        {
+          "t": "Orbitales y números cuánticos",
+          "a": [
+            "Orbital atómico",
+            "Números cuánticos",
+            "Orbital"
+          ]
+        },
+        {
+          "t": "Configuración electrónica",
+          "a": [
+            "Configuración electrónica"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Tabla periódica",
+      "descripcion": "El mapa de los elementos: por qué se parecen los de una misma columna.",
+      "temas": [
+        {
+          "t": "Organización de la tabla periódica",
+          "a": [
+            "Tabla periódica",
+            "Ley periódica"
+          ]
+        },
+        {
+          "t": "Propiedades periódicas",
+          "a": [
+            "Propiedades periódicas",
+            "Radio atómico",
+            "Energía de ionización"
+          ]
+        },
+        {
+          "t": "Electronegatividad",
+          "a": [
+            "Electronegatividad"
+          ]
+        },
+        {
+          "t": "Metales, no metales y metaloides",
+          "a": [
+            "Metales",
+            "No metales",
+            "Metaloide"
+          ],
+          "o": 77
+        },
+        {
+          "t": "Familias: alcalinos, halógenos y gases nobles",
+          "a": [
+            "Gases nobles",
+            "Halógenos",
+            "Metales alcalinos"
+          ],
+          "o": 78
+        }
+      ]
+    },
+    {
+      "titulo": "Enlace químico",
+      "descripcion": "Cómo y por qué se unen los átomos, y qué forma toman las moléculas.",
+      "temas": [
+        {
+          "t": "Regla del octeto y estructuras de Lewis",
+          "a": [
+            "Estructura de Lewis",
+            "Regla del octeto"
+          ]
+        },
+        {
+          "t": "Enlace iónico",
+          "a": [
+            "Enlace iónico"
+          ]
+        },
+        {
+          "t": "Enlace covalente",
+          "a": [
+            "Enlace covalente"
+          ]
+        },
+        {
+          "t": "Enlace metálico",
+          "a": [
+            "Enlace metálico"
+          ]
+        },
+        {
+          "t": "Geometría molecular (VSEPR)",
+          "a": [
+            "Teoría VSEPR",
+            "Geometría molecular",
+            "VSEPR"
+          ]
+        },
+        {
+          "t": "Hibridación de orbitales",
+          "a": [
+            "Hibridación",
+            "Hibridación de orbitales"
+          ]
+        },
+        {
+          "t": "Polaridad molecular",
+          "a": [
+            "Polaridad",
+            "Molécula polar",
+            "Momento dipolar"
+          ]
+        },
+        {
+          "t": "Fuerzas intermoleculares",
+          "a": [
+            "Fuerzas intermoleculares",
+            "Puente de hidrógeno",
+            "Fuerzas de Van der Waals"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Reacciones químicas",
+      "descripcion": "Cómo se escriben, se balancean y se calculan las transformaciones químicas.",
+      "temas": [
+        {
+          "t": "Ecuaciones químicas y balanceo",
+          "a": [
+            "Ecuación química",
+            "Balanceo de ecuaciones químicas"
+          ],
+          "o": 255
+        },
+        {
+          "t": "Conservación de la masa",
+          "a": [
+            "Ley de conservación de la masa",
+            "Conservación de la masa"
+          ]
+        },
+        {
+          "t": "Tipos de reacciones químicas",
+          "a": [
+            "Tipos de reacciones químicas",
+            "Reacción de combustión",
+            "Reacción de precipitación"
+          ],
+          "o": 268
+        },
+        {
+          "t": "Estequiometría",
+          "a": [
+            "Estequiometría"
+          ]
+        },
+        {
+          "t": "Reactivo limitante y rendimiento",
+          "a": [
+            "Reactivo limitante",
+            "Rendimiento de reacción"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Gases y disoluciones",
+      "descripcion": "Cómo se comportan los gases y qué pasa cuando algo se disuelve.",
+      "temas": [
+        {
+          "t": "Leyes de los gases y gas ideal",
+          "a": [
+            "Ley de los gases ideales",
+            "Gas ideal",
+            "Leyes de los gases"
+          ]
+        },
+        {
+          "t": "Disoluciones y solubilidad",
+          "a": [
+            "Solubilidad",
+            "Disolución"
+          ]
+        },
+        {
+          "t": "Concentración y molaridad",
+          "a": [
+            "Molaridad",
+            "Concentración"
+          ]
+        },
+        {
+          "t": "Propiedades coligativas",
+          "a": [
+            "Propiedades coligativas"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Energía y espontaneidad",
+      "descripcion": "Por qué unas reacciones liberan energía y por qué unas ocurren solas y otras no.",
+      "temas": [
+        {
+          "t": "Entalpía: reacciones exotérmicas y endotérmicas",
+          "a": [
+            "Entalpía",
+            "Reacción exotérmica",
+            "Reacción endotérmica"
+          ]
+        },
+        {
+          "t": "Ley de Hess",
+          "a": [
+            "Ley de Hess"
+          ]
+        },
+        {
+          "t": "Entropía química",
+          "a": [
+            "Entropía"
+          ]
+        },
+        {
+          "t": "Energía libre de Gibbs y espontaneidad",
+          "a": [
+            "Energía libre de Gibbs",
+            "Espontaneidad"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Cinética química",
+      "descripcion": "Qué tan rápido ocurre una reacción y cómo acelerarla.",
+      "temas": [
+        {
+          "t": "Velocidad de reacción",
+          "a": [
+            "Velocidad de reacción",
+            "Cinética química"
+          ]
+        },
+        {
+          "t": "Energía de activación",
+          "a": [
+            "Energía de activación",
+            "Ecuación de Arrhenius"
+          ]
+        },
+        {
+          "t": "Catalizadores",
+          "a": [
+            "Catalizador",
+            "Catálisis"
+          ]
+        },
+        {
+          "t": "Mecanismos de reacción",
+          "a": [
+            "Mecanismo de reacción"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Equilibrio químico",
+      "descripcion": "Reacciones que van y vuelven hasta quedar en balance.",
+      "temas": [
+        {
+          "t": "Equilibrio dinámico y constante de equilibrio",
+          "a": [
+            "Constante de equilibrio",
+            "Equilibrio químico"
+          ]
+        },
+        {
+          "t": "Principio de Le Châtelier",
+          "a": [
+            "Principio de Le Châtelier",
+            "Le Chatelier"
+          ]
+        },
+        {
+          "t": "Equilibrio de solubilidad (Kps)",
+          "a": [
+            "Producto de solubilidad",
+            "Kps"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Ácidos y bases",
+      "descripcion": "El pH de todo: del limón a la sangre.",
+      "temas": [
+        {
+          "t": "Qué es un ácido y una base",
+          "a": [
+            "Teoría de Brønsted-Lowry",
+            "Ácido de Arrhenius",
+            "Ácido de Lewis"
+          ]
+        },
+        {
+          "t": "pH y escala de pH",
+          "a": [
+            "pH",
+            "Escala de pH"
+          ]
+        },
+        {
+          "t": "Ácidos y bases fuertes y débiles",
+          "a": [
+            "Ácido débil",
+            "Ácido fuerte",
+            "Constante de acidez"
+          ]
+        },
+        {
+          "t": "Neutralización y titulación",
+          "a": [
+            "Neutralización",
+            "Titulación",
+            "Valoración ácido-base"
+          ]
+        },
+        {
+          "t": "Disoluciones amortiguadoras (buffers)",
+          "a": [
+            "Disolución amortiguadora",
+            "Buffer",
+            "Solución tampón"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Redox y electroquímica",
+      "descripcion": "Transferir electrones: baterías, corrosión y electrólisis.",
+      "temas": [
+        {
+          "t": "Oxidación y reducción",
+          "a": [
+            "Reacción redox",
+            "Oxidación",
+            "Reducción"
+          ]
+        },
+        {
+          "t": "Números de oxidación",
+          "a": [
+            "Número de oxidación",
+            "Estado de oxidación"
+          ]
+        },
+        {
+          "t": "Pilas y baterías",
+          "a": [
+            "Celda galvánica",
+            "Pila electroquímica",
+            "Batería"
+          ]
+        },
+        {
+          "t": "Electrólisis",
+          "a": [
+            "Electrólisis"
+          ]
+        },
+        {
+          "t": "Corrosión",
+          "a": [
+            "Corrosión"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Química orgánica",
+      "descripcion": "La química del carbono: de los combustibles a los medicamentos.",
+      "temas": [
+        {
+          "t": "El carbono y sus enlaces",
+          "a": [
+            "Química orgánica",
+            "Átomo de carbono",
+            "Tetravalencia"
+          ]
+        },
+        {
+          "t": "Hidrocarburos",
+          "a": [
+            "Hidrocarburo",
+            "Alcanos",
+            "Hidrocarburos"
+          ],
+          "o": 411
+        },
+        {
+          "t": "Grupos funcionales",
+          "a": [
+            "Grupo funcional",
+            "Grupos funcionales"
+          ]
+        },
+        {
+          "t": "Isomería y quiralidad",
+          "a": [
+            "Isomería",
+            "Quiralidad",
+            "Isómero"
+          ],
+          "o": 429
+        },
+        {
+          "t": "Reacciones orgánicas básicas",
+          "a": [],
+          "d": "Sustitución, adición y eliminación: las tres jugadas con las que se transforman las moléculas orgánicas.",
+          "nuevo": true
+        },
+        {
+          "t": "Polímeros",
+          "a": [
+            "Polímero",
+            "Polimerización"
+          ],
+          "o": 447
+        }
+      ]
+    },
+    {
+      "titulo": "Química de la vida",
+      "descripcion": "Las moléculas que hacen posible a los seres vivos.",
+      "temas": [
+        {
+          "t": "Carbohidratos",
+          "a": [
+            "Carbohidrato",
+            "Glúcidos",
+            "Carbohidratos"
+          ],
+          "o": 538
+        },
+        {
+          "t": "Lípidos",
+          "a": [
+            "Lípido",
+            "Lípidos"
+          ],
+          "o": 543
+        },
+        {
+          "t": "Aminoácidos y proteínas",
+          "a": [
+            "Proteína",
+            "Aminoácido",
+            "Proteínas"
+          ],
+          "o": 537
+        },
+        {
+          "t": "Ácidos nucleicos",
+          "a": [
+            "Ácido nucleico",
+            "ADN",
+            "Ácidos nucleicos"
+          ]
+        },
+        {
+          "t": "Enzimas",
+          "a": [
+            "Enzima",
+            "Enzimas"
+          ],
+          "o": 555
+        }
+      ]
+    },
+    {
+      "titulo": "Química en el mundo",
+      "descripcion": "Cómo la química se ve en el ambiente, los materiales y el laboratorio.",
+      "temas": [
+        {
+          "t": "Espectroscopía: cómo vemos las moléculas",
+          "a": [
+            "Espectroscopía",
+            "Espectroscopia infrarroja",
+            "Espectrometría de masas"
+          ]
+        },
+        {
+          "t": "Química ambiental",
+          "a": [
+            "Química ambiental",
+            "Lluvia ácida",
+            "Efecto invernadero"
+          ]
+        },
+        {
+          "t": "Química verde",
+          "a": [],
+          "d": "Diseñar procesos químicos que generen menos residuos, usen menos energía y materias primas renovables.",
+          "nuevo": true
+        },
+        {
+          "t": "Materiales y nanotecnología",
+          "a": [
+            "Nanotecnología",
+            "Ciencia de materiales",
+            "Nanomateriales"
+          ],
+          "o": 492
+        }
+      ]
+    }
+  ]
+}
