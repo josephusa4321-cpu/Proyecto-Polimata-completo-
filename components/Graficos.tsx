@@ -179,7 +179,7 @@ export function Categorias({ partes, tam = 200 }: { partes: ParteCategoria[]; ta
         </div>
       </div>
 
-      <ul className="w-full flex-1 space-y-1">
+      <ul className="w-full min-w-0 flex-1 space-y-1">
         {partes.map((parte, i) => {
           const on = activo === i;
           return (
@@ -196,9 +196,9 @@ export function Categorias({ partes, tam = 200 }: { partes: ParteCategoria[]; ta
                     </span>
                   )}
                 </span>
-                <span className="cifra w-10 text-right text-xs text-tenue">{total ? Math.round((parte.valor / total) * 100) : 0}%</span>
-                <span className="cifra w-24 text-right text-texto">{pesos(parte.valor)}</span>
-                <span className="hidden w-16 text-right sm:block">{parte.cambio !== undefined ? <Cambio valor={parte.cambio} buenoSiSube={false} /> : null}</span>
+                <span className="cifra w-9 shrink-0 text-right text-xs text-tenue">{total ? Math.round((parte.valor / total) * 100) : 0}%</span>
+                <span className="cifra shrink-0 whitespace-nowrap text-right text-texto">{pesos(parte.valor)}</span>
+                <span className="hidden shrink-0 text-right sm:block">{parte.cambio !== undefined ? <Cambio valor={parte.cambio} buenoSiSube={false} /> : null}</span>
               </button>
             </li>
           );

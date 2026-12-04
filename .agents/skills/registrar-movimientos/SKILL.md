@@ -19,12 +19,15 @@ Cada movimiento lleva estos datos:
 | Campo | Cómo va |
 |---|---|
 | `fecha` | `AAAA-MM-DD`. Si el pantallazo no dice el año, usa el más reciente que no sea futuro. «Hoy» y «ayer» se convierten a fecha real con la zona horaria America/Bogota. |
-| `tipo` | `gasto`, `ingreso`, `transferencia` (un envío a una persona cuya finalidad no está clara) o `reverso` (devolución de una compra). |
+| `tipo` | `gasto`, `ingreso`, `transferencia` o `reverso` (devolución de una compra). Transferencia = plata entre sus propias cuentas (pagar la tarjeta Nu desde Nequi, pasar dólares de ARQ a Nequi) o un envío a una persona cuya finalidad no está clara. |
 | `monto` | Número positivo, sin `$` y sin puntos de miles. Decimales con punto: `33320.08`. |
 | `concepto` | El comercio o la persona, tal como aparece. |
 | `categoria` | Una de la lista de abajo. |
 | `subcategoria` | Corta (Supermercado, DiDi, Gimnasio, Nómina…) o vacía. |
-| `comentario` | La billetera (Nequi, Nu, Bancolombia), si es a cuotas («Nu a 3 meses») y cualquier duda. Si algo no se lee bien, escribe `REVISAR`. |
+| `cuenta` | De dónde salió o a dónde entró la plata: `Nequi`, `Nu` o `ARQ` (los nombres exactos de la app; `node …/polimata.mjs saldos` los muestra). Vacía si no se sabe. |
+| `destino` | Solo en transferencias entre sus cuentas: la cuenta que recibe (ej. `Nu` al pagar la tarjeta desde Nequi). |
+| `monto` en dólares | Si la cuenta es ARQ (en US$), `monto` va en **dólares**. En una transferencia ARQ → Nequi agrega `recibido` con los pesos que llegaron; si no se ve, la app usa la TRM del día. |
+| `comentario` | Si es a cuotas («Nu a 3 meses») y cualquier duda. Si algo no se lee bien, escribe `REVISAR`. |
 
 **Categorías**
 - Gastos: Alimentación, Transporte, Viajes, Compras, Ocio y caprichos, Hogar / Personal, Personal, Cuidado Personal, Salud, Educación / Herr., Servicios, Trabajo, Transferencias por aclarar, Otros.
@@ -48,6 +51,8 @@ Cada movimiento lleva estos datos:
 - Un movimiento que sale en dos pantallazos se cuenta una sola vez.
 - No cuentes los saldos ni los «disponible» como movimientos.
 - Una compra en cuotas se registra por el **valor total** el día de la compra, con las cuotas anotadas en el comentario.
+- El **pago de la tarjeta Nu** no es un gasto: es `transferencia` con `cuenta: "Nequi"` y `destino: "Nu"`. Los gastos ya se contaron cuando se compró con Nu.
+- Nu es tarjeta de crédito: un gasto con `cuenta: "Nu"` sube la deuda; el pago la baja.
 - Si te mandan un **audio**:
   - Si tu herramienta puede transcribirlo, transcríbelo y sigue igual.
   - Si no puede, pídele al usuario que lo dicte o lo escriba.
@@ -66,7 +71,11 @@ Escribe los movimientos en un archivo JSON temporal, fuera del repositorio, por 
 ```json
 [
   { "fecha": "2026-11-05", "tipo": "gasto", "monto": 17540, "concepto": "Tienda D1 Sabaneta",
-    "categoria": "Alimentación", "subcategoria": "Supermercado", "comentario": "Nu" }
+    "categoria": "Alimentación", "subcategoria": "Supermercado", "comentario": null, "cuenta": "Nu" },
+  { "fecha": "2026-11-21", "tipo": "transferencia", "monto": 350000, "concepto": "Pago tarjeta Nu",
+    "categoria": "Otros", "cuenta": "Nequi", "destino": "Nu" },
+  { "fecha": "2026-11-22", "tipo": "transferencia", "monto": 100, "concepto": "ARQ a Nequi",
+    "categoria": "Otros", "cuenta": "ARQ", "destino": "Nequi", "recibido": 351000 }
 ]
 ```
 
@@ -80,13 +89,13 @@ El script:
 - inicia sesión con la cuenta del usuario;
 - **omite los repetidos**, es decir, los que tienen la misma fecha, tipo, monto y concepto;
 - guarda el resto;
-- imprime el resumen del mes.
+- imprime el resumen del mes y cuánta plata queda en cada cuenta.
 
 Si quieres ver qué haría sin guardar nada, usa `revisar` en lugar de `agregar`. Al terminar, borra el archivo temporal.
 
 ### 4. Confirma en una o dos líneas
 
-Di cuántos guardaste, cuántos ya estaban y cómo va el balance del mes.
+Di cuántos guardaste, cuántos ya estaban, cómo va el balance del mes y cuánto queda en cada cuenta.
 
 ## Otras preguntas
 
@@ -95,6 +104,9 @@ Di cuántos guardaste, cuántos ya estaban y cómo va el balance del mes.
 | «¿Cómo voy este mes?» | `node …/polimata.mjs resumen` |
 | «¿Cómo me fue en octubre?» | `node …/polimata.mjs resumen 2026-10` |
 | «¿Qué fue lo último que anoté?» | `node …/polimata.mjs ultimos 15` |
+| «¿Cuánta plata tengo?» | `node …/polimata.mjs saldos` |
+
+Si el saldo de una cuenta no coincide con el del banco, el usuario lo corrige en la app: **Dinero → Tu plata hoy → Cuadrar**.
 
 ## Si el script falla
 
@@ -108,9 +120,12 @@ Di cuántos guardaste, cuántos ya estaban y cómo va el balance del mes.
   **Nunca** le pidas la contraseña ni la escribas tú: que la escriba él en ese archivo.
 - **No puedes correr comandos** (por ejemplo, en un chat web). Entrégale este bloque para que lo pegue en la app, en **Dinero → Registrar desde pantallazos**:
 
+  El comentario (última columna) empieza con la cuenta; entre cuentas propias va `origen → destino`. Ahí el monto va siempre en pesos; si es de ARQ, agrega los dólares al comentario: `ARQ → Nequi US$100`.
+
   ```
   MOVIMIENTOS
   2026-11-05 | gasto | 17540 | Tienda D1 Sabaneta | Alimentación | Supermercado | Nu
+  2026-11-21 | transferencia | 350000 | Pago tarjeta Nu | Otros | Pago tarjeta | Nequi → Nu
   FIN
   ```
 

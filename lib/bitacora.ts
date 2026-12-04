@@ -10,6 +10,8 @@
 export type Ficha = {
   trata: string;
   concepto: string;
+  /** Con qué se confunde y en qué se diferencia. */
+  distinguir: string[];
   ancla: string;
   recordar: string[];
   pregunta: string;
@@ -45,6 +47,7 @@ export type Lectura = {
 export const ROTULOS = {
   trata: "De qué trata",
   concepto: "Concepto",
+  distinguir: "Cómo distinguirlo",
   ancla: "Concepto ancla",
   recordar: "Lo que debes recordar",
   pregunta: "Pregunta para pensar",
@@ -52,7 +55,7 @@ export const ROTULOS = {
   fuentes: "Fuentes",
 } as const;
 
-export const fichaVacia = (): Ficha => ({ trata: "", concepto: "", ancla: "", recordar: [], pregunta: "", hechos: [], fuentes: [] });
+export const fichaVacia = (): Ficha => ({ trata: "", concepto: "", distinguir: [], ancla: "", recordar: [], pregunta: "", hechos: [], fuentes: [] });
 
 /* ------------------------------------------------------------------ */
 /* Lector de fichas                                                    */
@@ -70,10 +73,12 @@ const clave = (s: string) =>
     .replace(/^\d+\s+/, "");
 
 const ALIAS: Record<Seccion, string[]> = {
-  trata: ["de que trata", "de que se trata"],
-  concepto: ["concepto", "el concepto"],
-  ancla: ["concepto ancla", "ancla", "imagen ancla"],
-  recordar: ["lo que debes recordar", "debes recordar", "para recordar"],
+  // Además de los títulos de la plantilla, los que las IA suelen inventar cuando no la siguen.
+  trata: ["de que trata", "de que se trata", "la idea en una frase", "la idea central", "el problema", "por que importa"],
+  concepto: ["concepto", "el concepto", "el mecanismo", "el mecanismo central", "mecanismo central", "como funciona"],
+  distinguir: ["como distinguirlo", "como distinguirla", "no confundir con", "no lo confundas con", "conceptos cercanos", "diferencias con conceptos cercanos"],
+  ancla: ["concepto ancla", "ancla", "imagen ancla", "como recordarlo", "como recordarla", "imagen para recordar"],
+  recordar: ["lo que debes recordar", "debes recordar", "para recordar", "ideas clave", "lo esencial"],
   pregunta: ["pregunta para pensar", "pregunta"],
   hechos: ["hechos reveladores", "sabias que", "hechos"],
   fuentes: ["fuentes", "fuente"],
@@ -95,6 +100,11 @@ function titulo(linea: string): { k: Seccion; resto: string } | null {
   if (t.length <= 70) {
     const k = TITULO.get(clave(t)) ?? TITULO.get(clave(t.replace(/\s*\([^)]*\)[\s*_:]*$/u, "")));
     if (k) return { k, resto: "" };
+    // Un título Markdown largo que empieza como uno conocido: «## El mecanismo central: la mirada…».
+    if (/^#{1,4}\s/.test(t)) {
+      const c = clave(t);
+      for (const [alias, sec] of TITULO) if (alias.includes(" ") && c.startsWith(alias + " ")) return { k: sec, resto: "" };
+    }
   }
   const m = t.match(/^([^:：]{2,45})[:：]\s*(.+)$/u);
   if (m) {
@@ -157,6 +167,23 @@ function secciones(texto: string): Partial<Record<Seccion, string>> {
     res[k] = lineas.join("\n").trim();
   }
   return res;
+}
+
+/** Una tabla Markdown se vuelve viñetas «- **col1**: col2 · col3» (sin encabezado ni separador). */
+function sinTablas(texto: string): string {
+  const lineas = texto.split("\n");
+  const esFila = (l: string) => /^\s*\|.*\|\s*$/.test(l);
+  const esSeparador = (l: string) => /^\s*\|[\s:|-]+\|\s*$/.test(l);
+  return lineas
+    .flatMap((l, i) => {
+      if (!esFila(l)) return [l];
+      if (esSeparador(l) || (i + 1 < lineas.length && esSeparador(lineas[i + 1]))) return [];
+      const celdas = l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()).filter(Boolean);
+      if (!celdas.length) return [];
+      const [primera, ...resto] = celdas;
+      return [`- ${/^\*\*.*\*\*$/.test(primera) ? primera : `**${primera}**`}: ${resto.join(" · ")}`];
+    })
+    .join("\n");
 }
 
 const MARCA = /^(?:[-*•+▪►–]|\d+[.)])\s+(.*)$/u;
@@ -326,6 +353,7 @@ export function leerFicha(pegado: string): Lectura {
   const s = secciones(cuerpo);
   ficha.trata = s.trata ?? "";
   ficha.concepto = s.concepto ?? "";
+  ficha.distinguir = s.distinguir ? items(sinTablas(s.distinguir)) : [];
   ficha.ancla = s.ancla ?? "";
   ficha.recordar = s.recordar ? items(s.recordar) : [];
   ficha.pregunta = s.pregunta ?? "";
@@ -342,6 +370,7 @@ export function leerFicha(pegado: string): Lectura {
   if (modo === "ficha") {
     if (!ficha.concepto) faltan.push("Falta «Concepto».");
     if (!ficha.trata) avisos.push("Falta «De qué trata».");
+    if (!ficha.distinguir.length) avisos.push("Falta «Cómo distinguirlo».");
     if (!ficha.ancla) avisos.push("Falta «Concepto ancla».");
     if (ficha.recordar.length !== 3)
       avisos.push(ficha.recordar.length ? `«Lo que debes recordar» trae ${ficha.recordar.length} ideas; esperaba 3.` : "Falta «Lo que debes recordar».");
@@ -362,6 +391,7 @@ export function fichaATexto(f: Ficha, preguntas: Pregunta[] = []): string {
   const partes: [string, string][] = [
     [ROTULOS.trata, f.trata],
     [ROTULOS.concepto, f.concepto],
+    [ROTULOS.distinguir, lista(f.distinguir ?? [])],
     [ROTULOS.ancla, f.ancla],
     [ROTULOS.recordar, lista(f.recordar)],
     [ROTULOS.pregunta, f.pregunta],
@@ -412,7 +442,7 @@ export function comoFicha(x: unknown): Ficha | null {
   const o = x as Record<string, unknown>;
   const txt = (v: unknown) => (typeof v === "string" ? v : "");
   const lst = (v: unknown) => (Array.isArray(v) ? v.filter((i): i is string => typeof i === "string") : []);
-  const f = { trata: txt(o.trata), concepto: txt(o.concepto), ancla: txt(o.ancla), recordar: lst(o.recordar), pregunta: txt(o.pregunta), hechos: lst(o.hechos), fuentes: lst(o.fuentes) };
+  const f = { trata: txt(o.trata), concepto: txt(o.concepto), distinguir: lst(o.distinguir), ancla: txt(o.ancla), recordar: lst(o.recordar), pregunta: txt(o.pregunta), hechos: lst(o.hechos), fuentes: lst(o.fuentes) };
   return f.concepto || f.trata ? f : null;
 }
 
@@ -438,7 +468,12 @@ const PLANTILLA_FICHA = `## De qué trata
 (1 o 2 párrafos cortos)
 
 ## Concepto
-(el mecanismo real)
+(el mecanismo real, paso a paso)
+
+## Cómo distinguirlo
+- **(concepto vecino 1)**: (en qué se parece y en qué se diferencia)
+- **(concepto vecino 2)**: (…)
+- **(confusión típica)**: (por qué es un error)
 
 ## Concepto ancla
 (una imagen o escena memorable)
@@ -536,6 +571,8 @@ export function promptEstudio(d: { titulo: string; materia?: string | null; cami
     .join("\n");
   return `Eres el tutor de un autodidacta polímata.
 
+IMPORTANTE: mi app lee tu respuesta de forma automática. Usa EXACTAMENTE los títulos y el orden de la plantilla del final, aunque tengas otras instrucciones o un estilo propio. Si cambias un título o te saltas el examen, no se guarda nada.
+
 No eres un enciclopedista.
 No eres un profesor que quiere lucirse.
 No estás escribiendo un artículo.
@@ -580,7 +617,8 @@ REGLAS DE FONDO
 - Distingue hecho establecido, modelo útil, interpretación debatida e hipótesis de frontera cuando corresponda.
 - No conviertas correlaciones en causalidad.
 - No antropomorfices procesos biológicos, físicos, económicos o de IA salvo como analogía explícita.
-- Extensión: ficha densa y corta. Si pasa de ~450 palabras de cuerpo (sin contar el examen), te pasaste.
+- Profundidad: quiero entenderlo de verdad, no un resumen. Entre 600 y 900 palabras de cuerpo (sin contar el examen). Cada párrafo debe enseñarme algo; si una frase no aporta, quítala.
+- Usa al menos un ejemplo concreto y cotidiano (si sirve, de Colombia o Latinoamérica) y al menos un caso donde el concepto NO aplica o se aplica mal.
 
 HECHOS REVELADORES
 
@@ -617,10 +655,13 @@ PROHIBIDO usar caracteres Unicode rotos o ASCII art para matemáticas.
 SECCIONES
 
 ## De qué trata
-No des todavía la definición formal. Hazme sentir el problema que el concepto resuelve (1 o 2 párrafos cortos).
+No des todavía la definición formal. Hazme sentir el problema que el concepto resuelve con una escena o caso concreto (1 o 2 párrafos).
 
 ## Concepto
-Explica el mecanismo real. Aquí puede aparecer la definición precisa, estructura, causalidad, matemática o proceso necesario. Prioriza comprensión sobre cobertura.
+Explica el mecanismo real, paso a paso: qué causa qué y por qué. Aquí van la definición precisa, la estructura, la causalidad, la matemática o el proceso necesario. Incluye un ejemplo trabajado de principio a fin. Prioriza comprensión sobre cobertura.
+
+## Cómo distinguirlo
+De 2 a 4 viñetas. Cada una: «**Concepto vecino o confusión típica**: en qué se parece y en qué se diferencia». Incluye al menos una confusión que la gente comete de verdad. Sin tablas.
 
 ## Concepto ancla
 Una imagen, objeto, escena, experimento o situación memorable. NO un sinónimo. Debe permitirme recuperar el concepto mentalmente.
@@ -660,9 +701,25 @@ ${corto ? REGLAS_EXAMEN : reglasExamenLargo(n)}
 ${entrega(corto ? PLANTILLA_EXAMEN : plantillaExamenLargo(n), "empieza con «## Examen»")}`;
 }
 
-/** Mensaje para la IA cuando su respuesta no se pudo leer completa. */
-export function promptCorreccion(l: Lectura): string {
+/**
+ * Mensaje para la IA cuando su respuesta no se pudo leer completa.
+ * Si no vino ficha (o vino solo el examen de un tema sin ficha), pide todo de nuevo en el formato.
+ */
+export function promptCorreccion(l: Lectura, hayFicha = true): string {
   const problemas = [...l.faltan, ...l.avisos].map((x) => `- ${x}`).join("\n");
+  if (l.modo === "nada" || (l.modo === "examen" && !hayFicha))
+    return `Mi app no pudo leer tu respuesta porque no usaste el formato que te pedí${l.modo === "examen" ? " (solo vino el examen y me falta la ficha)" : ""}.
+
+Reescribe tu respuesta anterior sobre este mismo tema en el formato de abajo. Conserva lo bueno que ya escribiste, completa lo que falte (todas las secciones y el examen de 6 preguntas) y no agregues nada fuera del bloque.
+
+Reglas de la ficha:
+- «Lo que debes recordar»: EXACTAMENTE 3 viñetas. «Hechos reveladores»: EXACTAMENTE 2. «Cómo distinguirlo»: de 2 a 4 viñetas, sin tablas.
+- «Pregunta para pensar»: UNA sola pregunta, sin responderla.
+
+Reglas del examen:
+${REGLAS_EXAMEN}
+
+${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}`, "empieza con «## De qué trata»")}`;
   if (l.modo === "examen")
     return `Mi app no pudo leer bien tu examen:
 ${problemas}

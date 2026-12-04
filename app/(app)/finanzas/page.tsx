@@ -9,6 +9,8 @@ import { FormMovimiento } from "@/components/formularios";
 import { ImportarMovimientos } from "@/components/ImportarMovimientos";
 import { TablaMovimientos } from "@/components/TablaMovimientos";
 import { Icono } from "@/components/Iconos";
+import { TuPlata } from "@/components/TuPlata";
+import { aCuenta, trmHoy } from "@/lib/cuentas";
 
 function KpiCard({ titulo, valor, cambio, buenoSiSube, destacado = false, nota, antes, ayuda }: {
   titulo: string; valor: string; cambio: number | null; buenoSiSube: boolean; destacado?: boolean; nota?: string; antes?: string; ayuda?: string;
@@ -40,12 +42,19 @@ function KpiCard({ titulo, valor, cambio, buenoSiSube, destacado = false, nota, 
 export default async function Finanzas(props: PageProps<"/finanzas">) {
   const mes = mesValido((await props.searchParams).mes);
   const { supabase } = await requireUser();
-  const { data } = await supabase
-    .from("movimientos")
-    .select("id, tipo, concepto, monto, fecha, categoria, subcategoria, comentario")
-    .order("fecha", { ascending: false }).order("created_at", { ascending: false });
+  const [{ data }, { data: filasCuentas }, trm] = await Promise.all([
+    supabase
+      .from("movimientos")
+      .select("id, tipo, concepto, monto, fecha, categoria, subcategoria, comentario, cuenta_id, destino_id, monto_original, created_at")
+      .order("fecha", { ascending: false }).order("created_at", { ascending: false }),
+    supabase.from("saldos_cuentas").select("*").order("orden"),
+    trmHoy(),
+  ]);
+  const cuentas = (filasCuentas ?? []).map(aCuenta);
 
-  const todos = (data ?? []).map((m) => ({ ...m, monto: Number(m.monto) }));
+  const todos = (data ?? []).map((m) => ({ ...m, monto: Number(m.monto), monto_original: m.monto_original == null ? null : Number(m.monto_original) }));
+  // La cuenta que usaste por última vez queda elegida al anotar.
+  const ultimaCuenta = [...todos].sort((x, y) => y.created_at.localeCompare(x.created_at)).find((m) => m.cuenta_id)?.cuenta_id ?? null;
   const delMes = todos.filter((m) => m.fecha.startsWith(mes));
   const a = analizar(todos, mes);
   const { actual: t, anterior: p } = a;
@@ -67,6 +76,8 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
         </div>
         <SelectorMes mes={mes} ruta="/finanzas" />
       </div>
+
+      <TuPlata cuentas={cuentas} trm={trm} />
 
       {/* Fila 1: balance + indicadores */}
       <div className="grid gap-5 lg:grid-cols-12">
@@ -172,7 +183,7 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
             <p className="text-sm text-tenue">{delMes.length} en <span className="capitalize">{nombreMes(mes)}</span> · toca una celda para corregirla</p>
           </div>
         </div>
-        <TablaMovimientos filas={delMes} mes={mes} />
+        <TablaMovimientos filas={delMes} mes={mes} cuentas={cuentas} />
       </section>
 
       {/* Fila 5: registrar */}
@@ -185,7 +196,7 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
             </span>
             <span className="grid size-8 place-items-center rounded-full bg-panel-2 text-suave transition group-open:rotate-45">＋</span>
           </summary>
-          <div className="mt-5"><ImportarMovimientos prompt={promptPantallazos(hoy())} /></div>
+          <div className="mt-5"><ImportarMovimientos prompt={promptPantallazos(dia, cuentas.map((c) => c.nombre))} /></div>
         </details>
         <details className="tarjeta group">
           <summary className="flex cursor-pointer items-center justify-between gap-3">
@@ -195,7 +206,7 @@ export default async function Finanzas(props: PageProps<"/finanzas">) {
             </span>
             <span className="grid size-8 place-items-center rounded-full bg-panel-2 text-suave transition group-open:rotate-45">＋</span>
           </summary>
-          <div className="mt-5"><FormMovimiento completo /></div>
+          <div className="mt-5"><FormMovimiento completo cuentas={cuentas} cuentaInicial={ultimaCuenta} hoy={dia} /></div>
         </details>
       </div>
     </main>
