@@ -2,10 +2,11 @@
 import { Fragment, memo, type ReactNode } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import { Diagrama } from "./Diagrama";
 
 /**
- * Markdown mínimo de las fichas: párrafos, viñetas, títulos, negrita, cursiva, código
- * y fórmulas LaTeX ($…$, $$…$$, \(…\), \[…\]). No se interpreta HTML: solo KaTeX
+ * Markdown mínimo de las fichas: párrafos, viñetas, títulos, negrita, cursiva, código,
+ * fórmulas LaTeX ($…$, $$…$$, \(…\), \[…\]) y diagramas Mermaid (~~~mermaid … ~~~). No se interpreta HTML: solo KaTeX
  * escribe HTML, y KaTeX escapa lo que recibe.
  * `enLinea`: para textos cortos dentro de un botón o una frase (sin párrafos ni listas).
  */
@@ -60,12 +61,18 @@ function bloques(texto: string): ReactNode[] {
     }
     if (FENCE.test(t)) {
       cerrar();
+      const marca = t[0]; // un bloque abierto con ~~~ solo se cierra con ~~~
       let fin = i + 1;
-      while (fin < lineas.length && !FENCE.test(lineas[fin])) fin++;
+      while (fin < lineas.length && !(FENCE.test(lineas[fin]) && lineas[fin].trim()[0] === marca)) fin++;
+      const codigo = lineas.slice(i + 1, fin).join("\n");
       out.push(
-        <pre key={out.length} className="overflow-x-auto rounded-xl bg-panel-2 p-3 font-mono text-[13px] leading-relaxed text-texto">
-          <code>{lineas.slice(i + 1, fin).join("\n")}</code>
-        </pre>,
+        /^[`~]+\s*mermaid\b/i.test(t) ? (
+          <Diagrama key={out.length} codigo={codigo} />
+        ) : (
+          <pre key={out.length} className="overflow-x-auto rounded-xl bg-panel-2 p-3 font-mono text-[13px] leading-relaxed text-texto">
+            <code>{codigo}</code>
+          </pre>
+        ),
       );
       i = fin;
       continue;

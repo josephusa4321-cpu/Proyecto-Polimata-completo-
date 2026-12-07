@@ -470,6 +470,12 @@ const PLANTILLA_FICHA = `## De qué trata
 ## Concepto
 (el mecanismo real, paso a paso)
 
+~~~mermaid
+flowchart TD
+  A["(causa o paso 1)"] --> B["(paso 2)"]
+  B --> C["(resultado)"]
+~~~
+
 ## Cómo distinguirlo
 - **(concepto vecino 1)**: (en qué se parece y en qué se diferencia)
 - **(concepto vecino 2)**: (…)
@@ -551,7 +557,7 @@ function entrega(plantilla: string, empieza: string): string {
   return `CÓMO ENTREGARLA (lo más importante)
 1. Responde SOLO con un bloque de código ${F}text. Nada antes ni después del bloque.
 2. Dentro del bloque, ${empieza} y copia los títulos tal cual, en este orden. No agregues otros títulos.
-3. No abras otros bloques de código dentro. Las fórmulas van en LaTeX: $...$ en línea y $$...$$ en su propia línea.
+3. No abras otros bloques de código dentro. La ÚNICA excepción es el diagrama: va entre ~~~mermaid y ~~~ (con virgulillas, NUNCA con comillas invertidas, para no cortar el bloque). Las fórmulas van en LaTeX: $...$ en línea y $$...$$ en su propia línea.
 4. Usa Markdown simple: viñetas con "- " y **negrita** solo si hace falta.
 
 ${F}text
@@ -659,6 +665,10 @@ No des todavía la definición formal. Hazme sentir el problema que el concepto 
 
 ## Concepto
 Explica el mecanismo real, paso a paso: qué causa qué y por qué. Aquí van la definición precisa, la estructura, la causalidad, la matemática o el proceso necesario. Incluye un ejemplo trabajado de principio a fin. Prioriza comprensión sobre cobertura.
+Cierra la sección con UN diagrama Mermaid que muestre el mecanismo de un vistazo (soy muy visual: debe poder entenderse sin leer el texto).
+- Elige el tipo que mejor revele la estructura: flowchart TD (causas, procesos, pasos), timeline (historia, etapas), mindmap (partes de un todo) o sequenceDiagram (quién hace qué y en qué orden).
+- Máximo 12 nodos. Etiquetas cortas en español, entre comillas dobles: A["Diagnóstico"].
+- Sin estilos, colores, HTML, emojis ni subgrafos anidados. Que sea Mermaid válido.
 
 ## Cómo distinguirlo
 De 2 a 4 viñetas. Cada una: «**Concepto vecino o confusión típica**: en qué se parece y en qué se diferencia». Incluye al menos una confusión que la gente comete de verdad. Sin tablas.
