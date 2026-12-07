@@ -22,8 +22,16 @@ export type ItemRepaso = {
  * La lista se congela al entrar: después de cada nota el servidor recalcula los pendientes
  * y, sin congelarla, el tema que estás viendo cambiaría bajo tus pies.
  */
-export function SesionRepaso({ items, proximo }: { items: ItemRepaso[]; proximo: string | null }) {
+export function SesionRepaso({ items, proximo, enEspera = 0, tanda = 0 }: { items: ItemRepaso[]; proximo: string | null; enEspera?: number; tanda?: number }) {
   const [lista] = useState(items);
+  // La cuenta de los que esperan también se congela: el servidor la recalcula tras cada nota.
+  const [espera] = useState(enEspera);
+  const otraTanda = espera > 0 && (
+    <p className="text-xs text-tenue">
+      {espera === 1 ? "Queda 1 tema" : `Quedan ${espera} temas`} en espera: {espera === 1 ? "vuelve" : "vuelven"} otro día, sin afán.{" "}
+      <Link href={`/estudio/repasar?mas=${tanda + 1}`} className="underline underline-offset-4 hover:text-oro">Hacer {Math.min(5, espera)} más ahora</Link>
+    </p>
+  );
   const [i, setI] = useState(0);
   const [hechos, setHechos] = useState(0);
   const [saltados, setSaltados] = useState(0);
@@ -33,9 +41,10 @@ export function SesionRepaso({ items, proximo }: { items: ItemRepaso[]; proximo:
     return (
       <div className="tarjeta space-y-3 text-center">
         <p className="text-4xl" aria-hidden>✓</p>
-        <p className="display text-xl text-texto">Hoy no tienes repasos</p>
+        <p className="display text-xl text-texto">{espera > 0 ? "Repasos de hoy: listos" : "Hoy no tienes repasos"}</p>
+        {otraTanda}
         <p className="text-sm text-suave">
-          {proximo
+          {espera > 0 ? null : proximo
             ? <>Tu próximo repaso es <b className="text-texto">{cuando(proximo)}</b> ({fechaCorta(proximo)}).</>
             : "Cuando guardes la ficha de un tema, aquí aparecerá el día que toque repasarlo."}
         </p>
@@ -55,6 +64,7 @@ export function SesionRepaso({ items, proximo }: { items: ItemRepaso[]; proximo:
           Repasaste <b className="text-texto">{hechos}</b> {hechos === 1 ? "tema" : "temas"}.
           {saltados > 0 && <> Saltaste {saltados}: {saltados === 1 ? "sigue pendiente" : "siguen pendientes"}.</>}
         </p>
+        {otraTanda}
         <div className="flex flex-wrap justify-center gap-2 pt-1">
           <Link href="/" className="boton">Volver a Hoy</Link>
           <Link href="/estudio/bitacora" className="boton-fantasma">Mi bitácora</Link>

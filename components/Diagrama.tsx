@@ -21,6 +21,10 @@ export function useMermaid(codigo: string): { svg: string | null; fallo: boolean
           securityLevel: "strict",
           theme: "base",
           fontFamily: "var(--font-jakarta), system-ui, sans-serif",
+          // Etiquetas en SVG puro: las de HTML se cortan cuando el navegador tiene zoom
+          // (Mermaid decide si parte el texto comparando píxeles exactos, y con zoom no coinciden).
+          htmlLabels: false,
+          flowchart: { htmlLabels: false },
           themeVariables: {
             primaryColor: "#fff1eb",
             primaryBorderColor: "#f2582a",

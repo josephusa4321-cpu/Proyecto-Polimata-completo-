@@ -330,6 +330,26 @@ export async function borrarArbol(fd: FormData) {
   redirect("/estudio");
 }
 
+/** Plan de estudio: mete un árbol en la fila, lo saca o lo mueve un puesto. */
+export async function planArbol(fd: FormData) {
+  const { supabase } = await requireUser();
+  const id = txt(fd, "id");
+  const op = txt(fd, "op");
+  if (!id) return;
+  const { data } = await supabase.from("nodos").select("id").eq("tipo", "arbol").not("plan_orden", "is", null).order("plan_orden");
+  const antes = (data ?? []).map((a) => a.id as string);
+  const fila = [...antes];
+  const i = fila.indexOf(id);
+  if (op === "agregar" && i === -1) fila.push(id);
+  else if (op === "quitar" && i !== -1) fila.splice(i, 1);
+  else if (op === "subir" && i > 0) [fila[i - 1], fila[i]] = [fila[i], fila[i - 1]];
+  else if (op === "bajar" && i !== -1 && i < fila.length - 1) [fila[i + 1], fila[i]] = [fila[i], fila[i + 1]];
+  else return;
+  if (op === "quitar") await supabase.from("nodos").update({ plan_orden: null }).eq("id", id).eq("tipo", "arbol");
+  await Promise.all(fila.flatMap((x, k) => (antes[k] === x ? [] : [supabase.from("nodos").update({ plan_orden: k + 1 }).eq("id", x).eq("tipo", "arbol")])));
+  refrescar();
+}
+
 export async function cambiarEstadoNodo(id: string, estado: string) {
   if (!ESTADOS_NODO.includes(estado)) return { error: "Estado no válido" };
   const { supabase } = await requireUser();

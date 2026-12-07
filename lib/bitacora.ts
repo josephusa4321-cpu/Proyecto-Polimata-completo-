@@ -522,12 +522,20 @@ RESPUESTA: (respuesta modelo)
 
 ${opcionMolde(6, "¿Cuál de estas afirmaciones es FALSA?", "(afirmación)", "(la letra de la falsa)")}`;
 
-const REGLAS_EXAMEN = `- P1 [abierta]: recuerdo libre. Pídeme explicar el concepto con mis palabras. En RESPUESTA va la respuesta modelo, de 2 a 4 frases.
-- P2, P3 y P4 [opción]: selección múltiple DIFÍCIL, con 4 opciones (A, B, C y D). Los distractores deben ser creíbles: errores típicos y conceptos vecinos. Solo una es correcta.
-- P5 [abierta]: un caso práctico nuevo donde tenga que aplicar el concepto. En RESPUESTA va la respuesta modelo, breve.
-- P6 [opción]: «¿Cuál de estas afirmaciones es FALSA?», con 4 opciones.
-- En las de opción, cambia de lugar la correcta. CORRECTA lleva UNA sola letra y POR QUÉ, una frase.
-- Evalúa comprensión y aplicación, no datos sueltos de memoria.`;
+/** Lo que hace difícil un examen: pensar, no reconocer. Vale para el corto y para los largos. */
+const EXIGENCIA = `- PROHIBIDO preguntar definiciones, o algo que se responda copiando una frase de la ficha. Si puedo acertar solo por reconocer palabras, la pregunta no sirve.
+- Cada pregunta parte de una situación NUEVA y concreta (con personas, cifras o decisiones) que no esté en la ficha, y exige al menos dos pasos de razonamiento.
+- Los distractores son errores que comete alguien que estudió a medias: el concepto vecino, la conclusión al revés, la regla aplicada donde no toca. Nada absurdo ni descartable por la forma. Las 4 opciones tienen un largo parecido.
+- Nivel: examen final de universidad, no repaso de colegio. Si dudas entre dos versiones de una pregunta, deja la más difícil.`;
+
+const REGLAS_EXAMEN = `- P1 [abierta]: explicar el MECANISMO: por qué funciona, no qué es. Pídeme la cadena de causas con mis palabras. En RESPUESTA va la respuesta modelo, de 2 a 4 frases.
+- P2 [opción]: un caso nuevo donde tenga que decidir qué hacer o qué va a pasar aplicando el concepto.
+- P3 [opción]: «¿qué cambia si…?»: altera una condición del caso y pregunta la consecuencia.
+- P4 [opción]: un caso que PARECE de este concepto pero es de un concepto vecino (o al revés). Tengo que distinguirlos.
+- P5 [abierta]: alguien razona sobre un caso y comete UN error sutil. Tengo que encontrarlo y corregirlo. En RESPUESTA va cuál es el error y cómo queda bien.
+- P6 [opción]: «¿Cuál de estas afirmaciones es FALSA?», con 4 afirmaciones finas; la falsa lo es por un matiz, no por ser disparatada.
+- Las de opción llevan 4 opciones (A, B, C y D) y solo una correcta. Cambia de lugar la correcta. CORRECTA lleva UNA sola letra y POR QUÉ, una frase.
+${EXIGENCIA}`;
 
 /** Tamaños de examen que se pueden pedir. 6 es el examen corto de siempre. */
 export const TAMANOS_EXAMEN = [6, 10, 20, 50, 100];
@@ -536,12 +544,13 @@ export const TAMANOS_EXAMEN = [6, 10, 20, 50, 100];
 function reglasExamenLargo(n: number): string {
   const abiertas = Math.max(1, Math.round(n / 4));
   return `- ${n} preguntas en total, numeradas de P1 a P${n}, sin saltarte ninguna.
-- Unas ${abiertas} [abierta]: recuerdo libre y casos prácticos nuevos. En RESPUESTA va la respuesta modelo, breve.
-- El resto [opción]: selección múltiple DIFÍCIL, con 4 opciones (A, B, C y D). Distractores creíbles: errores típicos y conceptos vecinos. Solo una es correcta.
+- Unas ${abiertas} [abierta]: explicar el mecanismo, resolver un caso nuevo o encontrar el error en un razonamiento. En RESPUESTA va la respuesta modelo, breve.
+- El resto [opción]: selección múltiple con 4 opciones (A, B, C y D) y solo una correcta. Reparte entre: decidir en un caso nuevo, «¿qué cambia si…?» y distinguir de un concepto vecino.
 - Al menos una de opción debe ser «¿Cuál de estas afirmaciones es FALSA?».
 - Mezcla los tipos; no pongas todas las abiertas juntas.
 - En las de opción, cambia de lugar la correcta. CORRECTA lleva UNA sola letra y POR QUÉ, una frase.
-- Evalúa comprensión y aplicación, no datos sueltos de memoria. No repitas la misma idea con otras palabras.`;
+- No repitas la misma idea con otras palabras.
+${EXIGENCIA}`;
 }
 
 const plantillaExamenLargo = (n: number) => `## Examen
@@ -744,6 +753,76 @@ ${problemas}
 Corrígela y devuélveme la ficha COMPLETA, con el examen. No cambies lo que ya estaba bien.
 
 ${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}`, "empieza con «## De qué trata»")}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Repasos por niveles                                                  */
+/* ------------------------------------------------------------------ */
+
+export type RetoNivel = { nombre: string; reto: string; examinador: string };
+
+/**
+ * Cada repaso pide algo más difícil que el anterior (el nivel sube con cada repaso bueno):
+ * explicar → aplicar → distinguir → conectar → enseñar.
+ */
+export const NIVELES: RetoNivel[] = [
+  {
+    nombre: "Explicar",
+    reto: "Explícalo con tus palabras: qué problema resuelve, cómo funciona paso a paso y un ejemplo.",
+    examinador: "Pídeme explicar el mecanismo con mis palabras. No aceptes definiciones de memoria: pregunta «¿por qué?» hasta que llegue a la causa.",
+  },
+  {
+    nombre: "Aplicar",
+    reto: "Aplícalo: inventa un caso real (tu vida, tu trabajo, una noticia) donde se use, y otro donde NO aplique. Di por qué.",
+    examinador: "Dame casos nuevos y concretos, que no estén en la ficha, donde tenga que decidir qué hacer o predecir qué pasa. Incluye al menos uno donde el concepto NO aplica.",
+  },
+  {
+    nombre: "Distinguir",
+    reto: "Distínguelo: ¿con qué se confunde? Escribe la diferencia exacta y un caso que parezca lo uno y sea lo otro.",
+    examinador: "Dame casos tramposos: unos son de este concepto y otros de un concepto vecino que se le parece. Tengo que decir cuál es cuál y por qué. También dame un razonamiento con un error sutil para que lo encuentre.",
+  },
+  {
+    nombre: "Conectar",
+    reto: "Conéctalo: ¿con qué otros temas que ya estudiaste se relaciona? ¿Qué explica él que los otros no?",
+    examinador: "Hazme conectar este concepto con otras ideas (de la misma materia o de otras) y resolver un problema donde haya que combinarlas. Pregúntame qué pasaría si el concepto fuera falso.",
+  },
+  {
+    nombre: "Enseñar",
+    reto: "Enséñalo: explícaselo en 5 frases a alguien de 12 años, sin jerga. Luego escribe la objeción más fuerte y respóndela.",
+    examinador: "Haz de alumno inteligente y escéptico que no sabe nada del tema. Yo te enseño. Interrumpe con dudas genuinas, malentendidos típicos y objeciones fuertes. Si mi explicación tiene un hueco, cae en él.",
+  },
+];
+
+export const nivelDe = (nivel: number) => NIVELES[Math.min(NIVELES.length - 1, Math.max(0, Math.round(nivel) || 0))];
+
+/**
+ * Examen oral con la IA: una pregunta a la vez, sin dar la respuesta, subiendo o bajando la dificultad.
+ * Termina con un veredicto que se traduce a la nota del repaso.
+ */
+export function promptExaminador(d: { titulo: string; ficha: Ficha; nivel: number }): string {
+  const n = Math.min(NIVELES.length - 1, Math.max(0, Math.round(d.nivel) || 0));
+  return `Eres un examinador oral exigente y justo. Ya estudié «${d.titulo}» y vengo a que me pongas a prueba, no a que me lo expliques.
+
+Esta es mi ficha. Es SOLO para ti: no me la muestres ni me la resumas.
+
+${fichaATexto(d.ficha)}
+
+NIVEL DE HOY: ${n + 1} de ${NIVELES.length} · ${NIVELES[n].nombre}
+${NIVELES[n].examinador}
+
+REGLAS
+1. UNA sola pregunta por mensaje. Espera mi respuesta antes de seguir. Empieza ya con la primera, sin saludo ni introducción.
+2. NO me des la respuesta ni pistas mientras dure el examen. Si respondo vago o a medias, repregunta: «¿por qué?», «dame un ejemplo», «¿y si pasa lo contrario?».
+3. Si respondo bien, la siguiente es más difícil. Si fallo, baja un escalón y ataca ese hueco desde otro ángulo.
+4. No me felicites en cada turno. Di solo «Sigo.» y pregunta.
+5. Son 5 preguntas (sin contar las repreguntas). Si escribo «fin», termina antes.
+6. Nada de selección múltiple ni de «¿qué es X?». Todo son situaciones concretas que me obliguen a razonar.
+
+AL TERMINAR, y solo entonces, entrégame esto:
+- VEREDICTO: una sola palabra entre «Otra vez» (no lo tengo), «Difícil» (lo tengo con huecos), «Bien» (lo tengo) o «Fácil» (lo domino). Sé estricto: «Bien» exige razonar sin ayuda en casi todo.
+- LO QUE TENGO FIRME: 1 o 2 viñetas.
+- MIS HUECOS: 1 a 3 viñetas, con la idea exacta que me faltó o confundí.
+- LA RESPUESTA que debí dar en la pregunta que peor me fue.`;
 }
 
 /** El código del primer diagrama Mermaid de la ficha (sin las virgulillas), o null. */
