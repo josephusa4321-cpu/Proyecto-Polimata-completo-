@@ -1,14 +1,16 @@
 "use client";
 import { useState } from "react";
-import { agendar, NOTAS, preguntaDeRepaso, type Ficha, type Nota, type Pregunta } from "@/lib/bitacora";
+import { agendar, diagramaDe, NOTAS, preguntaDeRepaso, type Ficha, type Nota, type Pregunta } from "@/lib/bitacora";
 import { cuando } from "@/lib/fechas";
+import { DiagramaCiego } from "./DiagramaCiego";
 import { FichaVista } from "./FichaVista";
 import { TextoRico } from "./TextoRico";
 
 const COLOR: Record<Nota, string> = { otra: "bg-coral", dificil: "bg-[#e8a317]", bien: "bg-menta", facil: "bg-cielo" };
 
 /**
- * Repaso a ciegas: la pregunta, lo que recuerdas sin mirar, la ficha revelada y tu nota.
+ * Repaso a ciegas: la pregunta, el diagrama con las cajas tapadas (si la ficha trae uno),
+ * lo que recuerdas sin mirar, la ficha revelada y tu nota.
  * Debajo de cada nota se ve cuándo volverá el tema. `enviar` devuelve el error o la fecha.
  */
 export function Recordar({ titulo, ficha, pendientes, nivel, anterior, enviar, terminar, textoFinal = "Listo" }: {
@@ -26,6 +28,7 @@ export function Recordar({ titulo, ficha, pendientes, nivel, anterior, enviar, t
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
   const [fin, setFin] = useState<{ nota: Nota; proximo: string } | null>(null);
+  const diagrama = diagramaDe(ficha);
 
   async function calificar(nota: Nota) {
     setEnviando(true);
@@ -53,6 +56,7 @@ export function Recordar({ titulo, ficha, pendientes, nivel, anterior, enviar, t
       </div>
       {!revelado ? (
         <>
+          {diagrama && <DiagramaCiego codigo={diagrama} />}
           <textarea value={escrito} onChange={(e) => setEscrito(e.target.value)} rows={5} className="campo" aria-label="Lo que recuerdas"
             placeholder="Escribe todo lo que recuerdes, aunque sea poco. El esfuerzo de recordar es lo que lo fija." />
           <button type="button" onClick={() => setRevelado(true)} className="boton w-full">

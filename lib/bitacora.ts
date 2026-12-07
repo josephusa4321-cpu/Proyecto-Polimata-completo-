@@ -667,7 +667,8 @@ No des todavía la definición formal. Hazme sentir el problema que el concepto 
 Explica el mecanismo real, paso a paso: qué causa qué y por qué. Aquí van la definición precisa, la estructura, la causalidad, la matemática o el proceso necesario. Incluye un ejemplo trabajado de principio a fin. Prioriza comprensión sobre cobertura.
 Cierra la sección con UN diagrama Mermaid que muestre el mecanismo de un vistazo (soy muy visual: debe poder entenderse sin leer el texto).
 - Elige el tipo que mejor revele la estructura: flowchart TD (causas, procesos, pasos), timeline (historia, etapas), mindmap (partes de un todo) o sequenceDiagram (quién hace qué y en qué orden).
-- Máximo 12 nodos. Etiquetas cortas en español, entre comillas dobles: A["Diagnóstico"].
+- Máximo 12 nodos. Cada caja dice UNA idea clave en 2 a 6 palabras: en el repaso la app las tapa y tengo que recordarlas, así que nada de relleno como «Inicio» o «Se logra».
+- Etiquetas en español. En flowchart van entre comillas dobles: A["Diagnóstico"]. En timeline, mindmap y sequenceDiagram van SIN comillas (ahí se verían escritas).
 - Sin estilos, colores, HTML, emojis ni subgrafos anidados. Que sea Mermaid válido.
 
 ## Cómo distinguirlo
@@ -743,6 +744,17 @@ ${problemas}
 Corrígela y devuélveme la ficha COMPLETA, con el examen. No cambies lo que ya estaba bien.
 
 ${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}`, "empieza con «## De qué trata»")}`;
+}
+
+/** El código del primer diagrama Mermaid de la ficha (sin las virgulillas), o null. */
+export function diagramaDe(f: Ficha | null): string | null {
+  if (!f) return null;
+  for (const t of [f.concepto, f.trata, f.ancla, ...f.recordar, ...f.distinguir, ...f.hechos]) {
+    // Abre con ~~~mermaid (o ```mermaid) y cierra con el mismo carácter, como en TextoRico.
+    const m = t.match(/^[ \t]*([~`])\1{2,}[ \t]*mermaid\b[^\n]*\n([\s\S]*?)\n[ \t]*\1{3,}[ \t]*$/m);
+    if (m?.[2].trim()) return m[2];
+  }
+  return null;
 }
 
 /** Pregunta del repaso a ciegas: la de la ficha o, si no vino, una general. */
