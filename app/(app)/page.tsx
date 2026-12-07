@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/supabase/server";
-import { cuando, diaDe, diasEntre, fechaCorta, hoy, pesos, rangoMes } from "@/lib/fechas";
+import { diaDe, diasEntre, fechaCorta, hoy, pesos, rangoMes } from "@/lib/fechas";
 import { traerTodo } from "@/lib/paginar";
 import { siguienteEnRuta } from "@/lib/universo";
 import { Anillo } from "@/components/ui";
@@ -9,6 +9,7 @@ import { alternarHabito } from "@/app/acciones";
 import { aCuenta, enPesos, trmHoy } from "@/lib/cuentas";
 import { sugerencias } from "@/lib/ahora";
 import { QueHago } from "@/components/QueHago";
+import { activos, arbolDeHoy, freno, repasosDeHoy, MAX_ABIERTOS } from "@/lib/plan";
 
 type PasoRuta = { id: string; padre_id: string | null; tipo: string; titulo: string; orden: number; estado: string; ficha_en: string | null };
 
@@ -22,10 +23,11 @@ export default async function Hoy() {
   const dia = hoy();
   const { desde, hasta } = rangoMes(dia.slice(0, 7));
 
-  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs, repasoQ, recienteQ, cuentasQ, ultimaQ, trm, cuadresQ, anotadoQ, ciegoQ] = await Promise.all([
-    supabase.from("nodos").select("id, titulo, arbol_id, ficha_en, repaso_proximo").eq("estado", "aprendiendo").eq("archivado", false).in("tipo", ["tema", "reto"]).order("actualizado", { ascending: false }).limit(7),
-    supabase.from("nodos").select("id, titulo, icono").eq("tipo", "arbol"),
-    supabase.from("avance_arboles").select("hechos, aprendiendo"),
+  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs, repasoQ, recienteQ, cuentasQ, ultimaQ, trm, cuadresQ, anotadoQ, ciegoQ, repasadosQ, fichasQ] = await Promise.all([
+    // El tema que dejaste a medias: empezado y sin ficha guardada.
+    supabase.from("nodos").select("id, titulo, arbol_id").eq("estado", "aprendiendo").is("ficha_en", null).eq("archivado", false).in("tipo", ["tema", "reto"]).order("actualizado", { ascending: false }).limit(1),
+    supabase.from("nodos").select("id, titulo, icono, plan_orden").eq("tipo", "arbol").eq("archivado", false),
+    supabase.from("avance_arboles").select("arbol_id, total, hechos, aprendiendo, saltados"),
     supabase.from("habitos").select("id, nombre, categoria").eq("activo", true).order("orden"),
     supabase.from("registros_habito").select("habito_id").eq("fecha", dia),
     supabase.from("movimientos").select("tipo, monto").gte("fecha", desde).lt("fecha", hasta),
@@ -40,26 +42,45 @@ export default async function Hoy() {
     supabase.from("movimientos").select("created_at").order("created_at", { ascending: false }).limit(1),
     supabase.from("nodos").select("id, titulo").ilike("ficha->>concepto", "%mermaid%").eq("archivado", false).gt("repaso_proximo", dia)
       .order("repaso_proximo").limit(1),
+    // Para el plan: los repasos que ya hiciste hoy y cuándo estudiaste por última vez cada árbol.
+    supabase.from("repasos").select("nodo_id").gte("created_at", `${dia}T00:00:00-05:00`).limit(500),
+    supabase.from("nodos").select("arbol_id, ficha_en").not("ficha_en", "is", null).not("arbol_id", "is", null).eq("archivado", false).order("ficha_en", { ascending: false }).limit(300),
   ]);
   const cuentas = (cuentasQ.data ?? []).map(aCuenta);
   const plata = cuentas.reduce((s, c) => s + enPesos(c, trm?.valor ?? null), 0);
 
   const porRepasar = repasoQ.count ?? 0;
-  // «Sigue con»: el tema que dejaste a medias (sin ficha) o, si no hay, el siguiente del árbol en el que andabas.
-  let sigue: { id: string; titulo: string; arbol_id: string; aMedias: boolean } | null = null;
-  const aMedias = (aprendiendoQ.data ?? []).find((t) => !t.ficha_en);
-  if (aMedias) sigue = { id: aMedias.id, titulo: aMedias.titulo, arbol_id: aMedias.arbol_id, aMedias: true };
-  const arbolReciente = recienteQ.data?.[0]?.arbol_id as string | undefined;
-  if (!sigue && arbolReciente) {
-    const ruta = await traerTodo<PasoRuta>((a, b) =>
-      supabase.from("nodos").select("id, padre_id, tipo, titulo, orden, estado, ficha_en").eq("arbol_id", arbolReciente).eq("archivado", false).order("orden").order("id").range(a, b));
-    const n = siguienteEnRuta(ruta, arbolReciente);
-    if (n) sigue = { id: n.id, titulo: n.titulo, arbol_id: arbolReciente, aMedias: n.estado === "aprendiendo" && !n.ficha_en };
-  }
-  const aprendiendo = (aprendiendoQ.data ?? []).filter((t) => t.id !== sigue?.id).slice(0, 6);
-  const arboles = new Map((arbolesQ.data ?? []).map((x) => [x.id, x]));
+  const repasadosHoy = new Set((repasadosQ.data ?? []).map((r) => r.nodo_id)).size;
+  const { hoy: repasosHoy, enEspera } = repasosDeHoy(porRepasar, repasadosHoy);
+  const arboles = new Map((arbolesQ.data ?? []).map((x) => [x.id as string, x]));
   const dominados = (avanceQ.data ?? []).reduce((t, x) => t + x.hechos, 0);
   const enCurso = (avanceQ.data ?? []).reduce((t, x) => t + x.aprendiendo, 0);
+
+  // Mi plan: los árboles activos rotan solos; hoy toca el que lleva más tiempo sin estudiarse.
+  const avance = new Map((avanceQ.data ?? []).map((x) => [x.arbol_id as string, x]));
+  const fila = (arbolesQ.data ?? []).filter((a) => a.plan_orden != null).sort((a, b) => a.plan_orden - b.plan_orden).map((a) => {
+    const v = avance.get(a.id);
+    return { id: a.id as string, titulo: a.titulo as string, icono: a.icono as string | null, pendientes: v ? Math.max(0, v.total - v.hechos - v.saltados - v.aprendiendo) : 0 };
+  });
+  const enJuego = activos(fila);
+  const ultimoEstudio = new Map<string, string>();
+  for (const f of fichasQ.data ?? []) if (!ultimoEstudio.has(f.arbol_id)) ultimoEstudio.set(f.arbol_id, f.ficha_en);
+  const ultimaFicha = fichasQ.data?.[0]?.ficha_en as string | undefined;
+  const estudiadoHoy = !!ultimaFicha && diaDe(ultimaFicha) === dia;
+
+  // «Tema de hoy»: el que dejaste a medias o, si no hay, el siguiente del árbol que toca.
+  let sigue: { id: string; titulo: string; arbol_id: string; aMedias: boolean } | null = null;
+  const aMedias = aprendiendoQ.data?.[0];
+  if (aMedias) sigue = { id: aMedias.id, titulo: aMedias.titulo, arbol_id: aMedias.arbol_id, aMedias: true };
+  const arbolHoy = arbolDeHoy(enJuego, ultimoEstudio)?.id ?? (fila.length ? undefined : (recienteQ.data?.[0]?.arbol_id as string | undefined));
+  if (!sigue && arbolHoy) {
+    const ruta = await traerTodo<PasoRuta>((a, b) =>
+      supabase.from("nodos").select("id, padre_id, tipo, titulo, orden, estado, ficha_en").eq("arbol_id", arbolHoy).eq("archivado", false).order("orden").order("id").range(a, b));
+    const n = siguienteEnRuta(ruta, arbolHoy);
+    if (n) sigue = { id: n.id, titulo: n.titulo, arbol_id: arbolHoy, aMedias: n.estado === "aprendiendo" && !n.ficha_en };
+  }
+  // Un tema nuevo se frena si ya estudiaste hoy, si hay mucho repaso atrasado o si tienes muchos abiertos.
+  const motivo = sigue && !sigue.aMedias ? freno({ estudiadoHoy, vencidos: porRepasar, abiertos: enCurso }) : null;
 
   const listaHabitos = habitos.data ?? [];
   const hechosHoy = new Set((hechos.data ?? []).map((r) => r.habito_id));
@@ -73,8 +94,8 @@ export default async function Hoy() {
   const anotado = anotadoQ.data?.[0]?.created_at as string | undefined;
   const ciego = ciegoQ.data?.[0];
   const ahora = sugerencias({
-    porRepasar,
-    sigue: sigue && { id: sigue.id, titulo: sigue.titulo, arbolId: sigue.arbol_id, aMedias: sigue.aMedias },
+    porRepasar: repasosHoy,
+    sigue: !sigue || motivo ? null : { id: sigue.id, titulo: sigue.titulo, arbolId: sigue.arbol_id, aMedias: sigue.aMedias },
     ciego: ciego ? { id: ciego.id, titulo: ciego.titulo } : null,
     cuentas: cuentas.map((c) => {
       const q = ultimoCuadre.get(c.id);
@@ -83,6 +104,11 @@ export default async function Hoy() {
     diasSinAnotar: anotado ? diasEntre(diaDe(anotado), dia) : null,
     habitosFaltan: listaHabitos.length - hechosHoy.size,
   });
+  const frenos = {
+    estudiado: { icono: "✓", titulo: "Tema de hoy: listo", detalle: "Mañana sigue:" },
+    atraso: { icono: "🧠", titulo: "Hoy solo repaso", detalle: `Tienes ${porRepasar} repasos atrasados. Después sigue:` },
+    abiertos: { icono: "🔒", titulo: "Primero cierra lo abierto", detalle: `Tienes ${enCurso} temas abiertos (el tope es ${MAX_ABIERTOS}). Repásalos bien y sigue:` },
+  } as const;
 
   return (
     <main className="entrada mx-auto max-w-3xl space-y-8">
@@ -118,55 +144,53 @@ export default async function Hoy() {
           <h2 className="display text-2xl text-texto">Estudio de hoy</h2>
           <Link href="/estudio" className="text-xs text-tenue hover:text-oro">🌌 Mi universo →</Link>
         </div>
-        {porRepasar > 0 && (
+        {repasosHoy > 0 ? (
           <Link href="/estudio/repasar" className="tarjeta latido group flex items-center gap-4 transition hover:-translate-y-0.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-oro text-2xl" aria-hidden>🧠</span>
             <span className="min-w-0 flex-1">
               <span className="kicker block">Repasar hoy</span>
-              <span className="block text-base font-semibold text-texto">{porRepasar} {porRepasar === 1 ? "tema te espera" : "temas te esperan"}</span>
-              <span className="block text-xs text-tenue">Unos minutos, sin mirar la ficha.</span>
+              <span className="block text-base font-semibold text-texto">{repasosHoy} {repasosHoy === 1 ? "tema te espera" : "temas te esperan"}</span>
+              <span className="block text-xs text-tenue">Unos minutos, sin mirar la ficha.{enEspera > 0 && ` Otros ${enEspera} esperan su día.`}</span>
             </span>
             <span className="text-sm font-semibold text-oro group-hover:translate-x-0.5">Empezar →</span>
           </Link>
+        ) : repasadosHoy > 0 && (
+          <p className="flex items-center justify-between gap-3 rounded-2xl bg-menta/10 px-4 py-3 text-sm text-texto">
+            <span>✓ Repasos de hoy: listos{enEspera > 0 && <span className="text-tenue"> · {enEspera} esperan su día</span>}</span>
+            {enEspera > 0 && <Link href="/estudio/repasar?mas=1" className="shrink-0 text-xs text-tenue hover:text-oro">Hacer más →</Link>}
+          </p>
         )}
-        {sigue && (
+        {sigue && !motivo && (
           <Link href={`/estudio/arbol/${sigue.arbol_id}?n=${sigue.id}`} className="tarjeta group flex items-center gap-4 transition hover:-translate-y-0.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#ffc8a8] text-2xl" aria-hidden>{arboles.get(sigue.arbol_id)?.icono ?? "🌱"}</span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-tenue">Sigue con</span>
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-tenue">{sigue.aMedias ? "Termina el que empezaste" : "Tema de hoy"}</span>
               <span className="line-clamp-2 text-base font-semibold leading-snug text-texto">{sigue.titulo}</span>
               <span className="block truncate text-xs text-tenue">{arboles.get(sigue.arbol_id)?.titulo}</span>
             </span>
             <span className="text-sm font-semibold text-oro group-hover:translate-x-0.5">Estudiar →</span>
           </Link>
         )}
-        {aprendiendo.length > 0 && (
-          <div>
-            <p className="etiqueta">Lo que estás aprendiendo</p>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {aprendiendo.map((t) => {
-                const a = t.arbol_id ? arboles.get(t.arbol_id) : null;
-                const estado = !t.ficha_en
-                  ? "Falta pegar la ficha"
-                  : t.repaso_proximo && t.repaso_proximo <= dia ? "Toca repasar" : t.repaso_proximo ? `Repaso ${cuando(t.repaso_proximo, dia)}` : "Ficha guardada";
-                return (
-                  <li key={t.id}>
-                    <Link href={`/estudio/arbol/${t.arbol_id}?n=${t.id}`} className="tarjeta group flex items-center gap-3 transition hover:-translate-y-0.5">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ffc8a8] text-lg" aria-hidden>{a?.icono ?? "🌱"}</span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[11px] text-tenue">{a?.titulo}</span>
-                        <span className="line-clamp-2 text-sm font-semibold leading-snug text-texto">{t.titulo}</span>
-                        <span className="block text-[11px] text-tenue">{estado}</span>
-                      </span>
-                      <span className="text-xs font-semibold text-oro group-hover:translate-x-0.5">Seguir →</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+        {sigue && motivo && (
+          <div className="flex items-center gap-4 rounded-3xl border border-dashed border-linea-2 px-5 py-4">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-panel text-2xl" aria-hidden>{frenos[motivo].icono}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-semibold text-texto">{frenos[motivo].titulo}</span>
+              <span className="block text-xs text-tenue">{frenos[motivo].detalle} <b className="font-medium text-suave">{sigue.titulo}</b></span>
+            </span>
+            <Link href={`/estudio/arbol/${sigue.arbol_id}?n=${sigue.id}`} className="shrink-0 text-xs text-tenue hover:text-oro">Adelantar →</Link>
           </div>
         )}
-        {!porRepasar && !sigue && aprendiendo.length === 0 && (
+        {fila.length === 0 ? (
+          <Link href="/estudio#plan" className="block rounded-2xl bg-oro/10 px-4 py-3 text-sm text-texto hover:bg-oro/15">
+            🗓️ <b>Arma tu plan:</b> elige 3 árboles y la app decide por ti qué estudiar cada día →
+          </Link>
+        ) : (
+          <Link href="/estudio#plan" className="block truncate text-xs text-tenue hover:text-oro">
+            🗓️ Tu plan rota entre: {enJuego.map((a) => `${a.icono ?? "🌱"} ${a.titulo}`).join(" · ") || "ningún árbol con temas pendientes"}
+          </Link>
+        )}
+        {!porRepasar && !sigue && !repasadosHoy && (
           <div className="tarjeta text-sm text-suave">
             Todavía no tienes temas en curso. Abre <Link href="/estudio" className="font-semibold text-oro underline-offset-4 hover:underline">tu universo</Link>, elige un tema y copia su prompt.
           </div>

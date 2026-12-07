@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import { agendar, diagramaDe, NOTAS, preguntaDeRepaso, type Ficha, type Nota, type Pregunta } from "@/lib/bitacora";
+import { agendar, diagramaDe, nivelDe, NIVELES, NOTAS, preguntaDeRepaso, promptExaminador, type Ficha, type Nota, type Pregunta } from "@/lib/bitacora";
 import { cuando } from "@/lib/fechas";
+import { CopiarPrompt } from "./CopiarPrompt";
 import { DiagramaCiego } from "./DiagramaCiego";
 import { FichaVista } from "./FichaVista";
 import { TextoRico } from "./TextoRico";
@@ -29,6 +30,8 @@ export function Recordar({ titulo, ficha, pendientes, nivel, anterior, enviar, t
   const [error, setError] = useState("");
   const [fin, setFin] = useState<{ nota: Nota; proximo: string } | null>(null);
   const diagrama = diagramaDe(ficha);
+  const escalon = nivelDe(nivel);
+  const numero = NIVELES.indexOf(escalon) + 1;
 
   async function calificar(nota: Nota) {
     setEnviando(true);
@@ -51,8 +54,19 @@ export function Recordar({ titulo, ficha, pendientes, nivel, anterior, enviar, t
   return (
     <div className="space-y-4">
       <div>
-        <p className="kicker">Recuérdalo sin mirar</p>
-        <TextoRico texto={preguntaDeRepaso(titulo, ficha)} className="mt-2 text-[17px] font-medium leading-snug text-texto" />
+        <div className="flex items-center justify-between gap-3">
+          <p className="kicker">Sin mirar · nivel {numero} de {NIVELES.length}: {escalon.nombre}</p>
+          <span className="flex shrink-0 gap-1" aria-hidden>
+            {NIVELES.map((n, k) => <span key={n.nombre} className={`h-1.5 w-4 rounded-full ${k < numero ? "bg-oro" : "bg-panel-3"}`} />)}
+          </span>
+        </div>
+        <p className="mt-2 text-[17px] font-medium leading-snug text-texto">{escalon.reto}</p>
+        {numero <= 2 && ficha.pregunta && (
+          <div className="mt-2 rounded-2xl bg-panel-2 px-3.5 py-2.5">
+            <p className="etiqueta">Un caso para empezar</p>
+            <TextoRico texto={preguntaDeRepaso(titulo, ficha)} className="text-sm text-suave" />
+          </div>
+        )}
       </div>
       {!revelado ? (
         <>
@@ -62,6 +76,15 @@ export function Recordar({ titulo, ficha, pendientes, nivel, anterior, enviar, t
           <button type="button" onClick={() => setRevelado(true)} className="boton w-full">
             {escrito.trim() ? "Revelar la ficha" : "No me acuerdo · revelar"}
           </button>
+          <details className="group rounded-2xl border border-linea px-3.5 py-3">
+            <summary className="cursor-pointer list-none text-sm font-medium text-texto">
+              <span className="inline-block transition group-open:rotate-90" aria-hidden>▸</span> 🎓 ¿Quieres un examen de verdad? Examen oral con tu IA
+            </summary>
+            <p className="mt-2 text-xs text-suave">
+              La IA te pregunta de una en una, no te da la respuesta y sube la dificultad. Al final te dice tu nota y tus huecos. Vuelve aquí, revela la ficha y marca esa misma nota.
+            </p>
+            <div className="mt-2.5"><CopiarPrompt texto={promptExaminador({ titulo, ficha, nivel })} etiqueta={`Copiar examen oral · nivel ${numero}`} /></div>
+          </details>
         </>
       ) : (
         <>
@@ -72,7 +95,7 @@ export function Recordar({ titulo, ficha, pendientes, nivel, anterior, enviar, t
             </div>
           )}
           <div className="rounded-2xl border border-linea-2 p-4">
-            <FichaVista ficha={ficha} partes={["concepto", "ancla", "recordar"]} />
+            <FichaVista ficha={ficha} partes={["concepto", "distinguir", "ancla", "recordar"]} />
           </div>
           {pendientes.length > 0 && (
             <div className="rounded-2xl bg-coral/10 p-3.5">

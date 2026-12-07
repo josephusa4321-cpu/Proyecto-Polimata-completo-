@@ -2,13 +2,16 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Lienzo } from "./Lienzo";
-import { disponerRadial, limites, r1, type Nodo } from "@/lib/universo";
+import { curvaEntre, disponerUniverso, enlaceRadial, limites, r1, type Caja, type Nodo } from "@/lib/universo";
 
 export type NodoUniverso = Pick<Nodo, "id" | "padre_id" | "tipo" | "titulo" | "icono" | "color" | "orden" | "descripcion">;
 export type Avance = { total: number; hechos: number; aprendiendo: number; saltados: number };
 export type EnlaceArboles = { a: string; b: string; n: number };
 
 const MEDIDA = { raiz: { w: 170, h: 170 }, rama: { w: 230, h: 92 }, area: { w: 200, h: 64 }, arbol: { w: 190, h: 104 } } as const;
+/** Grosor de la línea que llega a cada tipo de nodo. */
+const GROSOR = { raiz: 0, rama: 5, area: 3.5, arbol: 2.5 } as const;
+const PAD = 90;
 
 export function Universo({ nodos, avance, enlaces }: { nodos: NodoUniverso[]; avance: Record<string, Avance>; enlaces: EnlaceArboles[] }) {
   const [sobre, setSobre] = useState<string | null>(null);
@@ -20,12 +23,12 @@ export function Universo({ nodos, avance, enlaces }: { nodos: NodoUniverso[]; av
     return m;
   }, [nodos]);
 
-  // Color de cada nodo: el de su rama.
+  // Color de cada nodo: el de su área o, si no tiene, el de su rama.
   const colorDe = useMemo(() => {
     const m = new Map<string, string>();
     const pintar = (id: string, c: string) => {
       const n = porId.get(id);
-      const propio = n?.tipo === "rama" ? n.color ?? c : c;
+      const propio = n?.tipo === "rama" || n?.tipo === "area" ? n.color ?? c : c;
       m.set(id, propio);
       (hijos.get(id) ?? []).forEach((h) => pintar(h, propio));
     };
@@ -50,58 +53,59 @@ export function Universo({ nodos, avance, enlaces }: { nodos: NodoUniverso[]; av
     return m;
   }, [raiz, hijos, avance]);
 
-  const cajas = useMemo(() => {
-    if (!raiz) return new Map();
-    return disponerRadial(raiz.id, (id) => hijos.get(id) ?? [], (id) => MEDIDA[porId.get(id)?.tipo as keyof typeof MEDIDA] ?? MEDIDA.arbol, 250, 150);
+  // Raíz al centro, ramas y áreas en anillos y todos los árboles en la órbita de afuera.
+  const { cajas, orbitas } = useMemo(() => {
+    if (!raiz) return { cajas: new Map<string, Caja>(), orbitas: [] as number[] };
+    return disponerUniverso(raiz.id, (id) => hijos.get(id) ?? [], (id) => MEDIDA[porId.get(id)?.tipo as keyof typeof MEDIDA] ?? MEDIDA.arbol,
+      (id) => porId.get(id)?.tipo === "arbol");
   }, [raiz, hijos, porId]);
+
+  // Árboles que comparten temas: cada curva esquiva las cajas que tiene en medio.
+  const curvas = useMemo(() => {
+    const todas = [...cajas.values()];
+    return enlaces.flatMap((e) => {
+      const a = cajas.get(e.a), b = cajas.get(e.b);
+      return a && b ? [{ ...e, d: curvaEntre(a, b, todas) }] : [];
+    });
+  }, [cajas, enlaces]);
 
   if (!raiz) return null;
   const lim = limites(cajas.values());
-  const PAD = 90;
-  const c = (id: string) => {
-    const k = cajas.get(id);
-    return k ? { x: k.x - lim.x0 + PAD + k.w / 2, y: k.y - lim.y0 + PAD + k.h / 2 } : null;
-  };
-  const o = c(raiz.id)!;
+  // Las cajas y las líneas se calculan con la raíz en (0, 0); en el lienzo se corren hasta aquí.
+  const dx = r1(PAD - lim.x0), dy = r1(PAD - lim.y0);
   const pct = (a?: Avance) => (a && a.total - a.saltados > 0 ? Math.round((a.hechos / (a.total - a.saltados)) * 100) : 0);
   const maxEnlace = Math.max(1, ...enlaces.map((e) => e.n));
 
   return (
     <div className="space-y-4">
-      <Lienzo contenido={{ w: lim.w + PAD * 2, h: lim.h + PAD * 2 }} clave="universo" alto="min(80vh, 860px)" legible={0}>
+      <Lienzo contenido={{ w: lim.w + PAD * 2, h: lim.h + PAD * 2 }} clave="universo" alto="min(80vh, 860px, 120vw)" legible={0}>
         <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={lim.w + PAD * 2} height={lim.h + PAD * 2} aria-hidden>
-          {/* órbitas */}
-          {[1, 2, 3].map((p) => {
-            const r = [...cajas.values()].find((k) => k.prof === p);
-            if (!r) return null;
-            const cc = c(r.id)!;
-            return <circle key={p} cx={o.x} cy={o.y} r={r1(Math.hypot(cc.x - o.x, cc.y - o.y))} fill="none" stroke="#15171c" strokeOpacity={0.06} strokeDasharray="3 6" />;
-          })}
-          {/* conexiones entre árboles */}
-          {enlaces.map((e) => {
-            const a = c(e.a), b = c(e.b);
-            if (!a || !b) return null;
-            const activo = sobre && (sobre === e.a || sobre === e.b);
-            const ctrl = { x: r1(((a.x + b.x) / 2) * 0.55 + o.x * 0.45), y: r1(((a.y + b.y) / 2) * 0.55 + o.y * 0.45) };
-            return (
-              <path key={`${e.a}-${e.b}`} d={`M ${a.x} ${a.y} Q ${ctrl.x} ${ctrl.y} ${b.x} ${b.y}`} fill="none"
-                stroke={activo ? "#f2582a" : "#8b5cf6"} strokeWidth={r1(1 + (e.n / maxEnlace) * 5)} strokeDasharray="6 6"
-                opacity={sobre ? (activo ? 0.9 : 0.06) : 0.22} />
-            );
-          })}
-          {/* ramas */}
-          {[...cajas.values()].map((k) => {
-            const n = porId.get(k.id);
-            if (!n?.padre_id) return null;
-            const a = c(n.padre_id), b = c(k.id);
-            if (!a || !b) return null;
-            return <line key={`r-${k.id}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={colorDe.get(k.id)} strokeOpacity={0.5} strokeWidth={Math.max(2, 7 - k.prof * 1.8)} strokeLinecap="round" />;
-          })}
+          <g transform={`translate(${dx} ${dy})`}>
+            {/* órbitas */}
+            {orbitas.map((r) => <circle key={r} cx={0} cy={0} r={r} fill="none" stroke="#15171c" strokeOpacity={0.07} strokeDasharray="3 6" />)}
+            {/* ramas, áreas y árboles: cada línea sale y llega derecho, sin cruzar por debajo de otras cajas */}
+            {[...cajas.values()].map((k) => {
+              const n = porId.get(k.id);
+              const padre = n?.padre_id ? cajas.get(n.padre_id) : undefined;
+              if (!n || !padre) return null;
+              return <path key={`r-${k.id}`} d={enlaceRadial(padre, k)} fill="none" stroke={colorDe.get(k.id)} strokeOpacity={0.45}
+                strokeWidth={GROSOR[n.tipo as keyof typeof GROSOR] ?? 2.5} strokeLinecap="round" />;
+            })}
+            {/* árboles que comparten temas */}
+            {curvas.map((e) => {
+              const activo = sobre === e.a || sobre === e.b;
+              return (
+                <path key={`${e.a}-${e.b}`} d={e.d} fill="none" stroke={activo ? "#f2582a" : "#15171c"} strokeLinecap="round"
+                  strokeWidth={r1(1 + (e.n / maxEnlace) * 3)} strokeDasharray={activo ? "8 6" : "1 7"}
+                  opacity={sobre ? (activo ? 0.9 : 0.04) : 0.22} />
+              );
+            })}
+          </g>
         </svg>
 
         {[...cajas.values()].map((k) => {
           const n = porId.get(k.id)!;
-          const x = k.x - lim.x0 + PAD, y = k.y - lim.y0 + PAD;
+          const x = k.x + dx, y = k.y + dy;
           const col = colorDe.get(k.id) ?? "#15171c";
           const av = sumado.get(k.id);
           const p = pct(av);
@@ -160,7 +164,7 @@ export function Universo({ nodos, avance, enlaces }: { nodos: NodoUniverso[]; av
                         <span className="w-6 text-center">{a.icono ?? "🌱"}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm text-texto">{a.titulo}</span>
-                          <span className="mt-1 block h-1 overflow-hidden rounded-full bg-panel-3"><span className="block h-full" style={{ width: `${pct(av)}%`, background: col }} /></span>
+                          <span className="mt-1 block h-1 overflow-hidden rounded-full bg-panel-3"><span className="block h-full" style={{ width: `${pct(av)}%`, background: colorDe.get(a.id) ?? col }} /></span>
                         </span>
                         <span className="cifra w-16 text-right text-[11px] text-tenue">{av?.total ? `${av.hechos}/${av.total}` : "semilla"}</span>
                       </Link>

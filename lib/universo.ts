@@ -292,6 +292,154 @@ export function disponerRadial(raiz: string, hijosDe: Hijos, medida: Medida, ani
   return cajas;
 }
 
+/** Arco mínimo entre dos cajas vecinas de w×h sobre un círculo, en el ángulo a: a los lados manda el alto; arriba y abajo, el ancho. */
+function arcoCaja(w: number, h: number, a: number, aire: number) {
+  const s = Math.abs(Math.sin(a)), c = Math.abs(Math.cos(a));
+  return Math.min(s > 1e-9 ? (w + aire) / s : Infinity, c > 1e-9 ? (h + aire) / c : Infinity);
+}
+
+const centroDe = (c: Caja) => ({ x: c.x + c.w / 2, y: c.y + c.h / 2 });
+
+/** ¿Se pisan dos cajas (dejando `m` de aire)? */
+function chocan(a: Caja, b: Caja, m: number) {
+  return Math.abs(a.x + a.w / 2 - b.x - b.w / 2) < (a.w + b.w) / 2 + m && Math.abs(a.y + a.h / 2 - b.y - b.h / 2) < (a.h + b.h) / 2 + m;
+}
+
+/**
+ * «Mi universo»: la raíz en el centro, las ramas y las áreas en anillos intermedios y TODOS
+ * los árboles (`esPlaneta`) en el anillo de afuera, como planetas en una misma órbita.
+ * Cada árbol recibe el arco que necesita según dónde cae (a los lados manda su alto; arriba y
+ * abajo, su ancho), con aire entre ramas y entre áreas, y cada rama o área queda en medio de
+ * sus árboles. La primera rama queda arriba. Al final se comprueba que ninguna caja pise a otra;
+ * si alguna lo hace, todo se aleja un poco del centro. Coordenadas con la raíz en (0, 0).
+ */
+export function disponerUniverso(
+  raiz: string,
+  hijosDe: Hijos,
+  medida: Medida,
+  esPlaneta: (id: string) => boolean,
+  { aire = 24, entreRamas = 150, entreAreas = 70 } = {},
+) {
+  const cajas = new Map<string, Caja>();
+  const m0 = medida(raiz);
+  const ponerRaiz = () => cajas.set(raiz, { id: raiz, x: -m0.w / 2, y: -m0.h / 2, w: m0.w, h: m0.h, prof: 0 });
+  ponerRaiz();
+
+  // Hojas en orden (los árboles, y las ramas o áreas todavía vacías), cada una con su ruta desde la raíz.
+  type Hoja = { id: string; ruta: string[]; planeta: boolean; w: number; h: number };
+  const hojas: Hoja[] = [];
+  const centros: { id: string; prof: number; desde: number; hasta: number }[] = [];
+  const recorrer = (id: string, ruta: string[]) => {
+    const hijos = hijosDe(id);
+    if (id !== raiz && (esPlaneta(id) || !hijos.length)) {
+      hojas.push({ id, ruta: [...ruta, id], planeta: esPlaneta(id), ...medida(id) });
+      return;
+    }
+    const desde = hojas.length;
+    hijos.forEach((h) => recorrer(h, [...ruta, id]));
+    if (id !== raiz) centros.push({ id, prof: ruta.length, desde, hasta: hojas.length - 1 });
+  };
+  recorrer(raiz, []);
+  const n = hojas.length;
+  if (!n) return { cajas, orbitas: [] as number[] };
+
+  // Aire entre una hoja y la siguiente: mucho entre ramas distintas, algo entre áreas.
+  const hueco = (a: Hoja, b: Hoja) =>
+    a === b ? 0 : a.ruta[1] !== b.ruta[1] ? entreRamas : a.ruta[2] !== b.ruta[2] && Math.max(a.ruta.length, b.ruta.length) > 3 ? entreAreas : 0;
+
+  // El arco de cada hoja depende de su ángulo y el ángulo, de los arcos: unas vueltas hasta que se asienta.
+  const otraRama = hojas.findIndex((h) => h.ruta[1] !== hojas[0].ruta[1]);
+  const finPrimera = (otraRama === -1 ? n : otraRama) - 1;
+  let ang = hojas.map((_, i) => -Math.PI / 2 + (2 * Math.PI * i) / n);
+  let largo = 0;
+  const VUELTAS = 12;
+  // Distancia entre la hoja i y la siguiente j, medida en la dirección que las une (el ángulo medio).
+  const paso = (i: number, j: number, aj: number) =>
+    arcoCaja((hojas[i].w + hojas[j].w) / 2, (hojas[i].h + hojas[j].h) / 2, (ang[i] + aj) / 2, aire) + hueco(hojas[i], hojas[j]);
+  for (let v = 0; v < VUELTAS; v++) {
+    const s = [0];
+    for (let i = 1; i < n; i++) s[i] = s[i - 1] + paso(i - 1, i, ang[i]);
+    largo = s[n - 1] + paso(n - 1, 0, ang[0] + 2 * Math.PI);
+    const medio = (s[0] + s[finPrimera]) / 2;
+    const nuevo = s.map((x) => -Math.PI / 2 + (2 * Math.PI * (x - medio)) / largo);
+    ang = v < 2 || v === VUELTAS - 1 ? nuevo : ang.map((a, i) => (a + nuevo[i]) / 2);
+  }
+
+  // Anillos: ramas, áreas… repartidos parejo entre la raíz y la órbita de los árboles.
+  const profHub = (h: Hoja) => h.ruta.length - 1;
+  const profMax = Math.max(0, ...centros.map((c) => c.prof), ...hojas.filter((h) => !h.planeta).map(profHub));
+  const medio = (w: number, h: number) => Math.max(w, h) / 2;
+  const r0 = medio(m0.w, m0.h);
+  const medioPorProf = Array.from({ length: profMax + 1 }, () => 0);
+  for (const c of centros) medioPorProf[c.prof] = Math.max(medioPorProf[c.prof], medio(medida(c.id).w, medida(c.id).h));
+  for (const h of hojas) if (!h.planeta) medioPorProf[profHub(h)] = Math.max(medioPorProf[profHub(h)], medio(h.w, h.h));
+  const medioPlaneta = Math.max(0, ...hojas.filter((h) => h.planeta).map((h) => medio(h.w, h.h)));
+  const minimo = r0 + medioPorProf.slice(1).reduce((t, m) => t + 2 * aire + 2 * m, 0) + 2 * aire + medioPlaneta;
+  const R = Math.max(largo / (2 * Math.PI), minimo);
+  const anillo = (p: number) => r0 + ((R - r0) * p) / (profMax + 1);
+
+  const poner = (id: string, r: number, a: number, prof: number) => {
+    const { w, h } = medida(id);
+    cajas.set(id, { id, x: r1(r * Math.cos(a) - w / 2), y: r1(r * Math.sin(a) - h / 2), w, h, prof, angulo: r1(a * 1000) / 1000 });
+  };
+  let escala = 1;
+  for (let vuelta = 0; vuelta < 40; vuelta++) {
+    cajas.clear();
+    ponerRaiz();
+    hojas.forEach((h, i) => poner(h.id, (h.planeta ? R : anillo(profHub(h))) * escala, ang[i], profHub(h)));
+    for (const c of centros) poner(c.id, anillo(c.prof) * escala, (ang[c.desde] + ang[c.hasta]) / 2, c.prof);
+    const lista = [...cajas.values()];
+    if (!lista.some((a, i) => lista.some((b, j) => j > i && chocan(a, b, 10)))) break;
+    escala *= 1.05;
+  }
+
+  const enUso = new Set<number>();
+  for (const c of centros) enUso.add(c.prof);
+  for (const h of hojas) enUso.add(h.planeta ? profMax + 1 : profHub(h));
+  const orbitas = [...enUso].sort((a, b) => a - b).map((p) => r1((p > profMax ? R : anillo(p)) * escala));
+  return { cajas, orbitas };
+}
+
+/**
+ * Enlace de padre a hijo como en un dendrograma radial: sale del padre y llega al hijo
+ * en dirección radial, así nunca cruza por debajo de las cajas vecinas.
+ */
+export function enlaceRadial(padre: Caja, hijo: Caja) {
+  const P = centroDe(padre), H = centroDe(hijo);
+  // Solo sumas, productos y raíces (sin seno ni coseno): así el servidor y el navegador dan lo mismo.
+  const rp = Math.sqrt(P.x * P.x + P.y * P.y), rh = Math.sqrt(H.x * H.x + H.y * H.y), rm = (rp + rh) / 2;
+  const kh = rh > 0 ? rm / rh : 0;
+  const C1 = rp < 1 ? { x: H.x * kh, y: H.y * kh } : { x: (P.x * rm) / rp, y: (P.y * rm) / rp };
+  return `M ${r1(P.x)} ${r1(P.y)} C ${r1(C1.x)} ${r1(C1.y)} ${r1(H.x * kh)} ${r1(H.y * kh)} ${r1(H.x)} ${r1(H.y)}`;
+}
+
+/**
+ * Curva entre dos cajas del universo: sale de cada una hacia el centro y se hunde solo lo
+ * necesario para no pasar por debajo de ninguna otra caja (o salta por fuera si es más limpio).
+ */
+export function curvaEntre(a: Caja, b: Caja, todas: Caja[]) {
+  const A = centroDe(a), B = centroDe(b);
+  const dentro = (x: number, y: number, c: Caja, m: number) => x > c.x - m && x < c.x + c.w + m && y > c.y - m && y < c.y + c.h + m;
+  const otras = todas.filter((c) => c.id !== a.id && c.id !== b.id);
+  let mejor = { s: 0.5, choques: Infinity };
+  // Primero curvas suaves hacia adentro; si algo estorba, un puente por fuera; si no, más hondo.
+  for (const s of [0.86, 0.76, 0.66, 1.22, 0.56, 0.46, 0.36, 0.26]) {
+    let choques = 0;
+    for (let i = 1; i < 60; i++) {
+      const t = i / 60, u = 1 - t;
+      const k0 = u * u * u, k1 = 3 * u * u * t * s, k2 = 3 * u * t * t * s, k3 = t * t * t;
+      const x = (k0 + k1) * A.x + (k2 + k3) * B.x;
+      const y = (k0 + k1) * A.y + (k2 + k3) * B.y;
+      if (dentro(x, y, a, 2) || dentro(x, y, b, 2)) continue;
+      if (otras.some((c) => dentro(x, y, c, 8))) choques++;
+    }
+    if (choques < mejor.choques) mejor = { s, choques };
+    if (!choques) break;
+  }
+  const { s } = mejor;
+  return `M ${r1(A.x)} ${r1(A.y)} C ${r1(A.x * s)} ${r1(A.y * s)} ${r1(B.x * s)} ${r1(B.y * s)} ${r1(B.x)} ${r1(B.y)}`;
+}
+
 /** Rectángulo que contiene todas las cajas. */
 export function limites(cajas: Iterable<Caja>) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
