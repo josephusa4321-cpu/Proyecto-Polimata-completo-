@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/supabase/server";
-import { cuando, fechaCorta, hoy, pesos, rangoMes } from "@/lib/fechas";
+import { cuando, diaDe, diasEntre, fechaCorta, hoy, pesos, rangoMes } from "@/lib/fechas";
 import { traerTodo } from "@/lib/paginar";
 import { siguienteEnRuta } from "@/lib/universo";
 import { Anillo } from "@/components/ui";
 import { FormMovimiento } from "@/components/formularios";
 import { alternarHabito } from "@/app/acciones";
 import { aCuenta, enPesos, trmHoy } from "@/lib/cuentas";
+import { sugerencias } from "@/lib/ahora";
+import { QueHago } from "@/components/QueHago";
 
 type PasoRuta = { id: string; padre_id: string | null; tipo: string; titulo: string; orden: number; estado: string; ficha_en: string | null };
 
@@ -20,7 +22,7 @@ export default async function Hoy() {
   const dia = hoy();
   const { desde, hasta } = rangoMes(dia.slice(0, 7));
 
-  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs, repasoQ, recienteQ, cuentasQ, ultimaQ, trm] = await Promise.all([
+  const [aprendiendoQ, arbolesQ, avanceQ, habitos, hechos, movs, repasoQ, recienteQ, cuentasQ, ultimaQ, trm, cuadresQ, anotadoQ, ciegoQ] = await Promise.all([
     supabase.from("nodos").select("id, titulo, arbol_id, ficha_en, repaso_proximo").eq("estado", "aprendiendo").eq("archivado", false).in("tipo", ["tema", "reto"]).order("actualizado", { ascending: false }).limit(7),
     supabase.from("nodos").select("id, titulo, icono").eq("tipo", "arbol"),
     supabase.from("avance_arboles").select("hechos, aprendiendo"),
@@ -33,19 +35,26 @@ export default async function Hoy() {
     supabase.from("saldos_cuentas").select("*").order("orden"),
     supabase.from("movimientos").select("cuenta_id").not("cuenta_id", "is", null).order("created_at", { ascending: false }).limit(1),
     trmHoy(),
+    // Para «¿Qué hago ahora?»: último cuadre de cada cuenta, último movimiento anotado y un tema con diagrama.
+    supabase.from("cuadres").select("cuenta_id, created_at").order("created_at", { ascending: false }).limit(200),
+    supabase.from("movimientos").select("created_at").order("created_at", { ascending: false }).limit(1),
+    supabase.from("nodos").select("id, titulo").ilike("ficha->>concepto", "%mermaid%").eq("archivado", false).gt("repaso_proximo", dia)
+      .order("repaso_proximo").limit(1),
   ]);
   const cuentas = (cuentasQ.data ?? []).map(aCuenta);
   const plata = cuentas.reduce((s, c) => s + enPesos(c, trm?.valor ?? null), 0);
 
   const porRepasar = repasoQ.count ?? 0;
   // «Sigue con»: el tema que dejaste a medias (sin ficha) o, si no hay, el siguiente del árbol en el que andabas.
-  let sigue: { id: string; titulo: string; arbol_id: string } | null = (aprendiendoQ.data ?? []).find((t) => !t.ficha_en) ?? null;
+  let sigue: { id: string; titulo: string; arbol_id: string; aMedias: boolean } | null = null;
+  const aMedias = (aprendiendoQ.data ?? []).find((t) => !t.ficha_en);
+  if (aMedias) sigue = { id: aMedias.id, titulo: aMedias.titulo, arbol_id: aMedias.arbol_id, aMedias: true };
   const arbolReciente = recienteQ.data?.[0]?.arbol_id as string | undefined;
   if (!sigue && arbolReciente) {
     const ruta = await traerTodo<PasoRuta>((a, b) =>
       supabase.from("nodos").select("id, padre_id, tipo, titulo, orden, estado, ficha_en").eq("arbol_id", arbolReciente).eq("archivado", false).order("orden").order("id").range(a, b));
     const n = siguienteEnRuta(ruta, arbolReciente);
-    if (n) sigue = { id: n.id, titulo: n.titulo, arbol_id: arbolReciente };
+    if (n) sigue = { id: n.id, titulo: n.titulo, arbol_id: arbolReciente, aMedias: n.estado === "aprendiendo" && !n.ficha_en };
   }
   const aprendiendo = (aprendiendoQ.data ?? []).filter((t) => t.id !== sigue?.id).slice(0, 6);
   const arboles = new Map((arbolesQ.data ?? []).map((x) => [x.id, x]));
@@ -58,6 +67,22 @@ export default async function Hoy() {
   const suma = (t: string) => (movs.data ?? []).filter((m) => m.tipo === t).reduce((s, m) => s + Number(m.monto), 0);
   const gastoMes = suma("gasto") - suma("reverso");
   const ingresoMes = suma("ingreso");
+
+  const ultimoCuadre = new Map<string, string>();
+  for (const q of cuadresQ.data ?? []) if (!ultimoCuadre.has(q.cuenta_id)) ultimoCuadre.set(q.cuenta_id, q.created_at);
+  const anotado = anotadoQ.data?.[0]?.created_at as string | undefined;
+  const ciego = ciegoQ.data?.[0];
+  const ahora = sugerencias({
+    porRepasar,
+    sigue: sigue && { id: sigue.id, titulo: sigue.titulo, arbolId: sigue.arbol_id, aMedias: sigue.aMedias },
+    ciego: ciego ? { id: ciego.id, titulo: ciego.titulo } : null,
+    cuentas: cuentas.map((c) => {
+      const q = ultimoCuadre.get(c.id);
+      return { nombre: c.nombre, dias: q ? diasEntre(diaDe(q), dia) : null };
+    }),
+    diasSinAnotar: anotado ? diasEntre(diaDe(anotado), dia) : null,
+    habitosFaltan: listaHabitos.length - hechosHoy.size,
+  });
 
   return (
     <main className="entrada mx-auto max-w-3xl space-y-8">
@@ -84,6 +109,8 @@ export default async function Hoy() {
           </Link>
         </div>
       </section>
+
+      <QueHago opciones={ahora} />
 
       {/* 1. Estudio */}
       <section className="space-y-4">
@@ -147,7 +174,7 @@ export default async function Hoy() {
       </section>
 
       {/* 2. Hábitos */}
-      <section className="space-y-4">
+      <section id="habitos" className="scroll-mt-6 space-y-4">
         <div className="flex items-end justify-between">
           <h2 className="display text-2xl text-texto">Hábitos</h2>
           <Link href="/habitos" className="text-xs text-tenue hover:text-oro">Ver mes →</Link>

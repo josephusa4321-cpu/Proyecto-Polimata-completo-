@@ -3,15 +3,13 @@ import { memo, useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 
 /**
- * Dibuja un diagrama Mermaid (flujo, línea de tiempo, mapa mental…) a partir de su texto.
- * La librería se carga solo cuando hay un diagrama en pantalla. Si el código tiene un
- * error, se muestra tal cual para que no se pierda nada.
+ * Convierte el texto Mermaid en SVG. La librería se carga solo cuando hay un diagrama
+ * en pantalla. `fallo`: el código tiene un error.
  */
-export const Diagrama = memo(function Diagrama({ codigo }: { codigo: string }) {
+export function useMermaid(codigo: string): { svg: string | null; fallo: boolean } {
   const id = `d${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const [svg, setSvg] = useState<string | null>(null);
   const [fallo, setFallo] = useState(false);
-  const [grande, setGrande] = useState(false);
 
   useEffect(() => {
     let vivo = true;
@@ -45,6 +43,27 @@ export const Diagrama = memo(function Diagrama({ codigo }: { codigo: string }) {
     };
   }, [codigo, id]);
 
+  return { svg, fallo };
+}
+
+/** Ancho natural del dibujo, en px (del viewBox). */
+export const anchoNatural = (svg: string) => Number(svg.match(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+)/)?.[1]) || 0;
+
+/**
+ * Se encoge para caber en el panel, pero no por debajo del 60 % de su tamaño natural
+ * (si no, la letra queda ilegible). Lo que no cabe se desliza de lado.
+ */
+export const estiloAncho = (svg: string) => ({ "--minimo": `${Math.round(Math.min(anchoNatural(svg), 760) * 0.6)}px` }) as React.CSSProperties;
+export const CLASE_ANCHO = "overflow-x-auto [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:min-w-(--minimo)";
+
+/**
+ * Dibuja un diagrama Mermaid (flujo, línea de tiempo, mapa mental…) a partir de su texto.
+ * Si el código tiene un error, se muestra tal cual para que no se pierda nada.
+ */
+export const Diagrama = memo(function Diagrama({ codigo }: { codigo: string }) {
+  const { svg, fallo } = useMermaid(codigo);
+  const [grande, setGrande] = useState(false);
+
   useEffect(() => {
     if (!grande) return;
     const cerrar = (e: KeyboardEvent) => e.key === "Escape" && setGrande(false);
@@ -59,17 +78,14 @@ export const Diagrama = memo(function Diagrama({ codigo }: { codigo: string }) {
       </pre>
     );
   if (!svg) return <div className="h-40 animate-pulse rounded-2xl bg-panel-2" aria-label="Dibujando diagrama" />;
-  // Se encoge para caber en el panel, pero no por debajo del 60 % de su tamaño natural
-  // (si no, la letra queda ilegible). Lo que no cabe se desliza de lado.
-  const natural = Number(svg.match(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+)/)?.[1]) || 0;
-  const minimo = Math.round(Math.min(natural, 760) * 0.6);
+  const natural = anchoNatural(svg);
   return (
     <>
       <button type="button" onClick={() => setGrande(true)} aria-label="Ver el diagrama en grande"
         className="group block w-full rounded-2xl border border-linea bg-panel p-3 text-left">
         <figure
-          style={{ "--minimo": `${minimo}px` } as React.CSSProperties}
-          className="overflow-x-auto [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:min-w-(--minimo)"
+          style={estiloAncho(svg)}
+          className={CLASE_ANCHO}
           // Mermaid en modo estricto limpia el SVG con DOMPurify.
           dangerouslySetInnerHTML={{ __html: svg }}
         />

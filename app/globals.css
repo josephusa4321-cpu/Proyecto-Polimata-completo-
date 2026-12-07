@@ -97,6 +97,27 @@ h1.display, h2.display { font-family: var(--font-serif); font-weight: 600; lette
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 
+/* Diagrama a ciegas: cajas tapadas (grises, punteadas) y destapadas (verdes). */
+.diagrama-ciego [data-n] { cursor: pointer; }
+.diagrama-ciego [data-n]:not([data-vista]) :is(rect, polygon, circle, ellipse, path) {
+  fill: var(--color-panel-2) !important;
+  stroke: var(--color-tenue) !important;
+  stroke-dasharray: 6 4;
+}
+.diagrama-ciego [data-n]:not([data-vista]) :is(.nodeLabel, text),
+.diagrama-ciego text[data-n]:not([data-vista]) {
+  color: var(--color-oro) !important;
+  fill: var(--color-oro) !important;
+  font-weight: 700;
+  font-size: 1.2em;
+}
+.diagrama-ciego [data-vista] :is(rect, polygon, circle, ellipse, path) {
+  fill: #e3f6ec !important;
+  stroke: var(--color-menta) !important;
+}
+.diagrama-ciego [data-nueva] { animation: destapar .4s ease-out both; transform-box: fill-box; transform-origin: center; }
+@keyframes destapar { from { opacity: .2; } to { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .entrada > *, .latido, .crecer, .crecer-x { animation: none; }
+  .entrada > *, .latido, .crecer, .crecer-x, .diagrama-ciego [data-nueva] { animation: none; }
 }

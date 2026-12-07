@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { detalleNodo, guardarFicha, guardarNotasNodo } from "@/app/acciones";
-import { promptEstudio, promptOtroExamen, TAMANOS_EXAMEN, type DetalleTema } from "@/lib/bitacora";
+import { diagramaDe, promptEstudio, promptOtroExamen, TAMANOS_EXAMEN, type DetalleTema } from "@/lib/bitacora";
 import { cuando, diaDe, diasEntre, fechaCorta, hoy } from "@/lib/fechas";
 import { FUERZA, type Conexion, type Estado, type Nodo } from "@/lib/universo";
 import type { NodoVista } from "./ArbolVista";
@@ -202,6 +203,9 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
                     <button type="button" onClick={() => setModo("examen")} className="mt-2 w-full text-xs font-medium text-tenue hover:text-texto">
                       Repetir el examen ({examen.preguntas.length} preguntas)
                     </button>
+                  )}
+                  {diagramaDe(ficha) && (
+                    <Link href={`/estudio/ciegas/${nodo.id}`} className="boton-fantasma mt-2 w-full">🧩 Diagrama a ciegas</Link>
                   )}
                 </section>
 
