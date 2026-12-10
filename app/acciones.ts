@@ -7,7 +7,7 @@ import { hoy, sumarDias } from "@/lib/fechas";
 import { cuentaDeComentario, leerMonto, leerMovimientos, llaveMov } from "@/lib/importar";
 import { leerEsquema, type NodoEsquema } from "@/lib/universo";
 import { trmHoy } from "@/lib/cuentas";
-import { agendar, calificarExamen, comoExamen, comoFicha, esNota, estadoTrasNota, leerFicha, type Agenda, type DetalleTema, type Fallo, type Lectura, type Nota, type Respuesta, type Resultado } from "@/lib/bitacora";
+import { agendar, calificarExamen, comoBanco, comoExamen, comoFicha, esNota, estadoTrasNota, leerFicha, sumarAlBanco, type Agenda, type DetalleTema, type Fallo, type Lectura, type Nota, type Respuesta, type Resultado } from "@/lib/bitacora";
 
 const txt = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const opcional = (fd: FormData, k: string) => txt(fd, k) || null;
@@ -366,7 +366,7 @@ const fallo = (error: string): Fallo => ({ ok: false, error });
 export async function detalleNodo(id: string): Promise<DetalleTema | null> {
   const { supabase } = await requireUser();
   const [{ data: n }, { data: repasos }] = await Promise.all([
-    supabase.from("nodos").select("descripcion, notas, fuente, ficha, examen, ficha_en, repaso_nivel, repaso_proximo").eq("id", id).maybeSingle(),
+    supabase.from("nodos").select("descripcion, notas, fuente, ficha, examen, banco, ficha_en, repaso_nivel, repaso_proximo").eq("id", id).maybeSingle(),
     supabase.from("repasos").select("tipo, nota, respuesta, puntaje, total, falsas, created_at").eq("nodo_id", id).order("created_at", { ascending: false }).limit(20),
   ]);
   if (!n) return null;
@@ -377,11 +377,13 @@ export async function detalleNodo(id: string): Promise<DetalleTema | null> {
     fuente: n.fuente as string | null,
     ficha: comoFicha(n.ficha),
     examen: comoExamen(n.examen),
+    banco: comoBanco(n.banco),
     fichaEn: n.ficha_en as string | null,
     nivel: Number(n.repaso_nivel) || 0,
     proximo: n.repaso_proximo as string | null,
     ultimoRecordar: lista.find((r) => r.tipo === "recordar") ?? null,
     ultimoExamen: lista.find((r) => r.tipo === "examen") ?? null,
+    ultimoBanco: lista.find((r) => r.tipo === "banco") ?? null,
   };
 }
 
@@ -391,13 +393,27 @@ export async function guardarNotasNodo(id: string, notas: string) {
   return error ? { error: error.message } : { ok: true };
 }
 
-/** Guarda lo que pegaste de la IA: la ficha (con su examen) o solo un examen nuevo. Se vuelve a leer aquí. */
-export async function guardarFicha(id: string, texto: string): Promise<{ ok: true; estado: string; modo: Lectura["modo"]; preguntas: number } | Fallo> {
-  const lectura = leerFicha(String(texto ?? "").slice(0, 250000));
+/**
+ * Guarda lo que pegaste de la IA: la ficha (con su examen y sus preguntas de repaso) o solo un examen nuevo.
+ * Con `destino` «banco», lo que venga son preguntas de repaso y se suman a las que tenías. Se vuelve a leer aquí.
+ */
+export async function guardarFicha(id: string, texto: string, destino?: "banco"): Promise<{ ok: true; estado: string; modo: Lectura["modo"]; preguntas: number; banco: number } | Fallo> {
+  const lectura = leerFicha(String(texto ?? "").slice(0, 250000), destino === "banco" ? "banco" : undefined);
   if (lectura.faltan.length) return fallo(lectura.faltan[0]);
   const { supabase } = await requireUser();
-  const { data: nodo } = await supabase.from("nodos").select("estado, ficha, repaso_proximo").eq("id", id).maybeSingle();
+  const { data: nodo } = await supabase.from("nodos").select("estado, ficha, banco, repaso_proximo").eq("id", id).maybeSingle();
   if (!nodo) return fallo("No encontré el tema.");
+  if (destino === "banco") {
+    if (!comoFicha(nodo.ficha)) return fallo("Este tema todavía no tiene ficha. Pega primero la ficha completa.");
+    const antes = comoBanco(nodo.banco);
+    const banco = sumarAlBanco(antes, lectura.banco, ahora());
+    const suma = banco.preguntas.length - (antes?.preguntas.length ?? 0);
+    if (!suma) return fallo("Esas preguntas ya estaban guardadas.");
+    const { error } = await supabase.from("nodos").update({ banco, actualizado: ahora() }).eq("id", id);
+    if (error) return fallo(error.message);
+    refrescar();
+    return { ok: true, estado: nodo.estado as string, modo: "banco", preguntas: 0, banco: suma };
+  }
   let estado = nodo.estado as string;
   const cambios: Record<string, unknown> = { actualizado: ahora() };
   if (lectura.modo === "ficha") {
@@ -416,10 +432,15 @@ export async function guardarFicha(id: string, texto: string): Promise<{ ok: tru
     return fallo("Este tema todavía no tiene ficha. Pega primero la ficha completa.");
   }
   if (lectura.preguntas.length) cambios.examen = { preguntas: lectura.preguntas, pendientes: [], intentos: 0, creado: ahora() };
+  // Una ficha nueva trae su propio banco; preguntas de repaso sueltas se suman a las que había.
+  if (lectura.banco.length)
+    cambios.banco = lectura.modo === "ficha"
+      ? { preguntas: lectura.banco, vistas: [], creado: ahora() }
+      : sumarAlBanco(comoBanco(nodo.banco), lectura.banco, ahora());
   const { error } = await supabase.from("nodos").update(cambios).eq("id", id);
   if (error) return fallo(error.message);
   refrescar();
-  return { ok: true, estado, modo: lectura.modo, preguntas: lectura.preguntas.length };
+  return { ok: true, estado, modo: lectura.modo, preguntas: lectura.preguntas.length, banco: lectura.banco.length };
 }
 
 /** Agenda el próximo repaso según la nota y actualiza el estado del tema. */
@@ -450,19 +471,23 @@ export async function calificarRecordar(id: string, nota: string, respuesta: str
 const CONFIANZAS = ["seguro", "dudo", "adivino"];
 const PROPIAS = ["bien", "medias", "mal"];
 
-/** Califica el examen contra las respuestas guardadas (no contra lo que diga el navegador) y agenda el repaso. */
-export async function guardarExamen(id: string, respuestas: Respuesta[]): Promise<(Agenda & { resultado: Resultado }) | Fallo> {
-  const { supabase } = await requireUser();
-  const { data: nodo } = await supabase.from("nodos").select("estado, repaso_nivel, examen").eq("id", id).maybeSingle();
-  const examen = comoExamen(nodo?.examen);
-  if (!nodo || !examen) return fallo("Este tema no tiene examen.");
-  const limpias: Respuesta[] = (Array.isArray(respuestas) ? respuestas : []).slice(0, 300).map((r) => ({
+/** Lo que llega del navegador, recortado y con valores válidos. */
+const limpiarRespuestas = (respuestas: Respuesta[]): Respuesta[] =>
+  (Array.isArray(respuestas) ? respuestas : []).slice(0, 300).map((r) => ({
     n: Number(r?.n) || 0,
     elegida: typeof r?.elegida === "string" ? r.elegida.slice(0, 1).toUpperCase() : undefined,
     confianza: CONFIANZAS.includes(String(r?.confianza)) ? r.confianza : undefined,
     propia: PROPIAS.includes(String(r?.propia)) ? r.propia : undefined,
     texto: typeof r?.texto === "string" ? r.texto.trim().slice(0, 2000) || undefined : undefined,
   }));
+
+/** Califica el examen contra las respuestas guardadas (no contra lo que diga el navegador) y agenda el repaso. */
+export async function guardarExamen(id: string, respuestas: Respuesta[]): Promise<(Agenda & { resultado: Resultado }) | Fallo> {
+  const { supabase } = await requireUser();
+  const { data: nodo } = await supabase.from("nodos").select("estado, repaso_nivel, examen").eq("id", id).maybeSingle();
+  const examen = comoExamen(nodo?.examen);
+  if (!nodo || !examen) return fallo("Este tema no tiene examen.");
+  const limpias = limpiarRespuestas(respuestas);
   const resultado = calificarExamen(examen.preguntas, limpias);
   const agenda = await agendarRepaso(supabase, id, nodo, resultado.nota, {
     examen: { ...examen, pendientes: resultado.pendientes, intentos: examen.intentos + 1 },
@@ -470,6 +495,32 @@ export async function guardarExamen(id: string, respuestas: Respuesta[]): Promis
   if (!agenda.ok) return agenda;
   const { error } = await supabase.from("repasos").insert({
     nodo_id: id, tipo: "examen", nota: resultado.nota, puntaje: resultado.puntaje, total: resultado.total,
+    falsas: resultado.falsas.length, detalle: limpias,
+  });
+  if (error) return fallo(error.message);
+  refrescar();
+  return { ...agenda, resultado };
+}
+
+/**
+ * Repaso con preguntas que nunca habías visto: se califican contra las guardadas y quedan vistas.
+ * Las falladas no se repiten: la nota baja y el tema vuelve antes, con otras preguntas.
+ */
+export async function guardarRepasoBanco(id: string, respuestas: Respuesta[]): Promise<(Agenda & { resultado: Resultado }) | Fallo> {
+  const { supabase } = await requireUser();
+  const { data: nodo } = await supabase.from("nodos").select("estado, repaso_nivel, banco").eq("id", id).maybeSingle();
+  const banco = comoBanco(nodo?.banco);
+  if (!nodo || !banco) return fallo("Este tema no tiene preguntas de repaso.");
+  const limpias = limpiarRespuestas(respuestas);
+  const pedidas = new Set(limpias.map((r) => r.n));
+  const preguntas = banco.preguntas.filter((p) => pedidas.has(p.n));
+  if (!preguntas.length) return fallo("No encontré esas preguntas. Recarga la página.");
+  const resultado = calificarExamen(preguntas, limpias);
+  const vistas = [...new Set([...banco.vistas, ...preguntas.map((p) => p.n)])];
+  const agenda = await agendarRepaso(supabase, id, nodo, resultado.nota, { banco: { ...banco, vistas } });
+  if (!agenda.ok) return agenda;
+  const { error } = await supabase.from("repasos").insert({
+    nodo_id: id, tipo: "banco", nota: resultado.nota, puntaje: resultado.puntaje, total: resultado.total,
     falsas: resultado.falsas.length, detalle: limpias,
   });
   if (error) return fallo(error.message);

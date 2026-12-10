@@ -43,7 +43,7 @@ export function sugerencias(d: DatosAhora): Record<Tiempo, Sugerencia[]> {
       }
     : null;
   const ciego: Sugerencia | null = d.ciego
-    ? { icono: "🧩", titulo: `Diagrama a ciegas: ${d.ciego.titulo}`, detalle: "Completa de memoria las cajas tapadas y destápalas una por una.", href: `/estudio/ciegas/${d.ciego.id}`, boton: "Practicar" }
+    ? { icono: "🧩", titulo: `Diagrama a ciegas: ${d.ciego.titulo}`, detalle: "Las cajas están vacías y las piezas, revueltas: arrastra cada una a su sitio.", href: `/estudio/ciegas/${d.ciego.id}`, boton: "Practicar" }
     : null;
   const aMedias: Sugerencia | null = d.sigue?.aMedias
     ? { icono: "📋", titulo: `Termina «${d.sigue.titulo}»`, detalle: "Lo dejaste a medias: pega la respuesta de la IA y queda guardado con su examen.", href: tema, boton: "Abrir el tema" }

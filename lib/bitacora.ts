@@ -32,12 +32,26 @@ export type Pregunta = {
 };
 /** `pendientes`: preguntas que fallaste (o acertaste adivinando) en el último intento. */
 export type Examen = { preguntas: Pregunta[]; pendientes: number[]; intentos: number; creado: string };
+/**
+ * Preguntas de repaso: cada repaso toma las siguientes que nunca has visto, en orden.
+ * Así no repasas memorizando la respuesta de siempre. `vistas`: los `n` ya usados.
+ */
+export type Banco = { preguntas: Pregunta[]; vistas: number[]; creado: string };
+/** Preguntas nuevas en cada repaso. */
+export const POR_REPASO = 3;
+/** Preguntas de repaso que se piden de una vez (3 repasos de 3). */
+export const N_BANCO = 9;
 
 export type Lectura = {
-  /** «prompt»: pegaste el prompt en vez de la respuesta de la IA. */
-  modo: "ficha" | "examen" | "prompt" | "nada";
+  /** «prompt»: pegaste el prompt en vez de la respuesta de la IA. «banco»: solo vinieron preguntas de repaso. */
+  modo: "ficha" | "examen" | "banco" | "prompt" | "nada";
   ficha: Ficha;
   preguntas: Pregunta[];
+  /** Las preguntas de repaso que vinieron. */
+  banco: Pregunta[];
+  /** Preguntas de opción donde la correcta es claramente la más larga, y cuántas de opción hay. */
+  largas: number;
+  deOpcion: number;
   /** Impiden guardar. */
   faltan: string[];
   /** Se puede guardar igual. */
@@ -61,7 +75,7 @@ export const fichaVacia = (): Ficha => ({ trata: "", concepto: "", distinguir: [
 /* Lector de fichas                                                    */
 /* ------------------------------------------------------------------ */
 
-type Seccion = keyof typeof ROTULOS | "examen";
+type Seccion = keyof typeof ROTULOS | "examen" | "banco";
 
 const sinAcentos = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 const clave = (s: string) =>
@@ -83,6 +97,8 @@ const ALIAS: Record<Seccion, string[]> = {
   hechos: ["hechos reveladores", "sabias que", "hechos"],
   fuentes: ["fuentes", "fuente"],
   examen: ["examen", "mini examen", "tu examen"],
+  // Sin «banco» a secas: una viñeta «**Banco**: …» de la ficha abriría la sección.
+  banco: ["preguntas de repaso", "preguntas para tus repasos", "preguntas para repasar", "banco de preguntas", "banco de repaso"],
 };
 const TITULO = new Map<string, Seccion>(
   (Object.keys(ALIAS) as Seccion[]).flatMap((k) => ALIAS[k].map((a): [string, Seccion] => [a, k])),
@@ -332,25 +348,64 @@ function leerExamen(texto: string): { preguntas: Pregunta[]; avisos: string[]; v
   return { preguntas, avisos, vistas: borradores.length };
 }
 
-/** Lee lo que pegaste de la IA: una ficha completa (con o sin examen) o solo un examen. */
-export function leerFicha(pegado: string): Lectura {
+/**
+ * Preguntas de opción donde la correcta es claramente la más larga (20 % más que cualquier otra).
+ * Las IA lo hacen mucho: así se acierta sin saber, eligiendo la opción más larga.
+ */
+export function correctaMasLarga(preguntas: Pregunta[]): { largas: number; total: number } {
+  const deOpcion = preguntas.filter((p) => p.tipo === "opcion" && p.opciones.length >= 2);
+  const largo = (o: Opcion) => o.texto.trim().length;
+  const largas = deOpcion.filter((p) => {
+    const buena = p.opciones.find((o) => o.letra === p.correcta);
+    if (!buena) return false;
+    const otras = p.opciones.filter((o) => o !== buena).map(largo);
+    return largo(buena) > Math.max(...otras) * 1.2;
+  }).length;
+  return { largas, total: deOpcion.length };
+}
+
+/** Si en una de cada tres (o más) la correcta es la más larga, el examen se adivina por la forma. */
+export const seAdivina = (l: Pick<Lectura, "largas" | "deOpcion">) => l.largas >= 2 && l.largas * 3 >= l.deOpcion;
+
+/** Cuenta las preguntas de opción donde la correcta es la más larga y, si eso las delata, lo avisa. */
+function conLargo(l: Lectura): Lectura {
+  const { largas, total } = correctaMasLarga([...l.preguntas, ...l.banco]);
+  const avisos = seAdivina({ largas, deOpcion: total })
+    ? [...l.avisos, `En ${largas} de ${total} preguntas de opción la correcta es la opción más larga: se adivina sin saber.`]
+    : l.avisos;
+  return { ...l, largas, deOpcion: total, avisos };
+}
+
+/** Preguntas de repaso pedidas aparte: lo que venga, con título o sin él. */
+function leerBanco(fuente: string): Lectura {
+  const bn = leerExamen(fuente);
+  const avisos = [...bn.avisos];
+  if (bn.preguntas.length && bn.preguntas.length < N_BANCO) avisos.push(`Vinieron ${bn.preguntas.length} de ${N_BANCO} preguntas completas.`);
+  return conLargo({
+    modo: "banco", ficha: fichaVacia(), preguntas: [], banco: bn.preguntas, largas: 0, deOpcion: 0,
+    faltan: bn.preguntas.length ? [] : ["No encontré ninguna pregunta de repaso completa."],
+    avisos,
+  });
+}
+
+/**
+ * Lee lo que pegaste de la IA: una ficha completa (con examen y preguntas de repaso), solo un examen o solo preguntas de repaso.
+ * Con `destino` «banco», todo lo que venga se lee como preguntas de repaso.
+ */
+export function leerFicha(pegado: string, destino?: "banco"): Lectura {
   const texto = pegado
     .replace(/\r\n?/g, "\n")
     .replace(/[​‌‍⁠﻿]/g, "")
     .replace(/ /g, " ");
   const ficha = fichaVacia();
-  if (!texto.trim()) return { modo: "nada", ficha, preguntas: [], faltan: ["Pega aquí la respuesta de la IA."], avisos: [] };
+  const nada = { preguntas: [], banco: [], largas: 0, deOpcion: 0, avisos: [] };
+  if (!texto.trim()) return { modo: "nada", ficha, ...nada, faltan: ["Pega aquí la respuesta de la IA."] };
   if (FIRMAS_PROMPT.some((f) => texto.includes(f)))
-    return {
-      modo: "prompt",
-      ficha,
-      preguntas: [],
-      faltan: ["Eso es el prompt, no la respuesta. Pégalo en la IA y trae aquí lo que te conteste."],
-      avisos: [],
-    };
+    return { modo: "prompt", ficha, ...nada, faltan: ["Eso es el prompt, no la respuesta. Pégalo en la IA y trae aquí lo que te conteste."] };
 
   const cuerpo = recortar(texto);
   const s = secciones(cuerpo);
+  if (destino === "banco") return leerBanco(s.banco ?? s.examen ?? cuerpo);
   ficha.trata = s.trata ?? "";
   ficha.concepto = s.concepto ?? "";
   ficha.distinguir = s.distinguir ? items(sinTablas(s.distinguir)) : [];
@@ -360,9 +415,12 @@ export function leerFicha(pegado: string): Lectura {
   ficha.hechos = s.hechos ? items(s.hechos) : [];
   ficha.fuentes = s.fuentes ? items(s.fuentes) : [];
   const tieneFicha = !!(ficha.trata || ficha.concepto || ficha.ancla || ficha.recordar.length || ficha.pregunta || ficha.hechos.length);
-  const fuenteExamen = s.examen ?? (tieneFicha ? "" : cuerpo);
-  const ex = fuenteExamen ? leerExamen(fuenteExamen) : { preguntas: [], avisos: [], vistas: 0 };
-  const modo: Lectura["modo"] = tieneFicha ? "ficha" : ex.vistas ? "examen" : "nada";
+  // Sin títulos, el texto entero se lee como un examen pedido aparte (salvo que vengan preguntas de repaso).
+  const fuenteExamen = s.examen ?? (tieneFicha || s.banco !== undefined ? "" : cuerpo);
+  const ninguna = { preguntas: [], avisos: [], vistas: 0 };
+  const ex = fuenteExamen ? leerExamen(fuenteExamen) : ninguna;
+  const bn = s.banco ? leerExamen(s.banco) : ninguna;
+  const modo: Lectura["modo"] = tieneFicha ? "ficha" : ex.vistas ? "examen" : bn.vistas ? "banco" : "nada";
 
   const faltan: string[] = [];
   const avisos: string[] = [];
@@ -378,11 +436,14 @@ export function leerFicha(pegado: string): Lectura {
     if (ficha.hechos.length !== 2)
       avisos.push(ficha.hechos.length ? `«Hechos reveladores» trae ${ficha.hechos.length}; esperaba 2.` : "Falta «Hechos reveladores».");
     if (!ex.vistas) avisos.push("No vino el examen.");
+    if (!bn.vistas) avisos.push("No vinieron las preguntas de repaso.");
   }
   if (modo === "examen" && !ex.preguntas.length) faltan.push("No encontré ninguna pregunta completa en el examen.");
+  if (modo === "banco" && !bn.preguntas.length) faltan.push("No encontré ninguna pregunta de repaso completa.");
   if (modo === "ficha" && ex.vistas && ex.preguntas.length < 6) avisos.push(`El examen trae ${ex.preguntas.length} de 6 preguntas completas.`);
-  avisos.push(...ex.avisos);
-  return { modo, ficha, preguntas: ex.preguntas, faltan, avisos };
+  if (bn.vistas && bn.preguntas.length < N_BANCO) avisos.push(`Las preguntas de repaso traen ${bn.preguntas.length} de ${N_BANCO} completas.`);
+  avisos.push(...ex.avisos, ...bn.avisos.map((a) => `Preguntas de repaso, ${a}`));
+  return conLargo({ modo, ficha, preguntas: ex.preguntas, banco: bn.preguntas, largas: 0, deOpcion: 0, faltan, avisos });
 }
 
 /** La ficha (y su examen) de vuelta a texto, en el mismo formato que pide el prompt. */
@@ -429,11 +490,14 @@ export type DetalleTema = {
   fuente: string | null;
   ficha: Ficha | null;
   examen: Examen | null;
+  banco: Banco | null;
   fichaEn: string | null;
   nivel: number;
   proximo: string | null;
   ultimoRecordar: { respuesta: string | null; nota: Nota; created_at: string } | null;
   ultimoExamen: { puntaje: number; total: number; falsas: number; created_at: string } | null;
+  /** El último repaso con preguntas nuevas. */
+  ultimoBanco: { puntaje: number; total: number; falsas: number; created_at: string } | null;
 };
 
 /** Lo que viene de la base de datos (jsonb) con la forma esperada, o null. */
@@ -458,6 +522,38 @@ export function comoExamen(x: unknown): Examen | null {
   };
 }
 
+export function comoBanco(x: unknown): Banco | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  if (!Array.isArray(o.preguntas) || !o.preguntas.length) return null;
+  return {
+    preguntas: o.preguntas as Pregunta[],
+    vistas: Array.isArray(o.vistas) ? o.vistas.filter((n): n is number => typeof n === "number") : [],
+    creado: typeof o.creado === "string" ? o.creado : "",
+  };
+}
+
+/** Las preguntas de repaso que todavía no has visto, en orden (cada trío es más difícil). */
+export const sinVer = (b: Banco | null): Pregunta[] => (b ? b.preguntas.filter((p) => !b.vistas.includes(p.n)) : []);
+/** Las del próximo repaso. */
+export const siguientesDelBanco = (b: Banco | null, k = POR_REPASO): Pregunta[] => sinVer(b).slice(0, k);
+
+const huella = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+/** Suma preguntas al banco sin repetir enunciados; las nuevas se numeran después de las que había. */
+export function sumarAlBanco(b: Banco | null, nuevas: Pregunta[], creado: string): Banco {
+  const base: Banco = b ?? { preguntas: [], vistas: [], creado };
+  const ya = new Set(base.preguntas.map((p) => huella(p.texto)));
+  let n = base.preguntas.reduce((m, p) => Math.max(m, p.n), 0);
+  const extra: Pregunta[] = [];
+  for (const p of nuevas) {
+    const h = huella(p.texto);
+    if (ya.has(h)) continue;
+    ya.add(h);
+    extra.push({ ...p, n: ++n });
+  }
+  return { preguntas: [...base.preguntas, ...extra], vistas: base.vistas, creado: base.creado || creado };
+}
+
 /* ------------------------------------------------------------------ */
 /* Prompts                                                             */
 /* ------------------------------------------------------------------ */
@@ -472,8 +568,11 @@ const PLANTILLA_FICHA = `## De qué trata
 
 ~~~mermaid
 flowchart TD
-  A["(causa o paso 1)"] --> B["(paso 2)"]
-  B --> C["(resultado)"]
+  A["(causa 1)"] -->|"(verbo)"| C["(efecto central)"]
+  B["(causa 2)"] -->|"(verbo)"| C
+  C -->|"(verbo)"| D["(consecuencia 1)"]
+  C -->|"(verbo)"| E["(consecuencia 2)"]
+  E -->|"(verbo)"| A
 ~~~
 
 ## Cómo distinguirlo
@@ -525,7 +624,8 @@ ${opcionMolde(6, "¿Cuál de estas afirmaciones es FALSA?", "(afirmación)", "(l
 /** Lo que hace difícil un examen: pensar, no reconocer. Vale para el corto y para los largos. */
 const EXIGENCIA = `- PROHIBIDO preguntar definiciones, o algo que se responda copiando una frase de la ficha. Si puedo acertar solo por reconocer palabras, la pregunta no sirve.
 - Cada pregunta parte de una situación NUEVA y concreta (con personas, cifras o decisiones) que no esté en la ficha, y exige al menos dos pasos de razonamiento.
-- Los distractores son errores que comete alguien que estudió a medias: el concepto vecino, la conclusión al revés, la regla aplicada donde no toca. Nada absurdo ni descartable por la forma. Las 4 opciones tienen un largo parecido.
+- Los distractores son errores que comete alguien que estudió a medias: el concepto vecino, la conclusión al revés, la regla aplicada donde no toca. Nada absurdo ni descartable por la forma.
+- Que no se adivine por la forma: las 4 opciones con casi el mismo largo (la más larga no supera en más de 40 % a la más corta) y el mismo nivel de detalle. La correcta NO puede ser la más larga en más de 1 de cada 3 preguntas, ni la única con matices. Antes de entregar, tapa el enunciado y mira solo las opciones: si se nota cuál es la correcta, reescríbelas.
 - Nivel: examen final de universidad, no repaso de colegio. Si dudas entre dos versiones de una pregunta, deja la más difícil.`;
 
 const REGLAS_EXAMEN = `- P1 [abierta]: explicar el MECANISMO: por qué funciona, no qué es. Pídeme la cadena de causas con mis palabras. En RESPUESTA va la respuesta modelo, de 2 a 4 frases.
@@ -536,6 +636,32 @@ const REGLAS_EXAMEN = `- P1 [abierta]: explicar el MECANISMO: por qué funciona,
 - P6 [opción]: «¿Cuál de estas afirmaciones es FALSA?», con 4 afirmaciones finas; la falsa lo es por un matiz, no por ser disparatada.
 - Las de opción llevan 4 opciones (A, B, C y D) y solo una correcta. Cambia de lugar la correcta. CORRECTA lleva UNA sola letra y POR QUÉ, una frase.
 ${EXIGENCIA}`;
+
+/** Las preguntas de los repasos: la app pone 3 por repaso, en orden, y cada trío es más difícil. */
+const REGLAS_BANCO = `- ${N_BANCO} preguntas NUEVAS para mis repasos de los próximos días y semanas. La app me pone 3 por repaso, en orden, y cada trío es más difícil que el anterior. No repitas casos ni ideas del examen.
+- Trío 1, aplicar. P1 [abierta]: una situación nueva; que explique qué va a pasar y por qué. P2 [opción]: decidir qué hacer en un caso nuevo. P3 [opción]: predecir el resultado de un caso nuevo.
+- Trío 2, distinguir. P4 [abierta]: un razonamiento con UN error sutil; que lo encuentre y lo corrija. P5 [opción]: un caso que parece de un concepto vecino (o al revés). P6 [opción]: «¿Cuál de estas afirmaciones es FALSA?», con matices finos.
+- Trío 3, conectar. P7 [abierta]: combinar este concepto con otra idea (de esta materia o de otra) para resolver un problema, o llevarlo a un campo muy distinto. P8 [opción]: «¿qué cambia si…?» con un caso límite o dos cambios a la vez. P9 [opción]: la más difícil: transferencia lejana o un dilema donde dos principios chocan.
+- En las [abierta], RESPUESTA trae la respuesta modelo (2 a 4 frases) y termina con «Clave para darla por buena: …».
+- Las [opción] llevan 4 opciones (A, B, C y D) y solo una correcta. Cambia de lugar la correcta. CORRECTA lleva UNA sola letra y POR QUÉ, una frase.`;
+
+const abiertaMolde = (n: number, pregunta: string) => `P${n} [abierta]
+${pregunta}
+RESPUESTA: (respuesta modelo) Clave para darla por buena: (la idea imprescindible)`;
+
+const PLANTILLA_BANCO = `## Preguntas de repaso
+${abiertaMolde(1, "(situación nueva)")}
+
+${opcionMolde(2)}
+
+${opcionMolde(3)}
+
+${abiertaMolde(4, "(un razonamiento con un error sutil)")}
+
+(… sigue igual hasta P${N_BANCO}: P7 es [abierta] y las demás, [opción])`;
+
+/** Lo que se le pide a la IA cuando las opciones se adivinan por el largo. */
+const ARREGLO_LARGO = "- Reescribe las opciones donde la correcta es la más larga: que las 4 tengan casi el mismo largo y el mismo nivel de detalle, y que la correcta no sea la más larga en más de 1 de cada 3 preguntas. No cambies cuál es la correcta.";
 
 /** Tamaños de examen que se pueden pedir. 6 es el examen corto de siempre. */
 export const TAMANOS_EXAMEN = [6, 10, 20, 50, 100];
@@ -674,11 +800,21 @@ No des todavía la definición formal. Hazme sentir el problema que el concepto 
 
 ## Concepto
 Explica el mecanismo real, paso a paso: qué causa qué y por qué. Aquí van la definición precisa, la estructura, la causalidad, la matemática o el proceso necesario. Incluye un ejemplo trabajado de principio a fin. Prioriza comprensión sobre cobertura.
-Cierra la sección con UN diagrama Mermaid que muestre el mecanismo de un vistazo (soy muy visual: debe poder entenderse sin leer el texto).
-- Elige el tipo que mejor revele la estructura: flowchart TD (causas, procesos, pasos), timeline (historia, etapas), mindmap (partes de un todo) o sequenceDiagram (quién hace qué y en qué orden).
-- Máximo 12 nodos. Cada caja dice UNA idea clave en 2 a 6 palabras: en el repaso la app las tapa y tengo que recordarlas, así que nada de relleno como «Inicio» o «Se logra».
+Cierra la sección con UN diagrama Mermaid que muestre la ESTRUCTURA del concepto de un vistazo (soy muy visual: debe poder entenderse sin leer el texto).
+- En el repaso, la app saca las cajas, las revuelve y yo las pongo de nuevo en su sitio, como un rompecabezas. Una cadena recta (A → B → C → D) no sirve: el orden se adivina sin entender nada. Diseña el diagrama para que armarlo exija entender el concepto.
+- Elige la forma que revele cómo funciona de verdad. Por ejemplo:
+  - varias causas que convergen en un efecto, o una causa que se abre en varios efectos;
+  - un ciclo o bucle que se refuerza o se frena (una flecha vuelve a una caja anterior);
+  - una bifurcación: una pregunta en rombo, D{"¿…?"}, con dos caminos y sus consecuencias;
+  - una comparación: dos columnas con subgraph (este concepto frente a su vecino), con cajas paralelas;
+  - una jerarquía: el todo, sus partes y lo que hace cada parte;
+  - etapas en el tiempo (timeline) o quién hace qué (sequenceDiagram), solo si el concepto es eso.
+- Casi siempre sirve flowchart TD o LR, y puedes combinar formas (dos causas que convergen y un bucle de vuelta). El molde de abajo es solo un ejemplo de forma: no lo copies.
+- Entre 6 y 10 cajas. Al menos una caja recibe o lanza dos o más flechas. Evita más de 3 cajas seguidas sin ramas; si el concepto es una secuencia, muestra también lo que la acelera, la frena o la desvía.
+- Cada caja dice UNA idea clave en 2 a 6 palabras, distinta de las demás. Nada de relleno como «Inicio», «Proceso» o «Se logra».
+- Pon en cada flecha el verbo de la relación: A -->|"provoca"| B, -->|"frena"|, -->|"si falla"|. Esas palabras quedan a la vista en el repaso y son las pistas del rompecabezas.
 - Etiquetas en español. En flowchart van entre comillas dobles: A["Diagnóstico"]. En timeline, mindmap y sequenceDiagram van SIN comillas (ahí se verían escritas).
-- Sin estilos, colores, HTML, emojis ni subgrafos anidados. Que sea Mermaid válido.
+- Sin estilos, colores, HTML ni emojis. Un subgraph de un solo nivel está bien; nada de subgrafos anidados. Que sea Mermaid válido.
 
 ## Cómo distinguirlo
 De 2 a 4 viñetas. Cada una: «**Concepto vecino o confusión típica**: en qué se parece y en qué se diferencia». Incluye al menos una confusión que la gente comete de verdad. Sin tablas.
@@ -699,7 +835,27 @@ EXACTAMENTE 2 viñetas. Cada una debe revelar algo, no simplemente añadir trivi
 6 preguntas para ponerme a prueba después, sin la ficha delante. Las respondo en mi app: no me las hagas en el chat.
 ${REGLAS_EXAMEN}
 
-${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}`, "empieza con «## De qué trata»")}`;
+## Preguntas de repaso
+${REGLAS_BANCO}
+- Valen las mismas exigencias del examen.
+
+${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}\n\n${PLANTILLA_BANCO}`, "empieza con «## De qué trata»")}`;
+}
+
+/** Pide preguntas de repaso nuevas sobre una ficha guardada, sin repetir ninguna de las que ya tienes. */
+export function promptBanco(d: { titulo: string; camino?: string | null; ficha: Ficha; previas: Pregunta[] }): string {
+  // Las últimas bastan para no repetir, sin hacer el prompt eterno.
+  const previas = d.previas.slice(-60).map((p) => `- ${p.texto.replace(/\s+/g, " ").slice(0, 160)}`).join("\n");
+  return `Eres el tutor de un autodidacta polímata. Ya estudié «${d.titulo}»${d.camino ? ` (${d.camino})` : ""} y necesito preguntas nuevas para repasarlo sin repetir las de siempre. Esta es mi ficha:
+
+${fichaATexto(d.ficha)}
+
+Hazme ${N_BANCO} preguntas de repaso NUEVAS. Las respondo en mi app: no me las hagas en el chat.
+${previas ? `Ya respondí estas. No repitas sus casos ni sus ideas:\n${previas}\n` : ""}
+${REGLAS_BANCO}
+${EXIGENCIA}
+
+${entrega(PLANTILLA_BANCO, "empieza con «## Preguntas de repaso»")}`;
 }
 
 /** Pide un examen nuevo sobre una ficha ya guardada, sin repetir las preguntas anteriores. */
@@ -726,11 +882,13 @@ ${entrega(corto ? PLANTILLA_EXAMEN : plantillaExamenLargo(n), "empieza con «## 
  * Si no vino ficha (o vino solo el examen de un tema sin ficha), pide todo de nuevo en el formato.
  */
 export function promptCorreccion(l: Lectura, hayFicha = true): string {
-  const problemas = [...l.faltan, ...l.avisos].map((x) => `- ${x}`).join("\n");
-  if (l.modo === "nada" || (l.modo === "examen" && !hayFicha))
-    return `Mi app no pudo leer tu respuesta porque no usaste el formato que te pedí${l.modo === "examen" ? " (solo vino el examen y me falta la ficha)" : ""}.
+  const problemas = [...l.faltan, ...l.avisos, ...(seAdivina(l) ? [ARREGLO_LARGO.slice(2)] : [])].map((x) => `- ${x}`).join("\n");
+  const completa = `${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}\n\n${PLANTILLA_BANCO}`;
+  const soloPreguntas = l.modo === "examen" || l.modo === "banco";
+  if (l.modo === "nada" || (soloPreguntas && !hayFicha))
+    return `Mi app no pudo leer tu respuesta porque no usaste el formato que te pedí${soloPreguntas ? " (solo vinieron preguntas y me falta la ficha)" : ""}.
 
-Reescribe tu respuesta anterior sobre este mismo tema en el formato de abajo. Conserva lo bueno que ya escribiste, completa lo que falte (todas las secciones y el examen de 6 preguntas) y no agregues nada fuera del bloque.
+Reescribe tu respuesta anterior sobre este mismo tema en el formato de abajo. Conserva lo bueno que ya escribiste, completa lo que falte (todas las secciones, el examen de 6 preguntas y las ${N_BANCO} preguntas de repaso) y no agregues nada fuera del bloque.
 
 Reglas de la ficha:
 - «Lo que debes recordar»: EXACTAMENTE 3 viñetas. «Hechos reveladores»: EXACTAMENTE 2. «Cómo distinguirlo»: de 2 a 4 viñetas, sin tablas.
@@ -739,7 +897,10 @@ Reglas de la ficha:
 Reglas del examen:
 ${REGLAS_EXAMEN}
 
-${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}`, "empieza con «## De qué trata»")}`;
+Reglas de las preguntas de repaso:
+${REGLAS_BANCO}
+
+${entrega(completa, "empieza con «## De qué trata»")}`;
   if (l.modo === "examen")
     return `Mi app no pudo leer bien tu examen:
 ${problemas}
@@ -747,12 +908,19 @@ ${problemas}
 Corrígelo y devuélveme el examen COMPLETO, con todas sus preguntas.
 
 ${entrega(PLANTILLA_EXAMEN, "empieza con «## Examen»")}`;
+  if (l.modo === "banco")
+    return `Mi app no pudo leer bien tus preguntas de repaso:
+${problemas}
+
+Corrígelas y devuélvemelas COMPLETAS, las ${N_BANCO}.
+
+${entrega(PLANTILLA_BANCO, "empieza con «## Preguntas de repaso»")}`;
   return `Mi app no pudo leer bien tu ficha:
 ${problemas}
 
-Corrígela y devuélveme la ficha COMPLETA, con el examen. No cambies lo que ya estaba bien.
+Corrígela y devuélveme la ficha COMPLETA, con el examen y las preguntas de repaso. No cambies lo que ya estaba bien.
 
-${entrega(`${PLANTILLA_FICHA}\n\n${PLANTILLA_EXAMEN}`, "empieza con «## De qué trata»")}`;
+${entrega(completa, "empieza con «## De qué trata»")}`;
 }
 
 /* ------------------------------------------------------------------ */
