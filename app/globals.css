@@ -97,27 +97,57 @@ h1.display, h2.display { font-family: var(--font-serif); font-weight: 600; lette
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 
-/* Diagrama a ciegas: cajas tapadas (grises, punteadas) y destapadas (verdes). */
-.diagrama-ciego [data-n] { cursor: pointer; }
-.diagrama-ciego [data-n]:not([data-vista]) :is(rect, polygon, circle, ellipse, path) {
+/* Diagrama a ciegas y rompecabezas. Cajas tapadas o vacías: grises y punteadas.
+   Con una pieza puesta: borde naranja. Bien puestas o destapadas: verdes. Fallidas: rojas. */
+.diagrama-ciego [data-caja] { cursor: pointer; outline: none; }
+.diagrama-ciego :is([data-oculta], [data-vacia]) :is(rect, polygon, circle, ellipse, path) {
   fill: var(--color-panel-2) !important;
   stroke: var(--color-tenue) !important;
   stroke-dasharray: 6 4;
 }
-.diagrama-ciego [data-n]:not([data-vista]) :is(.nodeLabel, text),
-.diagrama-ciego text[data-n]:not([data-vista]) {
+.diagrama-ciego :is([data-oculta], [data-vacia]) :is(.nodeLabel, text),
+.diagrama-ciego text:is([data-oculta], [data-vacia]) {
   color: var(--color-oro) !important;
   fill: var(--color-oro) !important;
   font-weight: 700;
-  font-size: 1.2em;
 }
-.diagrama-ciego [data-vista] :is(rect, polygon, circle, ellipse, path) {
+.diagrama-ciego [data-puesta] :is(rect, polygon, circle, ellipse, path) {
+  fill: #fff1eb !important;
+  stroke: var(--color-oro) !important;
+  stroke-width: 2px !important;
+}
+.diagrama-ciego :is([data-bien], [data-vista]) :is(rect, polygon, circle, ellipse, path) {
   fill: #e3f6ec !important;
   stroke: var(--color-menta) !important;
+}
+.diagrama-ciego [data-fallo] :is(rect, polygon, circle, ellipse, path) {
+  fill: #fdecec !important;
+  stroke: var(--color-coral) !important;
+}
+/* Con una pieza en la mano, las cajas libres laten para decir «aquí». */
+.diagrama-ciego[data-elegida] :is([data-vacia], [data-puesta]) :is(rect, polygon, circle, ellipse, path) {
+  stroke: var(--color-oro) !important;
+  animation: latir-caja 1.2s ease-in-out infinite;
+}
+@keyframes latir-caja { 50% { stroke-opacity: .3; } }
+/* Arrastre: la caja bajo el dedo se ilumina; la caja de donde sale la pieza se apaga.
+   Una pieza puesta se arrastra con el dedo sin mover la página. */
+.diagrama-ciego [data-puesta] { touch-action: none; }
+.diagrama-ciego [data-sobre] :is(rect, polygon, circle, ellipse, path) {
+  fill: #ffe3d6 !important;
+  stroke: var(--color-oro) !important;
+  stroke-width: 3px !important;
+  stroke-dasharray: none;
+}
+.diagrama-ciego [data-levantada] { opacity: .35; }
+.diagrama-ciego [data-caja]:focus-visible :is(rect, polygon, circle, ellipse, path) {
+  stroke: var(--color-texto) !important;
+  stroke-width: 3px !important;
 }
 .diagrama-ciego [data-nueva] { animation: destapar .4s ease-out both; transform-box: fill-box; transform-origin: center; }
 @keyframes destapar { from { opacity: .2; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .entrada > *, .latido, .crecer, .crecer-x, .diagrama-ciego [data-nueva] { animation: none; }
+  .entrada > *, .latido, .crecer, .crecer-x, .diagrama-ciego [data-nueva],
+  .diagrama-ciego[data-elegida] :is([data-vacia], [data-puesta]) :is(rect, polygon, circle, ellipse, path) { animation: none; }
 }

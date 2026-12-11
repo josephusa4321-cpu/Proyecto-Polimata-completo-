@@ -10,7 +10,7 @@ import { TextoRico } from "./TextoRico";
 const COLOR: Record<Nota, string> = { otra: "bg-coral", dificil: "bg-[#e8a317]", bien: "bg-menta", facil: "bg-cielo" };
 
 /**
- * Repaso a ciegas: la pregunta, el diagrama con las cajas tapadas (si la ficha trae uno),
+ * Repaso a ciegas: la pregunta, el diagrama para armar (si la ficha trae uno),
  * lo que recuerdas sin mirar, la ficha revelada y tu nota.
  * Debajo de cada nota se ve cuándo volverá el tema. `enviar` devuelve el error o la fecha.
  */

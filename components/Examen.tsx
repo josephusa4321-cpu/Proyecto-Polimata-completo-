@@ -26,12 +26,14 @@ const coma = (n: number) => String(n).replace(".", ",");
  * El examen dentro de la app, una pregunta a la vez.
  * Opción: eliges, dices qué tan seguro estás y se revela. Abierta: escribes, ves la
  * respuesta modelo y te calificas. `enviar` devuelve el error o el resultado del servidor.
+ * `repaso`: son preguntas nuevas de un repaso; las falladas no se repiten.
  */
-export function Examen({ preguntas, enviar, terminar, textoFinal = "Listo" }: {
+export function Examen({ preguntas, enviar, terminar, textoFinal = "Listo", repaso = false }: {
   preguntas: Pregunta[];
   enviar: (r: Respuesta[]) => Promise<string | { resultado: Resultado; proximo: string }>;
   terminar: () => void;
   textoFinal?: string;
+  repaso?: boolean;
 }) {
   const [i, setI] = useState(0);
   const [respuestas, setRespuestas] = useState<Respuesta[]>([]);
@@ -60,7 +62,7 @@ export function Examen({ preguntas, enviar, terminar, textoFinal = "Listo" }: {
     else void mandar(todas);
   }
 
-  if (fin) return <Resumen preguntas={preguntas} fin={fin} terminar={terminar} textoFinal={textoFinal} />;
+  if (fin) return <Resumen preguntas={preguntas} fin={fin} terminar={terminar} textoFinal={textoFinal} repaso={repaso} />;
   if (respuestas.length === preguntas.length)
     return (
       <div className="space-y-3 py-6 text-center">
@@ -173,11 +175,12 @@ export function Examen({ preguntas, enviar, terminar, textoFinal = "Listo" }: {
   );
 }
 
-function Resumen({ preguntas, fin, terminar, textoFinal }: {
+function Resumen({ preguntas, fin, terminar, textoFinal, repaso }: {
   preguntas: Pregunta[];
   fin: { resultado: Resultado; proximo: string };
   terminar: () => void;
   textoFinal: string;
+  repaso: boolean;
 }) {
   const r = fin.resultado;
   const lista = (ns: number[]) =>
@@ -211,7 +214,13 @@ function Resumen({ preguntas, fin, terminar, textoFinal }: {
           <ul>{lista(r.suerte)}</ul>
         </div>
       )}
-      {r.pendientes.length > 0 && <p className="text-xs text-tenue">En tus próximos repasos verás otra vez las {r.pendientes.length} que fallaste o adivinaste.</p>}
+      {r.pendientes.length > 0 && (
+        <p className="text-xs text-tenue">
+          {repaso
+            ? "Las que fallaste no se repiten: el tema vuelve antes, con preguntas nuevas sobre la misma idea."
+            : `En tus próximos repasos verás otra vez las ${r.pendientes.length} que fallaste o adivinaste.`}
+        </p>
+      )}
       <button type="button" onClick={terminar} className="boton w-full">{textoFinal}</button>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import type { Examen, Ficha } from "@/lib/bitacora";
+import type { Banco, Examen, Ficha } from "@/lib/bitacora";
 import { cuando, fechaCorta } from "@/lib/fechas";
 import { Repasar } from "./Repasar";
 
@@ -13,6 +13,7 @@ export type ItemRepaso = {
   arbol: string | null;
   ficha: Ficha;
   examen: Examen | null;
+  banco: Banco | null;
   nivel: number;
   anterior: string | null;
 };
@@ -97,7 +98,7 @@ export function SesionRepaso({ items, proximo, enEspera = 0, tanda = 0 }: { item
             <Link href={`/estudio/arbol/${t.arbolId}?n=${t.id}`} className="shrink-0 text-xs text-tenue hover:text-oro">Ver en el árbol</Link>
           )}
         </div>
-        <Repasar key={t.id} id={t.id} titulo={t.titulo} ficha={t.ficha} examen={t.examen} nivel={t.nivel} anterior={t.anterior}
+        <Repasar key={t.id} id={t.id} titulo={t.titulo} ficha={t.ficha} examen={t.examen} banco={t.banco} nivel={t.nivel} anterior={t.anterior}
           alGuardar={() => { setHechos((h) => h + 1); setGuardado(t.id); }}
           terminar={avanzar} textoFinal={ultimo ? "Terminar" : "Siguiente tema"} />
       </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/supabase/server";
 import { hoy } from "@/lib/fechas";
-import { comoExamen, comoFicha } from "@/lib/bitacora";
+import { comoBanco, comoExamen, comoFicha } from "@/lib/bitacora";
 import { Titulo } from "@/components/ui";
 import { SesionRepaso, type ItemRepaso } from "@/components/SesionRepaso";
 import { REPASOS_DIA, repasosDeHoy } from "@/lib/plan";
@@ -19,7 +19,7 @@ export default async function PaginaRepasar({ searchParams }: PageProps<"/estudi
   const POR_SESION = tanda ? REPASOS_DIA : repasosDeHoy(vencidos ?? 0, hechosHoy).hoy;
   const enEspera = Math.max(0, (vencidos ?? 0) - POR_SESION);
   const [{ data: temas }, { data: siguiente }] = await Promise.all([
-    supabase.from("nodos").select("id, titulo, arbol_id, ficha, examen, repaso_nivel")
+    supabase.from("nodos").select("id, titulo, arbol_id, ficha, examen, banco, repaso_nivel")
       .not("ficha", "is", null).eq("archivado", false).lte("repaso_proximo", dia)
       .order("repaso_proximo").order("orden").limit(Math.max(1, POR_SESION)),
     supabase.from("nodos").select("repaso_proximo")
@@ -51,6 +51,7 @@ export default async function PaginaRepasar({ searchParams }: PageProps<"/estudi
         arbol: t.arbol_id ? arbol.get(t.arbol_id) ?? null : null,
         ficha,
         examen: comoExamen(t.examen),
+        banco: comoBanco(t.banco),
         nivel: Number(t.repaso_nivel) || 0,
         anterior: anterior.get(t.id) || null,
       }];

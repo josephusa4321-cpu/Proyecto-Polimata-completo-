@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { detalleNodo, guardarFicha, guardarNotasNodo } from "@/app/acciones";
-import { diagramaDe, promptEstudio, promptOtroExamen, TAMANOS_EXAMEN, type DetalleTema } from "@/lib/bitacora";
+import { diagramaDe, N_BANCO, POR_REPASO, promptBanco, promptEstudio, promptOtroExamen, sinVer, TAMANOS_EXAMEN, type DetalleTema } from "@/lib/bitacora";
 import { cuando, diaDe, diasEntre, fechaCorta, hoy } from "@/lib/fechas";
 import { FUERZA, type Conexion, type Estado, type Nodo } from "@/lib/universo";
 import type { NodoVista } from "./ArbolVista";
@@ -23,7 +23,8 @@ const PILDORA: Record<Estado, { texto: string; clase: string }> = {
 const COLOR_CHIP: Record<Estado, string> = { pendiente: "bg-[#fff0b3]", aprendiendo: "bg-[#ffc8a8]", hecho: "bg-[#b9ecd0]", saltado: "bg-panel-2" };
 const coma = (n: number) => String(n).replace(".", ",");
 
-type Modo = "ver" | "pegar" | "repasar" | "examen";
+/** «pegarBanco»: pegar preguntas de repaso pedidas aparte. */
+type Modo = "ver" | "pegar" | "pegarBanco" | "repasar" | "examen";
 
 export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, conexiones, cerrar, abrir, cambiarEstado, fijarEstado }: {
   nodo: NodoVista;
@@ -97,6 +98,14 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
   const ficha = detalle?.ficha ?? null;
   const examen = detalle?.examen ?? null;
   const examenNuevo = !!examen && examen.intentos === 0;
+  const banco = detalle?.banco ?? null;
+  const quedan = sinVer(banco).length;
+  // La última nota: la del examen o la del último repaso con preguntas nuevas, la más reciente.
+  const ue = detalle?.ultimoExamen ?? null;
+  const ub = detalle?.ultimoBanco ?? null;
+  const ultimo = ub && (!ue || ub.created_at > ue.created_at)
+    ? { ...ub, esExamen: false, que: "Último repaso" }
+    : ue ? { ...ue, esExamen: true, que: "Último examen" } : null;
   const dias = detalle?.proximo ? diasEntre(hoy(), detalle.proximo) : null;
   const tocaHoy = dias !== null && dias <= 0;
   const descripcion = esRaiz ? arbol.descripcion : detalle?.descripcion;
@@ -137,7 +146,7 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
               <p className="kicker">{modo === "examen" || examenNuevo ? "Examen" : "Repaso"}</p>
               <button type="button" onClick={() => setModo("ver")} className="text-xs font-medium text-tenue hover:text-texto">Salir</button>
             </div>
-            <Repasar id={nodo.id} titulo={nodo.titulo} ficha={ficha} examen={examen} nivel={detalle.nivel} anterior={detalle.ultimoRecordar?.respuesta}
+            <Repasar id={nodo.id} titulo={nodo.titulo} ficha={ficha} examen={examen} banco={banco} nivel={detalle.nivel} anterior={detalle.ultimoRecordar?.respuesta}
               forzarExamen={modo === "examen"} alGuardar={(r) => fijarEstado(r.estado)}
               terminar={() => {
                 setModo("ver");
@@ -146,15 +155,21 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
           </section>
         )}
 
-        {/* Pegar la respuesta de la IA */}
-        {estudiable && detalle && modo === "pegar" && (
+        {/* Pegar la respuesta de la IA (la ficha, un examen o preguntas de repaso) */}
+        {estudiable && detalle && (modo === "pegar" || modo === "pegarBanco") && (
           <section className="mt-5">
-            <PegarFicha hayFicha={!!ficha} cancelar={() => setModo("ver")}
+            <PegarFicha key={modo} hayFicha={!!ficha} destino={modo === "pegarBanco" ? "banco" : undefined} cancelar={() => setModo("ver")}
               guardar={async (texto) => {
-                const r = await guardarFicha(nodo.id, texto);
+                const r = await guardarFicha(nodo.id, texto, modo === "pegarBanco" ? "banco" : undefined);
                 if (!r.ok) return r.error;
                 fijarEstado(r.estado as Estado);
-                setAviso(r.modo === "examen" ? `Examen nuevo guardado: ${r.preguntas} preguntas.` : "Ficha guardada en tu bitácora ✓");
+                setAviso(
+                  r.modo === "banco"
+                    ? `${r.banco} ${r.banco === 1 ? "pregunta nueva" : "preguntas nuevas"} para tus repasos ✓`
+                    : r.modo === "examen"
+                      ? `Examen nuevo guardado: ${r.preguntas} preguntas.`
+                      : "Ficha guardada en tu bitácora ✓",
+                );
                 setTimeout(() => setAviso(""), 4000);
                 setModo("ver");
                 await recargar();
@@ -172,7 +187,7 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
                 <ol className="mt-2 space-y-1.5 text-sm text-suave">
                   <li>1. Copia el prompt y pégalo en ChatGPT, Claude, Gemini o DeepSeek.</li>
                   <li>2. En la respuesta, toca «Copiar» en el bloque de código. No hace falta leerla allá.</li>
-                  <li>3. Vuelve aquí y pégala: queda guardada en tu bitácora con su examen.</li>
+                  <li>3. Vuelve aquí y pégala: queda guardada en tu bitácora con su examen y sus preguntas de repaso.</li>
                 </ol>
                 <div className="mt-3 grid gap-2">
                   <BotonCopiar texto={prompt} etiqueta="Copiar prompt" principal alCopiar={empezar} />
@@ -188,16 +203,29 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
                   {examenNuevo ? (
                     <p className="mt-1 text-xs text-suave">Tu primer repaso es el examen de {examen!.preguntas.length} preguntas.</p>
                   ) : (
-                    detalle.ultimoExamen && (
+                    <>
+                      {ultimo && (
+                        <p className="mt-1 text-xs text-suave">
+                          {ultimo.que}: {coma(Number(ultimo.puntaje))} de {ultimo.total}
+                          {ultimo.falsas ? ` · ${ultimo.falsas} falsas seguridades` : ""}
+                          {ultimo.esExamen && examen?.pendientes.length ? ` · ${examen.pendientes.length} por repasar` : ""}
+                        </p>
+                      )}
                       <p className="mt-1 text-xs text-suave">
-                        Último examen: {coma(Number(detalle.ultimoExamen.puntaje))} de {detalle.ultimoExamen.total}
-                        {detalle.ultimoExamen.falsas ? ` · ${detalle.ultimoExamen.falsas} falsas seguridades` : ""}
-                        {examen?.pendientes.length ? ` · ${examen.pendientes.length} por repasar` : ""}
+                        {quedan
+                          ? `🆕 ${quedan} ${quedan === 1 ? "pregunta nueva" : "preguntas nuevas"} para tus repasos`
+                          : banco
+                            ? "Ya respondiste todas las preguntas nuevas: pide más abajo para que el repaso no se repita."
+                            : "Este tema aún no tiene preguntas nuevas: pídelas abajo para que el repaso no se repita."}
                       </p>
-                    )
+                    </>
                   )}
                   <button type="button" onClick={() => setModo("repasar")} className={`boton mt-3 w-full ${tocaHoy ? "latido" : ""}`}>
-                    {examenNuevo ? "Hacer el examen" : "Repasar sin mirar"}
+                    {examenNuevo
+                      ? "Hacer el examen"
+                      : quedan
+                        ? `Repasar con ${Math.min(POR_REPASO, quedan)} ${quedan === 1 ? "pregunta nueva" : "preguntas nuevas"}`
+                        : "Repasar sin mirar"}
                   </button>
                   {examen && !examenNuevo && (
                     <button type="button" onClick={() => setModo("examen")} className="mt-2 w-full text-xs font-medium text-tenue hover:text-texto">
@@ -205,7 +233,7 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
                     </button>
                   )}
                   {diagramaDe(ficha) && (
-                    <Link href={`/estudio/ciegas/${nodo.id}`} className="boton-fantasma mt-2 w-full">🧩 Diagrama a ciegas</Link>
+                    <Link href={`/estudio/ciegas/${nodo.id}`} className="boton-fantasma mt-2 w-full">🧩 Armar el diagrama</Link>
                   )}
                 </section>
 
@@ -218,6 +246,19 @@ export function PanelNodo({ nodo, arbol, arboles, ruta, padre, hijos, resumen, c
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button type="button" onClick={() => setModo("pegar")} className="boton-fantasma">Pegar otra versión</button>
                     <BotonCopiar texto={prompt} etiqueta="Copiar prompt" />
+                  </div>
+                  <div className="mt-4 rounded-2xl bg-panel-2 p-3.5">
+                    <p className="text-sm font-semibold text-texto">Preguntas nuevas para tus repasos</p>
+                    <p className="mt-0.5 text-[11px] text-tenue">
+                      {quedan
+                        ? `Te quedan ${quedan} sin ver. Cada repaso usa ${POR_REPASO} y ninguna se repite.`
+                        : `Copia el prompt, pégalo en tu IA y trae aquí las ${N_BANCO} preguntas que te dé.`}
+                    </p>
+                    <div className="mt-3 grid gap-2">
+                      <BotonCopiar texto={promptBanco({ titulo: nodo.titulo, camino, ficha, previas: [...(examen?.preguntas ?? []), ...(banco?.preguntas ?? [])] })}
+                        etiqueta={`Copiar prompt de ${N_BANCO} preguntas`} principal={quedan < POR_REPASO} />
+                      <button type="button" onClick={() => setModo("pegarBanco")} className="boton-fantasma w-full">Pegar las preguntas</button>
+                    </div>
                   </div>
                   <div className="mt-4 rounded-2xl bg-panel-2 p-3.5">
                     <p className="text-sm font-semibold text-texto">Pedir otro examen</p>

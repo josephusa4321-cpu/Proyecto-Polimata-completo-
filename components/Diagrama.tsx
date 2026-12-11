@@ -4,14 +4,15 @@ import { createPortal } from "react-dom";
 
 /**
  * Convierte el texto Mermaid en SVG. La librería se carga solo cuando hay un diagrama
- * en pantalla. `fallo`: el código tiene un error.
+ * en pantalla. `fallo`: el código tiene un error. Con `null` no dibuja nada.
  */
-export function useMermaid(codigo: string): { svg: string | null; fallo: boolean } {
+export function useMermaid(codigo: string | null): { svg: string | null; fallo: boolean } {
   const id = `d${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const [svg, setSvg] = useState<string | null>(null);
   const [fallo, setFallo] = useState(false);
 
   useEffect(() => {
+    if (codigo === null) return;
     let vivo = true;
     (async () => {
       try {
